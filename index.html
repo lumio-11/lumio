@@ -101,6 +101,7 @@ h2{font:700 20px/1.15 var(--disp);margin:0 0 12px;letter-spacing:-.01em}
  <div class="wrap">
   <div class="tr1">
    <div class="logo"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#15161c"/><circle cx="20" cy="20" r="6.5" fill="#f2541b"/><path d="M20 8.5a11.5 11.5 0 0 1 11.5 11.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><div><b>LUMIO</b><span id="today"></span></div></div>
+   <button class="accb" id="accBtn" hidden aria-label="Hesap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg><span id="accName">Giriş yap</span></button>
    <div class="chip" title="Art arda en az bir blok bitirdiğin gün sayısı"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z" fill="#fff"/></svg><div><b id="nStreak">0</b><br><small>gün seri</small></div></div>
   </div>
   <div class="daily" id="daily"></div>
@@ -151,6 +152,7 @@ main{padding-top:14px;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px
 <button class="btn" type="submit" id="lin">Giriş yap</button><button class="btn alt" type="button" id="lnew">Hesap aç</button>
 <button type="button" class="lskip" id="lskip">Hesapsız devam et (sadece bu cihaz)</button></form></div></div>
 <main class="wrap">
+<div id="accSheet" class="lgn sheet" hidden><div class="lbx"><div id="accBody"></div><button class="lskip" id="accClose" style="width:100%">Kapat</button></div></div>
 <section id="v-program"></section>
 
 <style>
@@ -305,6 +307,11 @@ form .wide{grid-column:1/-1}
 .acc i{width:10px;height:10px;border-radius:50%;background:var(--bio);flex:none}
 .acc i.w{background:#f4b400}.acc i.e{background:var(--acc)}
 .acc span{color:var(--mut);font-weight:600}
+.accb{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.18);color:#fff;border:0;border-radius:999px;padding:6px 12px 6px 8px;min-height:44px;font-weight:800;font-size:13px;margin-right:8px;max-width:150px}
+.accb[hidden]{display:none}
+.accb svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;flex:none}
+.accb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lgn.sheet{background:rgba(10,10,20,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .bk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .btn.alt{background:var(--ink);color:var(--bg)}
 .pgh{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -939,8 +946,9 @@ document.querySelector('main').addEventListener('click',e=>{
  if(t.dataset.o){openN=openN===t.dataset.o?null:t.dataset.o;vNet();return}
  if(t.dataset.nk){nk=t.dataset.nk;vNet();animate($('v-netler'));return}
  if(t.id==='bkS'){backup();return}
- if(t.id==='accOut'){if(cloud){clearTimeout(cloud.tmr);cpush(true);cloud.U.signOut(cloud.auth)}return}
- if(t.id==='accIn'){try{localStorage.removeItem('lumioLocal')}catch(e){}showLogin();return}
+ if(t.id==='accClose'){closeAcc();return}
+ if(t.id==='accOut'){closeAcc();if(cloud){clearTimeout(cloud.tmr);cpush(true);cloud.U.signOut(cloud.auth)}return}
+ if(t.id==='accIn'){closeAcc();try{localStorage.removeItem('lumioLocal')}catch(e){}showLogin();return}
  if(t.id==='tgo'){if(tm.run){stop();vProgram()}else if(tm.left>0){tstart();vProgram()}return}
  if(t.id==='trst'){stop();tm.left=tm.full;tsave();vProgram();return}
  if(!ready){msg('Bir saniye, kayıtlar yükleniyor…');return}
@@ -982,7 +990,11 @@ function acctHTML(){
  if(acct){const on=navigator.onLine,st=acct.state==='err'?['e','Bağlanamadı, kayıtlar bu cihazda']:!on?['w','Çevrimdışı, internet gelince eşitlenecek']:acct.state==='ok'?['','Senkronize']:['w','Bağlanıyor…'];
   return `<h2>Hesap</h2><div class="acc"><i class="${st[0]}"></i>${esc(acct.name)}<span>· ${st[1]}</span></div><div class="bk" style="margin-bottom:14px"><button class="btn alt" id="accOut" style="grid-column:1/-1">Çıkış yap</button></div><p class="leg" style="margin:0 0 10px">İsteğe bağlı: elinde dosya olarak da bir yedek dursun.</p>${bkBtns}`}
  return `<h2>Hesap</h2><p class="leg" style="margin:-4px 0 12px">Hesapsız kullanıyorsun, kayıtlar sadece bu cihazda. Giriş yaparsan iPad ve iPhone aynı ilerlemeyi gösterir.</p><div class="bk" style="margin-bottom:14px"><button class="btn" id="accIn" style="grid-column:1/-1">Giriş yap / Hesap aç</button></div>${bkBtns}`}
-function refreshAcct(){const e=$('acct');if(e)e.innerHTML=acctHTML()}
+function refreshAcct(){const e=$('acct');if(e)e.innerHTML=acctHTML();const sb=$('accBody');if(sb&&!$('accSheet').hidden)sb.innerHTML=acctHTML();const b=$('accBtn');if(b){b.hidden=!FBC;$('accName').textContent=acct?acct.name:'Misafir'}}
+function openAcc(){$('accBody').innerHTML=acctHTML();$('accSheet').hidden=false}
+const closeAcc=()=>{$('accSheet').hidden=true};
+$('accBtn').addEventListener('click',()=>{if(!acct&&FBC&&cloud){try{localStorage.removeItem('lumioLocal')}catch(e){}showLogin()}else openAcc()});
+$('accSheet').addEventListener('click',e=>{if(e.target.id==='accSheet')closeAcc()});
 addEventListener('online',refreshAcct);addEventListener('offline',refreshAcct);
 const hasData=o=>Object.keys(o.done).length||Object.keys(o.wk).length||o.nets.length||o.kr.length||Object.keys(o.cs).length;
 function merge(a,b){const u=(x,y)=>{const m=new Map();[...y,...x].forEach(i=>m.set(i.id,i));return [...m.values()]};
@@ -1028,7 +1040,7 @@ try{const x=JSON.parse(localStorage.getItem(TK)||'null');if(x&&x.full>0){const p
 render();setStat('');
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tm.run)tick()});
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-cloudInit();
+cloudInit();refreshAcct();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});}
 </script>
 </body>
