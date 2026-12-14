@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LUMIO</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LUMIO">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#F2541B">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e12);--card:light-dark(#f4f4f5,#17181f);--ink:light-dark(#15161c,#f3f3f5);--mut:light-dark(#686a75,#9b9daa);--line:light-dark(#e6e6ea,#2a2b35);--brand:#f2541b;--brand2:#d9420c;--acc:#2b5cff;--mat:#e63946;--fiz:#2b5cff;--kim:#f4a300;--bio:#1fa37a;--tr:#9b5de5;--tek:#8d93ab;--r:16px;--disp:Unbounded,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{padding-inline:max(4vw,16px,env(safe-area-inset-left,0px));max-width:1240px;margin-inline:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+h2{font:700 20px/1.15 var(--disp);margin:0 0 12px;letter-spacing:-.01em}
+.leg{font-size:13px;color:var(--mut);margin:8px 0 0}
+.card{background:var(--card);border-radius:var(--r);padding:14px 16px}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes bp{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+@keyframes pulse{0%{r:9;opacity:.6}100%{r:26;opacity:0}}
+@keyframes draw{from{stroke-dashoffset:var(--len)}}
+.anim .rise{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+.anim .rise:nth-child(2){animation-delay:.06s}.anim .rise:nth-child(3){animation-delay:.12s}.anim .rise:nth-child(4){animation-delay:.18s}
+.anim .gb{transform-origin:left;animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
+.bp{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:60;animation:bp .7s cubic-bezier(.1,.7,.3,1) forwards}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:7em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--brand);color:#fff;padding-top:max(12px,env(safe-area-inset-top,0px));padding-bottom:14px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;inset:auto -10% -60% 40%;height:120%;background:radial-gradient(closest-side,#ff8a5c,transparent);opacity:.55;pointer-events:none}
+.tr1{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.logo{display:flex;align-items:center;gap:10px;flex:1}
+.logo svg{width:38px;height:38px;flex:none}
+.logo b{font:800 23px/1 var(--disp);letter-spacing:.03em}
+.logo span{display:block;font-size:13px;opacity:.8;margin-top:3px}
+.chip{display:flex;align-items:center;gap:8px;background:rgba(21,22,28,.22);border-radius:999px;padding:8px 14px 8px 10px;flex:none}
+.chip svg{width:22px;height:22px}
+.chip b{font:800 20px/1 var(--disp)}
+.chip small{font-size:12px;opacity:.85;line-height:1.1}
+.route{position:relative;margin:10px 0 0;z-index:1}
+.route svg{width:100%;height:auto;display:block;overflow:visible}
+.route .road{fill:none;stroke:rgba(255,255,255,.22);stroke-width:10;stroke-linecap:round}
+.route .dash{fill:none;stroke:rgba(255,255,255,.5);stroke-width:2;stroke-dasharray:2 12;stroke-linecap:round}
+.route .done{fill:none;stroke:#fff;stroke-width:10;stroke-linecap:round}
+.anim .route .done{animation:draw 1.6s cubic-bezier(.3,.7,.2,1) both}
+.route .ms{fill:var(--brand);stroke:#fff;stroke-width:4}
+.route .me{fill:#fff}
+.route .pl{fill:var(--acc);animation:pulse 1.8s ease-out infinite}
+.route .mk{fill:var(--acc);stroke:#fff;stroke-width:4}
+.lab{position:absolute;transform:translate(-50%,0);font-size:12px;line-height:1.2;text-align:center;white-space:nowrap;opacity:.92}
+.lab b{display:block;font-weight:800;font-size:13px}
+.lab.up{transform:translate(-50%,-100%)}
+.lab.l0{transform:translate(-12px,0)}.lab.l0.up{transform:translate(-12px,-100%)}.lab.l1{transform:translate(calc(-100% + 12px),0);text-align:right}.lab.l1.up{transform:translate(calc(-100% + 12px),-100%)}
+@media(max-width:640px){.route{display:none}}
+@media(min-width:760px){.hz{display:grid;grid-template-columns:minmax(0,3fr) minmax(170px,1fr);gap:18px;align-items:center}.hz .stats{grid-template-columns:1fr;margin:10px 0 0}}
+.top.compact .route,.top.compact .stats,.top.compact .daily{display:none}.top.compact{padding-bottom:14px}
+.lab.now{background:var(--acc);color:#fff;padding:4px 9px;border-radius:999px;font-weight:800;opacity:1}
+@media(max-width:640px){.lab.mi{display:none}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 0;position:relative;z-index:1}
+.stats div{background:rgba(21,22,28,.16);border-radius:12px;padding:8px 12px}
+.stats b{display:block;font:800 clamp(18px,4.4vw,24px)/1.05 var(--disp)}
+.stats span{font-size:12px;opacity:.85}
+.daily{display:grid;gap:8px;margin:12px 0 0;position:relative;z-index:1}
+@media(min-width:760px){.daily{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+.dc{background:#fff;color:#15161c;border-radius:16px;padding:12px 14px;position:relative;overflow:hidden}
+.dc.tp{background:#15161c;color:#fff}
+.dc .k{font:800 11px/1 Manrope,sans-serif;color:var(--brand);display:flex;align-items:center;gap:6px}
+.dc.tp .k{color:#ffb79c}
+.dc .k i{width:7px;height:7px;border-radius:50%;background:var(--brand)}
+.dc .rk{font:800 19px/1.15 var(--disp);color:var(--brand);margin:8px 0 0;letter-spacing:-.01em}
+.dc .who{font:700 13px/1.25 Manrope,sans-serif;color:#686a75;margin:2px 0 0}
+.dc .sit{display:inline-block;background:#eef2ff;color:#1d3fd6;border-radius:999px;padding:2px 9px;font-weight:800;font-size:12px;margin:5px 0 4px}
+.dc p{margin:0;font-size:14px;line-height:1.45}
+.dc .src{font-size:11px;color:#646a85;margin-top:6px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.dc .src a{color:#646a85}
+.dc .nx{border:0;background:#f3f4f7;border-radius:999px;padding:6px 12px;min-height:32px;font-weight:800;font-size:12px;color:#15161c;flex:none}
+.dc.tp p{font:600 15px/1.45 Manrope,sans-serif}
+.anim .dc{animation:up .6s cubic-bezier(.2,.8,.2,1) both}.anim .dc.tp{animation-delay:.1s}
+</style>
+<header class="top anim" id="top">
+ <div class="wrap">
+  <div class="tr1">
+   <div class="logo"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#15161c"/><circle cx="20" cy="20" r="6.5" fill="#f2541b"/><path d="M20 8.5a11.5 11.5 0 0 1 11.5 11.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><div><b>LUMIO</b><span id="today"></span></div></div>
+   <div class="chip" title="Art arda en az bir blok bitirdiğin gün sayısı"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z" fill="#fff"/></svg><div><b id="nStreak">0</b><br><small>gün seri</small></div></div>
+  </div>
+  <div class="daily" id="daily"></div>
+  <div class="hz"><div class="route" id="route"></div>
+  <div class="stats"><div><b id="sLeft">–</b><span id="sLeftL">gün kaldı, yıl sonuna</span></div><div><b id="sWeek">–</b><span>bu hafta</span></div><div><b id="sRoad">–</b><span>hafta bitti</span></div></div></div>
+ </div>
+</header>
+
+<style>
+main{padding-top:14px;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+.pg{display:grid;gap:12px}
+@media(min-width:900px){.pg{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start}}
+.col{display:grid;gap:12px;align-content:start}
+.hero{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
+.ring{position:relative;width:96px;height:96px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:13}
+.ring .t0{stroke:light-dark(#e6e6ea,#2a2b35)}
+.ring .t1{stroke:var(--brand);stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
+.ring div{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1}
+.ring b{font:800 24px/1 var(--disp)}
+.ring small{display:block;font-size:12px;color:var(--mut);margin-top:5px}
+.hs .big{font:700 19px/1.2 var(--disp);margin:0}
+.hs .mins{color:var(--mut);margin:6px 0 0;font-size:15px}
+#msg{font-size:13px;color:var(--mut);margin:6px 0 0;min-height:18px}
+.next{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:center}
+.next .lb{font-size:13px;opacity:.65}
+.next .ds{font:700 19px/1.15 var(--disp);margin:6px 0 4px;display:flex;align-items:center;gap:10px}
+.next .tx{opacity:.8;margin:0;font-size:15px}
+.tring{position:relative;width:108px;height:108px}
+.tring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.tring circle{fill:none;stroke-width:8}
+.tring .t0{stroke:color-mix(in srgb,var(--bg) 18%,transparent)}
+.tring .t1{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.tring b{position:absolute;inset:0;display:grid;place-items:center;font:800 21px/1 var(--disp);font-variant-numeric:tabular-nums}
+.nb{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.nb button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid currentColor;background:none;font-weight:800}
+.nb .go{background:var(--acc);border-color:var(--acc);color:#fff}
+.alldone{border-radius:var(--r);padding:20px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font:700 17px/1.35 var(--disp)}
+.ico{width:30px;height:30px;border-radius:10px;display:inline-grid;place-items:center;background:var(--c);color:#fff;font:800 12px/1 Manrope,sans-serif;flex:none}
+</style>
+<div id="login" class="lgn" hidden><div class="lbx">
+<svg viewBox="0 0 40 40" class="lgo" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#15161c"/><circle cx="20" cy="20" r="6.5" fill="#f2541b"/><path d="M20 8.5a11.5 11.5 0 0 1 11.5 11.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+<h1>LUMIO</h1><p class="lsub">Hesabınla gir, iPad ve iPhone'da ilerlemen hep aynı olsun.</p>
+<form id="lf" novalidate><label>Kullanıcı adı<input id="lu" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20"></label>
+<label>Şifre<input id="lp" type="password" autocomplete="current-password" maxlength="64"></label>
+<p id="lmsg" class="lerr" role="alert"></p>
+<button class="btn" type="submit" id="lin">Giriş yap</button><button class="btn alt" type="button" id="lnew">Hesap aç</button>
+<button type="button" class="lskip" id="lskip">Hesapsız devam et (sadece bu cihaz)</button></form></div></div>
+<main class="wrap">
+<section id="v-program"></section>
+
+<style>
+.wnav{display:flex;align-items:center;gap:8px}
+.wnav button{width:44px;height:44px;border-radius:14px;border:0;background:var(--card);font-size:20px}
+.wnav div{flex:1;text-align:center;line-height:1.2}
+.wnav strong{display:block;font:700 16px/1.2 var(--disp)}
+.wnav small{color:var(--mut)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
+.days button{background:var(--card);border:0;border-radius:12px;padding:8px 2px 7px;min-height:50px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:14px;transition:background .2s,color .2s}
+.days button[aria-current=true]{background:var(--brand);color:#fff}
+.days .now:not([aria-current=true]){box-shadow:inset 0 0 0 2px var(--brand)}
+.days i{display:block;height:5px;width:66%;border-radius:9px;background:light-dark(#dedee3,#2c2d38);overflow:hidden}
+.days i u{display:block;height:100%;background:var(--acc);border-radius:9px}
+.days button[aria-current=true] i{background:rgba(255,255,255,.3)}
+.days button[aria-current=true] u{background:#fff}
+.note{background:light-dark(#fff1ea,#2a1410);color:light-dark(#9a3008,#ffb79c);border-radius:14px;padding:12px 14px;margin:12px 0 0;font-weight:700}
+.blocks{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.blocks li{display:grid;grid-template-columns:auto minmax(0,1fr) 50px;gap:12px;align-items:center;padding:10px 12px;background:var(--card);border-radius:14px;transition:opacity .3s}
+.blocks .t{font-size:12px;color:var(--mut);font-weight:600}
+.blocks .d{font-weight:800}
+.blocks .x{font-size:15px;color:var(--mut);margin-top:1px}
+.blocks li.done{opacity:.55}
+.blocks li.done .d{text-decoration:line-through}
+.chk{width:44px;height:44px;border-radius:50%;border:2px solid light-dark(#cfcfd6,#3a3b48);background:var(--bg);display:grid;place-items:center}
+.chk svg{width:22px;height:22px;stroke:#fff;stroke-width:3;fill:none;opacity:0}
+.chk[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+.chk[aria-pressed=true] svg{opacity:1}
+.chk.pp{animation:pop .4s ease}
+.split .sr{display:grid;grid-template-columns:78px minmax(0,1fr) 72px;gap:10px;align-items:center;margin:0 0 10px;font-size:14px;font-weight:700}
+.split .sb{height:12px;border-radius:9px;background:light-dark(#e6e6ea,#2a2b35);position:relative;overflow:hidden}
+.split .sb i{position:absolute;inset:0 auto 0 0;border-radius:9px;opacity:.28}
+.split .sb u{position:absolute;inset:0 auto 0 0;border-radius:9px}
+.split em{font-style:normal;color:var(--mut);font-size:13px;text-align:right;font-weight:600}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);gap:4px;padding-bottom:4px}
+.heat i{width:14px;height:14px;border-radius:4px;background:light-dark(#ececef,#22232c)}
+.heat i.f{background:none;box-shadow:inset 0 0 0 1px light-dark(#e6e6ea,#2a2b35)}
+.heat i.c{box-shadow:0 0 0 2px var(--acc)}
+.hl{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mut);margin-top:8px}
+.hl i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.tg div{background:var(--bg);border-radius:14px;padding:12px;display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:600}
+.tg small{display:block;font-size:12px;color:var(--mut);font-weight:700}
+</style>
+
+<style>
+.gantt{position:relative;margin-top:6px}
+.gr{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:center;margin:0 0 10px;font-size:13px;font-weight:700}
+.gt{position:relative;height:22px;background:light-dark(#ececef,#22232c);border-radius:9px}
+.gt i{position:absolute;top:0;bottom:0;border-radius:9px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.gt i b{font-style:normal;font-size:10px;font-weight:800;color:#fff;white-space:nowrap;padding:0 4px;overflow:hidden;text-overflow:clip}
+.gantt.ay .gt i[style*="--kim"] b{color:#15161C}
+.gantt.ay .gt i{box-shadow:inset -2px 0 0 var(--bg)}
+.tg2{font-size:11px;font-weight:800;color:var(--mut);letter-spacing:.04em;margin:6px 0 4px}
+.tg2 b{color:var(--ink);background:light-dark(#ececef,#2a2b35);padding:2px 7px;border-radius:6px;margin-right:4px}
+.tg2.a b{background:var(--brand);color:#fff}
+.seg{display:flex;gap:4px;background:var(--card);padding:4px;border-radius:16px;margin:0 0 4px}
+.seg button{flex:1;border:0;background:none;border-radius:12px;min-height:42px;font-weight:800;font-size:14px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tema h3{font:700 16px/1.2 var(--disp);margin:20px 0 10px;display:flex;align-items:baseline;gap:8px}
+.tema h3 small{font:600 12px Manrope,sans-serif;color:var(--mut)}
+button.dn{border:0;font:inherit;color:inherit;cursor:pointer;display:block;width:100%}
+button.dn b,button.dn small{display:block}
+.dn.on{box-shadow:inset 0 0 0 2px var(--ink)}
+.gnow{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--acc)}
+.gnow.g2::before{display:none}
+.gnow::before{content:"bugün";position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--acc);font-weight:800}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:3px;background:light-dark(#e6e6ea,#2a2b35);border-radius:3px}
+.tl li{display:grid;grid-template-columns:46px minmax(0,1fr) 50px;gap:12px;padding:10px 0;position:relative;align-items:start}
+.dot{width:46px;height:46px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:800 13px/1 var(--disp);position:relative;z-index:1;border:3px solid var(--bg)}
+.tl li.cur .dot{background:var(--brand);color:#fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--brand) 25%,transparent)}
+.tl li.fin .dot{background:var(--acc);color:#fff}
+.tl .bd{background:var(--card);border-radius:16px;padding:12px 14px}
+.tl li.cur .bd{box-shadow:inset 0 0 0 2px var(--brand)}
+.tl .bd h3{margin:0 0 6px;font:700 15px/1.2 var(--disp)}
+.tl .bd h3 small{font:600 12px Manrope,sans-serif;color:var(--mut);margin-left:6px}
+.tl .bd p{margin:0 0 4px;font-size:14px;display:flex;gap:8px;align-items:baseline}
+.tl .bd p i{width:9px;height:9px;border-radius:50%;flex:none;transform:translateY(-1px)}
+.pb{height:6px;border-radius:9px;background:light-dark(#e6e6ea,#2a2b35);overflow:hidden;margin-top:8px}
+.pb u{display:block;height:100%;background:var(--acc);border-radius:9px}
+@media(min-width:900px){.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}.tl::before{display:none}}
+</style>
+<section id="v-yol" hidden></section>
+
+<style>
+.donuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.dn{background:var(--card);border-radius:var(--r);padding:14px;text-align:center}
+.dn svg{width:96px;height:96px;transform:rotate(-90deg)}
+.dn circle{fill:none;stroke-width:14}
+.anim .dn circle.sg{animation:draw 1s cubic-bezier(.2,.8,.2,1) both}
+.dn b{display:block;font:700 15px/1.2 var(--disp);margin-top:6px}
+.dn small{color:var(--mut);font-size:12px;font-weight:600}
+.chips{display:flex;gap:6px;margin:18px 0 12px;padding-bottom:2px}
+.chips button{border:0;background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:800;flex:none}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ml{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+@media(min-width:900px){.ml{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ml li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;background:var(--card);border-radius:16px}
+.ml .k{font-weight:700;font-size:15px}
+.ml .m{font-size:12px;color:var(--mut);font-weight:600;margin-top:2px}
+.pill{border:0;border-radius:999px;padding:8px 12px;min-height:40px;min-width:104px;font-weight:800;font-size:13px;transition:transform .15s}
+.pill:active{transform:scale(.94)}
+.s0{background:light-dark(#ffe1da,#4a1a12);color:light-dark(#b3311a,#ffb4a3)}
+.s1{background:light-dark(#fff0c2,#45360a);color:light-dark(#7a5800,#ffd56b)}
+.s2{background:light-dark(#d4f3e7,#0f3a2c);color:light-dark(#0c6b4e,#8ae8c6)}
+.s3{background:light-dark(#ececef,#23242d);color:var(--mut)}
+</style>
+<section id="v-mufredat" hidden></section>
+
+<style>
+.lc svg{width:100%;height:220px;display:block;overflow:visible}
+.lc .gl{stroke:light-dark(#e6e6ea,#2a2b35);stroke-width:1}
+.lc .ax{fill:var(--mut);font-size:11px;font-family:Manrope,sans-serif}
+.lc .ln{fill:none;stroke:var(--brand);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.lc .ar{fill:var(--brand);opacity:.1}
+.lc .pt{fill:var(--bg);stroke:var(--brand);stroke-width:4}
+.lc .vl{fill:var(--ink);font:700 13px Unbounded,sans-serif}
+.anim .lc .ln{animation:draw 1.2s cubic-bezier(.3,.7,.2,1) both}
+.big2{font:800 clamp(34px,8vw,48px)/1 var(--disp);margin:0}
+.dlt{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;font-weight:800;font-size:13px;background:light-dark(#d4f3e7,#0f3a2c);color:light-dark(#0c6b4e,#8ae8c6)}
+.dlt.n{background:light-dark(#ffe1da,#4a1a12);color:light-dark(#b3311a,#ffb4a3)}
+.sbar{display:flex;height:14px;border-radius:9px;overflow:hidden;background:light-dark(#e6e6ea,#2a2b35);margin-top:6px}
+.sbar i{display:block;height:100%}
+.er{margin:0 0 14px}
+.er div:first-child{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.er small{color:var(--mut);font-weight:600}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);font-weight:700;margin:0 0 12px}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lg i{width:10px;height:10px;border-radius:3px}
+.mt{width:100%;border-collapse:collapse}
+.mt th{text-align:left;font-size:12px;color:var(--mut);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--line)}
+.mt td{padding:10px 8px;border-bottom:1px solid var(--line);font-size:14px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+form label{font-size:12px;color:var(--mut);font-weight:700;display:grid;gap:4px}
+form input{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:46px;width:100%}
+form .wide{grid-column:1/-1}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:999px;padding:12px 18px;min-height:50px;font-weight:800;width:100%}
+.btn.up{display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;font-size:16px}
+.btn.up input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.btn.up.busy{opacity:.6}
+.lgn{position:fixed;inset:0;z-index:50;background:var(--brand);display:grid;place-items:center;padding:24px;overflow:auto}
+.lgn[hidden]{display:none}
+.lbx{width:min(380px,100%);background:var(--bg);border-radius:28px;padding:28px 22px 18px;box-shadow:0 20px 50px rgba(0,0,0,.25);animation:up .4s both}
+.lgo{width:56px;height:56px;display:block}
+.lbx h1{font:800 28px/1 var(--disp);margin:16px 0 6px;letter-spacing:-.01em}
+.lsub{margin:0 0 18px;color:var(--mut);font-weight:600;font-size:14px}
+#lf{grid-template-columns:1fr}
+.lerr{margin:0;min-height:18px;color:var(--acc);font-weight:700;font-size:13px}
+.lskip{background:none;border:0;color:var(--mut);font-weight:700;font-size:13px;min-height:44px;text-decoration:underline}
+.acc{display:flex;align-items:center;gap:10px;margin:-2px 0 14px;font-size:14px;font-weight:700}
+.acc i{width:10px;height:10px;border-radius:50%;background:var(--bio);flex:none}
+.acc i.w{background:#f4b400}.acc i.e{background:var(--acc)}
+.acc span{color:var(--mut);font-weight:600}
+.bk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn.alt{background:var(--ink);color:var(--bg)}
+.pgh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pgh small{display:block;font-size:12px;color:var(--mut);font-weight:700}
+.pgh b{display:block;font:700 17px/1.2 var(--disp);margin:2px 0}
+.pgh span{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.pgh .del{flex:none;min-height:40px;padding:6px 14px;font-size:13px}
+.pgok{display:block;font-style:normal;color:var(--bio);font-weight:800;font-size:13px;margin-top:4px}
+.pgp{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;animation:up .35s both}
+.pgp h3{font:700 16px var(--disp);margin:0 0 10px}
+.pgs{margin:0;padding-left:22px;display:grid;gap:14px;font-size:14px;line-height:1.45}
+.pgs b{display:block;margin-bottom:4px}
+.pgs .btn{margin-top:6px}
+.pgs textarea{width:100%;font:13px/1.4 ui-monospace,Menlo,monospace;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin-top:6px;resize:vertical;min-height:110px}
+.pgd{margin-top:14px}.pgd summary{font-weight:800;font-size:14px;cursor:pointer;min-height:40px;display:flex;align-items:center}
+.pgd pre{white-space:pre-wrap;font:12px/1.45 ui-monospace,Menlo,monospace;background:var(--bg);padding:12px;border-radius:12px;max-height:320px;overflow:auto;user-select:text;-webkit-user-select:text}
+.er .eb{all:unset;display:block;width:100%;cursor:pointer;border-radius:10px}
+.er .eb:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.er .eb>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}
+.er.open .sbar{box-shadow:0 0 0 2px var(--ink)}
+.dyb{margin:10px 0 4px;padding:6px 12px;background:var(--bg);border-radius:14px;animation:up .35s both}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) 46px 46px 46px 52px;gap:6px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.dr:last-child{border:0}
+.dr span{display:flex;align-items:center;gap:8px;font-weight:700;min-width:0}
+.dr span i{width:9px;height:9px;border-radius:3px;flex:none}
+.dr em{font-style:normal;font-weight:800;font-size:13px;text-align:center;border-radius:8px;padding:3px 0}
+.cd{background:light-dark(#d4f3e7,#0f3a2c);color:light-dark(#0c6b4e,#8ae8c6)}
+.cy{background:light-dark(#ffe1da,#4a1a12);color:light-dark(#b3311a,#ffb4a3)}
+.cb{background:light-dark(#ececef,#2a2b35);color:var(--mut)}
+.dr b{text-align:right;font:700 14px var(--disp)}
+.ek,.kl{list-style:none;margin:0;padding:0}
+.ek li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ek li:last-child{border:0}
+.ek li>i{width:10px;height:10px;border-radius:50%}
+.ek .k{font-weight:700;font-size:14px}
+.ek .m{font-size:12px;color:var(--mut);font-weight:600;margin-top:2px}
+.ek b{font:700 15px var(--disp);color:var(--brand);min-width:26px;text-align:right}
+.kl{margin-top:12px}
+.kl li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;font-weight:700}
+.kl small{display:block;color:var(--mut);font-weight:600;font-size:12px}
+.dyh,.dyr{display:grid;grid-template-columns:minmax(0,1fr) 78px 78px 56px;gap:8px;align-items:center}
+.dyh{font-size:12px;color:var(--mut);font-weight:700;margin-bottom:-4px}
+.dyr span{font-weight:700;font-size:14px}
+.dyr small{display:block;font-size:11px;color:var(--mut);font-weight:600}
+.dyr b{text-align:right;font:700 15px var(--disp)}
+.dyr b.bad{color:var(--acc)}
+.del{background:none;border:1px solid var(--line);border-radius:999px;min-height:34px;padding:4px 12px;font-size:12px;font-weight:700}
+</style>
+<section id="v-netler" hidden></section>
+</main>
+
+<style>
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;width:min(560px,calc(100% - 24px));background:light-dark(rgba(21,22,28,.94),rgba(38,40,52,.94));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:24px;padding:6px;box-shadow:0 10px 30px rgba(10,10,20,.25)}
+.tabbar div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.tabbar .ind{position:absolute;top:0;bottom:0;left:0;width:25%;background:var(--brand);border-radius:18px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tabbar button{position:relative;z-index:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 7px;min-height:56px;font-size:11px;font-weight:700;color:rgba(255,255,255,.6);transition:color .2s}
+.tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button[aria-current=true]{color:#fff}
+</style>
+<nav class="tabbar" aria-label="Sekmeler"><div id="tabs"><span class="ind" id="ind"></span>
+  <button data-v="program" aria-current="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Bugün</button>
+  <button data-v="yol"><svg viewBox="0 0 24 24"><path d="M4 19c5 0 5-7 9-7s4-6 7-6"/><circle cx="20" cy="6" r="2"/></svg>Yol haritası</button>
+  <button data-v="mufredat"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg>Müfredat</button>
+  <button data-v="netler"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/></svg>Netler</button>
+</div></nav>
+
+<script>
+{
+const M=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+const DN=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+const DL=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+const ZD='Denemede en zayıf çıkan konu';
+const W0=[
+['1','2026-12-14',{m:'çokgenler',f:'çembersel hareket',k:'kimyasal denge',b:'kemik, eklem, kaslar'},'Dik üçgende trigonometri','İş, enerji, güç','Atom, orbitaller, elektron dizilimi','Canlıların ortak özellikleri, virüsler','Newton yasaları (yazılıya hazırlık)'],
+['2','2026-12-21',{m:'trigonometrik fonksiyonlara giriş',f:'elektriksel kuvvet',k:'denge',b:'kemik ve kaslar'},'Doğrusal fonksiyonlar, mutlak değer fonksiyonu','Basınç, kaldırma kuvveti','Periyodik tablo','Sınıflandırma, biyoçeşitlilik','Sürtünme kuvveti (yazılıya hazırlık)'],
+['3','2026-12-28',{m:'birim çember',f:'elektriksel alan',k:'dengeyi etkileyen faktörler',b:'kas kasılması'},'Karesel fonksiyonlar','Isı-sıcaklık, hal değişimi, ısı aktarımı','Kimyasal bağlar','Su, mineraller, karbonhidratlar','Bitkisel hormonlar (yazılıya hazırlık)'],
+['4','2027-01-04','Yazılı haftası: okulda işlenen 11. sınıf konularını tekrar et.','Karekök ve rasyonel fonksiyonlar','Elektrik, basit devreler','Bileşiklerin adlandırılması','Yağlar, proteinler, enzimler'],
+['5','2027-01-11',{m:'trigonometrik fonksiyonlar',f:'elektriksel alan',k:'Le Chatelier',b:'bağışıklık'},'Üçgende açı-kenar bağıntıları','Dalgalar: temel kavramlar','Katılar, sıvılar, moleküller arası etkileşim','Hücre, organeller'],
+['6','2027-01-18','Okul temelli planlama haftası: 1. dönem eksiklerini kapat.','Eşlik-benzerlik, Tales, Öklid, Pisagor','Ses ve ışık dalgaları','Kimyasal tepkimeler','Hücre zarından madde geçişi'],
+['T1','2027-01-25','Yarıyıl tatili: okul yok. 11 bloklarında 1. dönem konularını tekrar et, yeni konuya geçme. İstersen günlük süreyi artır.','Sayma stratejileri','Fizik bilimi, ölçme, vektörler, temel kuvvetler','Stokiyometri, mol hesapları','Fotosentez'],
+['T2','2027-02-01','Yarıyıl tatili: 1. dönem 11 tekrarı + bu hafta 2 tam TYT denemesi.','Olasılık: deneysel, teorik, koşullu','Hareket, sabit ivmeli hareket','Gazlar','Hücresel solunum'],
+['7','2027-02-08',{m:'trigonometrik fonksiyonlar',f:'elektrik ve manyetizma',k:'asit-baz',b:'alerji'},'Üçgende yardımcı elemanlar','Newton yasaları (10. sınıf düzeyi)','Çözeltiler, derişim','Beslenme, metabolizma'],
+['8','2027-02-15',{m:'trigonometrik grafikler',f:'manyetik alan',k:'asit-baz',b:'homeostazinin önemi'},'Sinüs ve kosinüs teoremi','Enerji korunumu karma','Kimya ve güvenlik, nanopartiküller','Ekosistem, madde döngüleri'],
+['9','2027-02-22',{m:'trigonometrik dönüşümler',f:'manyetik kuvvet',k:'pH, nötralleşme',b:'homeostatik süreçler'},'Analitik inceleme: koordinat düzlemi','TYT fizik karma','TYT kimya karma','Ekolojik ayak izi, sürdürülebilirlik'],
+['10','2027-03-01',{m:'trigonometrik denklemler',f:'manyetizma',k:'titrasyon',b:'homeostatik süreçler'},'Mantık bağlaçları, niceleyiciler, algoritma','TYT fizik karma','TYT kimya karma','TYT biyoloji karma'],
+['Ara','2027-03-08','Ara tatil: 11 tekrarı ve bu hafta 1 tam TYT denemesi.','TYT mat denemesi + yanlış konular','TYT fen denemesi + yanlış konular','TYT fen denemesi + yanlış konular','TYT fen denemesi + yanlış konular'],
+['11','2027-03-15',{m:'üstel fonksiyonlar',f:'indüksiyon',k:'asit-baz dengesi',b:'geri bildirim'},'Üslü ve köklü ifadeler',ZD,ZD,ZD],
+['12','2027-03-22',{m:'üstel fonksiyonlar',f:'indüksiyon',k:'çözünürlük dengesi',b:'geri bildirim'},'Sayı kümeleri, aralıklar, denklem-eşitsizlik',ZD,ZD,ZD],
+['13','2027-03-29',{m:'logaritma',f:'transformatörler',k:'çözünürlük',b:'sinir sistemi ve homeostazi'},'Asal sayılar, EBOB-EKOK, bölünebilme',ZD,ZD,ZD],
+['14','2027-04-05',{m:'logaritma',f:'aydınlanma, düzlem aynalar',k:'çözünürlük',b:'endokrin sistem'},'İstatistik, veri analizi',ZD,ZD,ZD],
+['15','2027-04-12',{m:'logaritma özellikleri',f:'küresel aynalar',k:'çözünürlük çarpımı',b:'endokrin sistem'},'Algoritma temelli problemler',ZD,ZD,ZD],
+['16','2027-04-19',{m:'üstel-logaritmik denklemler',f:'kırılma',k:'ortak iyon etkisi',b:'dolaşım sistemi'},'Fonksiyonlar genel tekrarı',ZD,ZD,ZD],
+['17','2027-04-26',{m:'üstel-logaritmik eşitsizlikler',f:'görünür derinlik',k:'çözünürlük tekrarı',b:'solunum sistemi'},'Geometri genel tekrarı',ZD,ZD,ZD],
+['18','2027-05-03',{m:'üstel-log problemleri',f:'fiber optik, prizmalar',k:'çözünürlük',b:'boşaltım sistemi'},ZD,ZD,ZD,ZD],
+['19','2027-05-10',{m:'bileşke fonksiyon',f:'mercekler',k:'yeşil hidrojen',b:'boşaltım sistemi'},ZD,ZD,ZD,ZD],
+['20','2027-05-17',{m:'bileşke fonksiyon',f:'mercekler',k:'nanoteknoloji',b:'sistemlerin eş güdümü'},ZD,ZD,ZD,ZD],
+['21','2027-05-24',{m:'fonksiyonlarda dört işlem',f:'optik tekrarı',k:'mikroplastikler',b:'homeostazi bozuklukları'},ZD,ZD,ZD,ZD],
+['22','2027-05-31',{m:'fonksiyon işlemleri',f:'optik',k:'sürdürülebilirlik',b:'homeostazi bozuklukları'},ZD,ZD,ZD,ZD],
+['23','2027-06-07','Yıl sonu yazılı tekrarı.','TYT genel tekrar','TYT genel tekrar','TYT genel tekrar','TYT genel tekrar'],
+['24','2027-06-14','Okul temelli planlama: yılın 11. sınıf eksiklerini kapat.','Tam TYT denemesi + analiz','Tam TYT denemesi + analiz','Tam TYT denemesi + analiz','Tam TYT denemesi + analiz']
+].map(([n,s,o,tm,tf,tk,tb,j])=>({n,s,o,tm,tf,tk,tb,j}));
+
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const rng=s=>{const a=pd(s),b=add(a,6);return a.getMonth()===b.getMonth()?`${a.getDate()}-${b.getDate()} ${M[a.getMonth()]}`:`${a.getDate()} ${M[a.getMonth()]}-${b.getDate()} ${M[b.getMonth()]}`};
+const wl=w=>w.ad?w.ad:/^\d+$/.test(w.n)?`${w.n}. hafta`:w.n==='T1'?'Tatil 1':w.n==='T2'?'Tatil 2':'Ara tatil';
+const oo=(w,k)=>typeof w.o==='object'?` (${w.o[k]})`:'';
+const GRP=[['Geometri','Geometri','--mat','G'],['Mat','Matematik','--mat','M'],['Paragraf','Türkçe','--tr','P'],['Edebiyat','Edebiyat','--tr','E'],['Tarih','Tarih','--tek','T'],['Coğrafya','Coğrafya','--tek','C'],['Felsefe','Felsefe','--tek','F'],['İngilizce','İngilizce','--acc','İ'],['Deneme','Deneme','--acc','D'],['Fizik','Fizik','--fiz','F'],['Kimya','Kimya','--kim','K'],['Biyoloji','Biyoloji','--bio','B'],['Türkçe','Türkçe','--tr','T'],['Joker','Joker','--acc','J']];
+const grp=d=>GRP.find(g=>String(d).toLocaleLowerCase('tr').includes(g[0].toLocaleLowerCase('tr')))||['Tekrar','Tekrar','--tek','R'];
+const ico=d=>{const g=grp(d);return `<span class="ico" style="--c:var(${g[2]})">${g[3]}</span>`};
+
+const D0=[
+[['Etüt öncesi','Tekrar',w=>'Dünkü konulardan 10 soru',15],['Etüt öncesi','11 Mat',w=>`Okulda işlenen konu${oo(w,'m')}: 10 dk notu toparla + 25 soru`,45],['Etüt 1','11 Fizik',w=>`Okulda işlenen konu${oo(w,'f')}: 10 dk özet + 20 soru`,60],['Etüt 2','TYT Mat',w=>`${w.tm}: 20 dk konu + 15 soru`,45],['Etüt 2','Türkçe',w=>'10 paragraf sorusu',15]],
+[['Etüt öncesi','Tekrar',w=>'Dünkü konulardan 10 soru',15],['Etüt öncesi','TYT Mat',w=>`${w.tm}: 25 soru`,45],['Etüt 1','11 Biyoloji',w=>`Okulda işlenen konu${oo(w,'b')}: 10 dk özet + 30 soru`,60],['Etüt 2','11 Mat',w=>`Okulda işlenen konu${oo(w,'m')}: 25 soru`,45],['Etüt 2','Türkçe',w=>'10 paragraf sorusu',15]],
+[['Etüt 1','TYT Kimya',w=>`${w.tk}: 20 dk konu + 25 soru`,60],['Etüt 2','TYT Fizik',w=>`${w.tf}: 20 dk konu + 15 soru`,45],['Etüt 2','Tekrar',w=>'Yanlışları yanlış defterine yaz',15]],
+[['Etüt öncesi','Tekrar',w=>'Dünkü konulardan 10 soru',15],['Etüt öncesi','11 Mat',w=>`Okulda işlenen konu${oo(w,'m')}: 30 soru, zor seviye`,45],['Etüt 1','TYT Fizik',w=>`${w.tf}: 25 soru`,60],['Etüt 2','11 Fizik',w=>`Okulda işlenen konu${oo(w,'f')}: 20 soru`,45],['Etüt 2','Türkçe',w=>'10 paragraf sorusu',15]],
+[['Etüt öncesi','Tekrar',w=>'Dünkü konulardan 10 soru',15],['Etüt öncesi','TYT Mat',w=>`${w.tm}: 30 soru`,45],['Etüt 1','TYT Biyoloji',w=>`${w.tb}: 15 dk konu + 15 soru`,30],['Etüt 1','11 Kimya',w=>`Okulda işlenen konu${oo(w,'k')}: 20 soru`,30],['Etüt 2','Joker',w=>w.j?`Öneri: ${w.j}, 20 soru. Ya da canın hangi dersi isterse.`:'Canın hangi dersi isterse: haftanın en zor gelen konusundan 20 soru',45],['Etüt 2','Türkçe',w=>'10 paragraf sorusu',15]],
+[['Evde','7. gün tekrarı',w=>`Haftanın konularından karışık 30 soru: ${w.tm}, ${w.tf}, ${w.tk}, ${w.tb}`,60]],
+[['Evde','21. gün tekrarı',(w,i)=>i>=3?`3 hafta önceki konulardan 20 soru: ${W[i-3].tm}, ${W[i-3].tf}, ${W[i-3].tk}, ${W[i-3].tb}`:'20 soruluk TYT mat mini deneme + yanlış analizi',60]]
+];
+let W=W0,D=D0,CUSTOM=null,curPJ='',pgOpen=false,pgArm=0,pgText='';
+let TOT=D.reduce((a,d)=>a+d.length,0);
+
+const R=[
+['9','Matematik','Üslü-köklü ifadeler, sayı kümeleri, aralıklar','TYT',1,'11. hafta'],['9','Matematik','Doğrusal fonksiyonlar, mutlak değer fonksiyonu, denklem-eşitsizlik','TYT',0,'2. hafta'],['9','Matematik','Üçgende açı-kenar bağıntıları, üçgen eşitsizliği','TYT',1,'5. hafta'],['9','Matematik','Eşlik ve benzerlik, Tales, Öklid, Pisagor','TYT',0,'6. hafta'],['9','Matematik','Algoritma, mantık bağlaçları, niceleyiciler','TYT',1,'10. hafta'],['9','Matematik','Tek değişkenli istatistik','TYT',2,'14. hafta'],['9','Matematik','Deneysel ve teorik olasılık','TYT',0,'Tatil 2'],
+['10','Matematik','Dik üçgende trigonometri','TYT',0,'1. hafta'],['10','Matematik','Üçgende yardımcı elemanlar, sinüs-kosinüs teoremi','TYT',0,'7-8. hafta'],['10','Matematik','Asal sayılar, EBOB-EKOK, bölünebilme','TYT',2,'13. hafta'],['10','Matematik','Karesel, karekök, rasyonel fonksiyonlar','TYT',0,'3-4. hafta'],['10','Matematik','Sayma stratejileri, algoritma','TYT',0,'Tatil 1'],['10','Matematik','Analitik inceleme (koordinat düzlemi)','TYT',0,'9. hafta'],['10','Matematik','Veriden olasılığa, koşullu olasılık','TYT',0,'Tatil 2'],
+['11','Matematik','İki nicel değişkenli veri, korelasyon','AYT',1,'Tatilde tekrar'],['11','Matematik','Dörtgenler','AYT',1,'Tatilde tekrar'],['11','Matematik','Çokgenler','AYT',3,'Okulla birlikte'],['11','Matematik','Trigonometrik fonksiyonlar','AYT',0,'Okulla birlikte'],['11','Matematik','Üstel ve logaritmik fonksiyonlar','AYT',3,'Okulla birlikte'],['11','Matematik','Bileşke fonksiyon, fonksiyonlarda işlemler','AYT',3,'Okulla birlikte'],
+['9','Fizik','Fizik bilimi, ölçme, vektörler, temel kuvvetler','TYT',1,'Tatil 1'],['9','Fizik','Akışkanlar: basınç, kaldırma kuvveti','TYT',0,'2. hafta'],['9','Fizik','Isı-sıcaklık, hal değişimi, ısı aktarımı','TYT',0,'3. hafta'],['10','Fizik','Sabit ivmeli hareket','TYT',2,'Tatil 2'],['10','Fizik','İş, enerji, güç, enerji korunumu','TYT',0,'1. hafta'],['10','Fizik','Elektrik, basit devreler','TYT',1,'4. hafta'],['10','Fizik','Dalgalar','TYT',0,'5-6. hafta'],
+['11','Fizik','Serbest düşme','AYT',2,'Tatilde tekrar'],['11','Fizik','İki boyutta sabit ivmeli hareket','AYT',1,'Tatilde tekrar'],['11','Fizik','Newton yasaları, serbest cisim diyagramı','AYT',0,'1. hafta Joker + tatil'],['11','Fizik','Sürtünme kuvveti, limit hız','AYT',0,'2. hafta Joker + tatil'],['11','Fizik','Çembersel hareket','AYT',3,'Okulla birlikte'],['11','Fizik','Elektriksel kuvvet ve alan','AYT',3,'Okulla birlikte'],['11','Fizik','Manyetizma, indüksiyon, transformatörler','AYT',3,'Okulla birlikte'],['11','Fizik','Optik','AYT',3,'Okulla birlikte'],
+['9','Kimya','Atom, orbitaller, elektron dizilimi, periyodik tablo','TYT',0,'1-2. hafta'],['9','Kimya','Kimyasal bağlar, bileşiklerin adlandırılması','TYT',0,'3-4. hafta'],['9','Kimya','Katı ve sıvıların özellikleri','TYT',2,'5. hafta'],['10','Kimya','Kimyasal tepkimeler, stokiyometri','TYT',0,'6. hafta, Tatil 1'],['10','Kimya','Gazlar','TYT',1,'Tatil 2'],['10','Kimya','Çözeltiler, derişim','TYT',2,'7. hafta'],
+['11','Kimya','Tepkimelerde enerji','AYT',2,'Tatilde tekrar'],['11','Kimya','Tepkime hızı','AYT',2,'Tatilde tekrar'],['11','Kimya','Kimyasal denge','AYT',3,'Okulla birlikte'],['11','Kimya','Asit-baz dengesi','AYT',3,'Okulla birlikte'],['11','Kimya','Çözünürlük dengesi','AYT',3,'Okulla birlikte'],
+['9','Biyoloji','Canlıların ortak özellikleri, virüsler, sınıflandırma','TYT',0,'1-2. hafta'],['9','Biyoloji','Temel bileşenler, enzimler','TYT',0,'3-4. hafta'],['9','Biyoloji','Hücre, organeller, madde geçişi','TYT',0,'5-6. hafta'],['10','Biyoloji','Fotosentez, solunum, metabolizma','TYT',1,'Tatil, 7. hafta'],['10','Biyoloji','Ekoloji','TYT',2,'8-9. hafta'],
+['11','Biyoloji','Bitkilerde tepki, hormonlar','AYT',0,'3. hafta Joker + tatil'],['11','Biyoloji','Nöron, sinir sistemi, refleksler','AYT',1,'Tatilde tekrar'],['11','Biyoloji','Duyu organları','AYT',1,'Tatilde tekrar'],['11','Biyoloji','Kas-iskelet sistemi, bağışıklık','AYT',3,'Okulla birlikte'],['11','Biyoloji','Homeostazi, endokrin sistem','AYT',3,'Okulla birlikte']
+];
+const H=[
+['Forumda yazan bir öğrenci','Sayısal 2125.','11. sınıf başında TYT 60 net','11. sınıfı 84 netle bitirdi, 12\'nin ilk denemesinde 94 yaptı.','https://forum.donanimhaber.com/derece-ogrencisinden-yks-2024-tavsiyesi--156945002'],
+['Mustafa Özcan','Sayısal Türkiye 1.','Son senede 200 bin soru','Her gün önce konuya, sonra soruya çalıştı.','https://www.cnnturk.com/turkiye/yks-sayisal-birincisi-mustafa-ozcan-son-sene-200-bin-soru-cozdum-2026850'],
+['Berra Kuruş','Eşit ağırlık Türkiye 1.','İki yılda 80 bin soru','En çok yanlış yaptığı sorulara odaklandı.','https://www.dha.com.tr/gundem/yks-birincileri-basarilarinin-sirrini-anlatti-2476675'],
+['Şerif Efe','2026 YKS Türkiye 1.','Lise boyunca istikrarlı','Eksikleri biriktirmedi, kötü denemeyi analiz etti.','https://ykskocum.com/yks-turkiye-birincisi-2026-serif-efe-dartar/'],
+['Ahmet Eren Özyurtseven','Sayısal Türkiye 1., tam puan','Senin gibi fen liseli','Hiç aşırıya kaçmadı, uykusundan ödün vermedi.','https://www.milliyet.com.tr/gundem/yks-turkiye-birincisi-ahmet-eren-ozyurtseven-konustu-iste-tercih-edecegi-bolum-7410371'],
+['Kenan Şahin','TYT 45., Sayısal 52.','Dershanesiz, özel derssiz','Plana sadık kaldı, 12\'de telefonu bıraktı.','https://www.nigdehaber.com.tr/telefonu-birakti-planli-calisti-yksde-derece-elde-etti'],
+['Uslu','TYT Türkiye 1.','Disiplinli ama dengeli','Sistemine sadık kaldı, dinlenmeyi de ihmal etmedi.','https://www.nefes.com.tr/tytde-turkiye-birincisi-oldu-basarisinin-sirrini-acikladi-139994'],
+['Deniz Aydemir','YKS Türkiye 1.','Yanlışlarla barışık','Her yanlışın nedenini bulup düzeltti, netleri böyle arttı.','https://www.ntv.com.tr/egitim/galeri-yks-birincileri-basarilarinin-sirrini-anlatti,ZIhGrt5xQE2uq15BpExMiQ'],
+['Esat Yusuf Atik','Sayısal Türkiye 1.','Hedefi ilk 100\'dü','Hedefini net koydu ve ona göre çalıştı.','https://www.ntv.com.tr/egitim/galeri-yks-birincileri-basarilarinin-sirrini-anlatti,ZIhGrt5xQE2uq15BpExMiQ'],
+['Abdullah','Sayısal ek puan Türkiye 1.','Yanlışlarına odaklandı','Sevdiği derse değil, yanlış yaptığı derse çalıştı.','https://onedio.com/haber/2-aydan-az-zaman-kaldi-yks-de-ilk-100-e-giren-ogrenciler-calisma-yontemlerini-paylasti-1357145'],
+['Tuğsem Bahar','Türkiye 1., 500 tam puan','10. sınıf bitince başladı','Soruları hızlı çözüp zorlara geri dönmeyi öğrendi.','https://www.gzt.com/gundem/yks-birincisi-tugsem-bahar-basarisinin-sirrini-anlatti-10-sinifta-basladi-500-tam-puanla-turkiye-1incisi-oldu-kabatasli-gencin-ilham-veren-basarisi-4243427'],
+['Yunus Emre Aydoğan','YDT Fransızca Türkiye 1.','9. sınıfta başladı','Okul konularını zamanında bitirdi, çıkmış soruları çözdü.','https://www.dha.com.tr/gundem/yks-birincileri-basarilarinin-sirrini-anlatti-2476675'],
+['Miraç Koşar','TYT Türkiye 1., 500 tam puan','Sihirli formül yok','Sırrı: düzenli ve istikrarlı çalışmak.','https://halktv.com.tr/turkiye/tyt-birincisi-basarisinin-sirrini-tek-cumleyle-acikladi-1043919h'],
+['Emre Ekici','Eşit ağırlık Türkiye 1.','Son yılda 200 bin soru','Başarısını bir yılın değil, yılların emeği olarak anlattı.','https://www.sabah.com.tr/yasam/mucize-degil-cok-calismanin-karsiligi-6556542'],
+['Bir sayısal öğrencisi','Sayısal 14.400.','Mart başında TYT 78 net','Son 3 ayda eksiklerine yüklendi, YKS\'de TYT 101 yaptı.','https://www.destekalyks.com/blog/derece-ogrencileri-son-3-ay-netleri-ve-yks-sonuclari'],
+];
+const T=['Bir soruda 3 dakikadan fazla takılırsan işaretle ve geç. Blok bitince çözümüne bak.','Bugün yaptığın her yanlışın yanına nedenini yaz: bilmiyordum, unuttum, işlem hatası ya da süre.','Çalışırken telefonu başka bir yere koy. Göz önünde olması bile dikkatini bölüyor.','Konuyu çalıştıktan sonra kitabı kapat ve hatırladığın her şeyi 2 dakikada bir kâğıda yaz.','Paragraf sorusunda önce soru kökünü oku, sonra metni. Ne aradığını bilerek okursun.','Bloğun ortasında ara verme. Bloklar arasında 5 dakika kalk, yürü, su iç.','Uykunu kısma. Gün içinde öğrendiklerin uyurken kalıcı hale geliyor.','Çözümünü izleyerek anladığın soruyu 2 gün sonra çözüme bakmadan tekrar çöz.','Kolay soruları hızlı geç, zamanını zor sorulara sakla. Bunu Pazar mini denemesinde dene.','Fizikte her soruda önce şekli ve serbest cisim diyagramını çiz, sonra formüle geç.','Kimyada formülü ezberlemek yerine birimlerden türetmeyi dene. Unutsan bile yeniden bulursun.','Biyolojide bugünkü konunun bir kavram haritasını çiz. Bağlantılar ezberden daha kalıcı.','Denemeden sonraki ilk saatlerde analiz yapma. Akşam sakin kafayla yanlışlarına bak.','Bugünün en zor gelen konusunu Cuma\'nın Joker bloğuna not et.','Yorgun olduğun günde hedefi küçült ama sıfırlama. Tek blok bile serini korur.','Geometri sorusunda şekli kendi defterine büyükçe yeniden çiz. Çoğu ipucu çizerken görünür.','Problemlerde verilenleri önce bir tabloya dök, sonra denklemi kur.','Bir konuyu iki farklı kaynaktan soru çözerek pekiştir. Tek kitabın tarzına alışmak yanıltır.','Kendini başkasıyla değil, geçen haftaki kendinle kıyasla. Netler sekmesi tam bunun için.','Yanlış defterine sadece soruyu değil, doğru düşünce yolunu da yaz.','Anlamadığın yeri teneffüste öğretmenine sor. 2 dakikalık bir soru 2 saat kazandırır.','Paragrafta şıkları akıldan değil, metne geri dönerek ele.','Odaklanamıyorsan 25 dakika çalış, 5 dakika mola ver. İki tur sonra çoğu zaman açılırsın.','Her konu için tek bir formül kartı yap. Sıra beklerken bile göz atabilirsin.','Uyumadan önce bugün öğrendiğin üç şeyi kendine sesli anlat.','Başlamak istemediğin bloğa "sadece 5 dakika" diyerek gir. En zor kısım başlamak.','7. gün tekrarında zorlandığın soruları renkli işaretle, 21. gün tekrarında önce onlara bak.','Matematikte işlem hatası yapıyorsan, cevabı bulunca 10 saniye ayırıp sonucu tersinden kontrol et.','Bugün bir konuyu bir arkadaşına anlatmayı dene. Anlatamadığın yer, eksik olduğun yer.','Sporu bırakma. Hareket ettiğin günler odaklanmak daha kolay oluyor.','Haftanın konularını Pazar akşamı 5 dakikada gözden geçir. Pazartesi neyle başlayacağını bil.'];
+
+const STN=['Zayıf','Orta','İyi','Sırası gelmedi'];
+const STC=['var(--acc)','#f4b400','var(--bio)','light-dark(#d8d8de,#2f303b)'];
+const SEED=[{id:'s1',t:'2026-09-09',a:'Aydın Maarif TYT-1',tr:24.5,so:12.75,ma:22,fi:1,ki:0,bi:0},{id:'s2',t:'2026-12-08',a:'Orijinal TYT-1',tr:32.75,so:16.5,ma:17.25,fi:2.25,ki:4,bi:2.75},{id:'s3',k:'ayt',t:'2026-10-28',a:'Bilgi Sarmal AYT (11. sınıf)',tr:0,so:0,ma:24.25,fi:6.5,ki:7.5,bi:2.5}];
+const KR0=[{"id":"s1","k":"tyt","t":"2026-09-09","a":"AYDIN MAARİF TYT-1","dyb":{"tr":[27,10,3],"so":[14,5,1],"ma":[23,4,13],"fi":[1,0,6],"ki":[0,0,7],"bi":[0,0,6]},"q":[["Türkçe","Kelime ve Kelime Gruplar…","d"],["Türkçe","Cümleye Sözcük Yerleştir…","d"],["Türkçe","Sözcükte Anlam","d"],["Türkçe","Söz Öbeklerinde Anlam","y"],["Türkçe","Söz Öbeklerinde Anlam","d"],["Türkçe","Cümlede Anlam","d"],["Türkçe","Cümlede Anlam İlişkileri","d"],["Türkçe","Paragrafın Ana Düşüncesi","d"],["Türkçe","İsim","d"],["Türkçe","Zamir","d"],["Türkçe","Kısaltmaların Yazılması","d"],["Türkçe","Bitişik Yazılan Birleşik Keli…","y"],["Türkçe","Noktalama İşaretleri","y"],["Türkçe","Ses Bilgisi Genel","d"],["Türkçe","Yazım Kuralları","y"],["Türkçe","Çekim Ekleri","d"],["Türkçe","Düşünce Akışını Bozan Cü…","d"],["Türkçe","Paragrafı İki Parçaya Ayır…","d"],["Türkçe","Paragrafta Yardımcı Düşü…","d"],["Türkçe","Paragrafta Yardımcı Düşü…","d"],["Türkçe","Paragrafın Ana Düşüncesi","y"],["Türkçe","Paragrafın Ana Düşüncesi","d"],["Türkçe","Paragrafta Cümle Yoruml…","b"],["Türkçe","Paragrafta Yardımcı Düşü…","y"],["Türkçe","Paragrafın Ana Düşüncesi","d"],["Türkçe","Paragrafta Yardımcı Düşü…","d"],["Türkçe","Paragrafta Yardımcı Düşü…","d"],["Türkçe","Paragrafta Yardımcı Düşü…","d"],["Türkçe","Paragrafta Yardımcı Düşü…","d"],["Türkçe","Paragrafta Yardımcı Düşü…","d"],["Türkçe","Paragrafın Ana Düşüncesi","y"],["Türkçe","Paragrafta Cümle Yoruml…","d"],["Türkçe","Paragrafta Yardımcı Düşü…","d"],["Türkçe","Kelime ve Kelime Gruplar…","d"],["Türkçe","Cümlede Anlam","y"],["Türkçe","Cümlede Anlam","y"],["Türkçe","Düşünceyi Geliştirme Yoll…","y"],["Türkçe","Paragrafta Yardımcı Düşü…","d"],["Türkçe","Paragrafta Yardımcı Düşü…","b"],["Türkçe","Paragrafta Yardımcı Düşü…","b"],["Matematik","Gerçek sayıların üslü ve k…","d"],["Matematik","Gerçek sayıların üslü ve k…","b"],["Matematik","Gerçek sayıların üslü ve k…","d"],["Matematik","Gerçek Sayı Aralıkları","d"],["Matematik","Birden Çok Doğal Sayının …","d"],["Matematik","Sayı Kümeleri","y"],["Matematik","Gerçek Sayı Aralıkları","d"],["Matematik","Doğrusal Fonksiyonlarla …","d"],["Matematik","Doğrusal Fonksiyonlarla …","y"],["Matematik","Referans Fonksiyonlar ile …","d"],["Matematik","Gerçek Sayılarda Tanımlı …","d"],["Matematik","Doğrusal Fonksiyonlarla …","d"],["Matematik","Gerçek Sayılarda f(x) = 1/…","d"],["Matematik","Algoritma Temelli Proble…","d"],["Matematik","Algoritma Temelli Proble…","d"],["Matematik","Algoritma Temelli Proble…","b"],["Matematik","Birden Çok Doğal Sayının …","d"],["Matematik","İki Kategorik Değişkenin İl…","d"],["Matematik","Koşullu Olasılık","d"],["Matematik","Nicelikler Ve Değişimler …","d"],["Matematik","Nicelikler Ve Değişimler …","b"],["Matematik","Nicelikler Ve Değişimler …","d"],["Matematik","Nicelikler Ve Değişimler …","y"],["Matematik","Basit Olayların Olasılıkları","d"],["Matematik","Referans Fonksiyonlar ile …","b"],["Matematik","Nicelikler Ve Değişimler …","d"],["Matematik","Koşullu Olasılık ile Çıkarı…","b"],["Matematik","Referans Fonksiyonlar ile …","b"],["Matematik","Koşullu Olasılık ile Çıkarı…","b"],["Matematik","Sayma Stratejileri","b"],["Matematik","Eşlik ve Benzerlik Proble…","d"],["Matematik","Üçgende Açı Ve Kenarla İl…","d"],["Matematik","Eşlik ve Benzerlik Proble…","d"],["Matematik","Sinüs ve Kosinüs Teoreml…","b"],["Matematik","Dik Koordinat Sisteminde…","b"],["Matematik","Eşlik ve Benzerlik Proble…","d"],["Matematik","Üçgende Yardımcı Elema…","y"],["Matematik","Üçgende Yardımcı Elema…","b"],["Matematik","Üçgende Yardımcı Elema…","b"],["Matematik","Dik Koordinat Sisteminde…","b"],["Tarih","Türklerde Konargöçer Yaş…","d"],["Tarih","Türkistan'dan Türkiye'ye …","d"],["Tarih","Osmanlı Devleti'nde Ord…","d"],["Tarih","Trablusgarp ve Balkan Sa…","b"],["Tarih","XX. Yüzyıl Başlarında Osm…","d"],["Coğrafya","Coğrafya Biliminin Konusu","d"],["Coğrafya","Harita ve Harita Okuryaza…","d"],["Coğrafya","İklim","d"],["Coğrafya","Levha Hareketleri ve Yer …","y"],["Coğrafya","Ekonomik Sektörler ve G…","d"],["Felsefe","Felsefenin Bireysel ve Top…","y"],["Felsefe","Bilgi Felsefesinin Konusu, …","d"],["Felsefe","Ahlak Felsefesinin Temel …","d"],["Felsefe","Felsefi Sorular Soruyorum","y"],["Felsefe","Felsefenin Bilim, Din ve S…","d"],["Din Kültürü","Din ile din anlayışı arasın…","d"],["Din Kültürü","Din, Çevre ve Teknoloji","d"],["Din Kültürü","Din, Çevre ve Teknoloji","y"],["Din Kültürü","İslam Düşüncesinde İtika…","y"],["Din Kültürü","İslam Düşüncesinde İtika…","d"],["Fizik","Fizik Biliminin Alt Dalları","b"],["Fizik","Hareketin Temel Kavraml…","d"],["Fizik","Durgun Sıvılarda Basınç","b"],["Fizik","Basit Elektrik Devreleri","b"],["Fizik","Dalgalar Genel","b"],["Fizik","Isı İle m Hızı","b"],["Fizik","Enerji Biçimleri","b"],["Kimya","Atom Orbitalleri","b"],["Kimya","Sıvıların Kaynama Noktası","b"],["Kimya","Gazların Özellikleri ve Ga…","b"],["Kimya","Elektron Dizilimi","b"],["Kimya","Ka lar ve Özellikleri","b"],["Kimya","Kimyasal Değişim","b"],["Kimya","Kimyasal (Stokiyometrik) …","b"],["Biyoloji","Hücre Zarından Madde G…","b"],["Biyoloji","Canlılardaki Organik Bileş…","b"],["Biyoloji","Canlılar ve Genel Özellikleri","b"],["Biyoloji","Sindirim Sistemi","b"],["Biyoloji","Ekosistemde Madde ve E…","b"],["Biyoloji","Hücresel Solunum","b"]]},{"id":"s2","k":"tyt","t":"2026-12-08","a":"ORİJİNAL TYT 11 TG","dyb":{"tr":[34,5,1],"so":[17,2,1],"ma":[18,3,19],"fi":[3,3,1],"ki":[4,0,3],"bi":[3,1,2]},"q":[["Türkçe","Sözcükte Anlam","d"],["Türkçe","Sözcükte Anlam","y"],["Türkçe","Sözcükte Anlam","d"],["Türkçe","Sözcükte Anlam","b"],["Türkçe","Paragrafın Yapısı","y"],["Türkçe","Paragrafın Yapısı","d"],["Türkçe","Paragrafın Yapısı","d"],["Türkçe","Yazım Kuralları","d"],["Türkçe","Koşul Sonuç Sebep Sonuç…","d"],["Türkçe","Paragrafın Ana Düşüncesi","d"],["Türkçe","Yazarın Metni Yazma Amacı","d"],["Türkçe","Anlam İlişkilerine Göre C…","d"],["Türkçe","Paragrafın Yapısı","d"],["Türkçe","Paragrafın Ana Düşüncesi","y"],["Türkçe","Anlam İlişkilerine Göre C…","d"],["Türkçe","Noktalama İşaretleri","d"],["Türkçe","Noktalama İşaretleri","d"],["Türkçe","Yazım Kuralları","d"],["Türkçe","Metinleri Ölçütlere Göre …","d"],["Türkçe","Paragrafta Yardımcı Düşü…","d"],["Türkçe","Paragrafın Ana Düşüncesi","d"],["Türkçe","Paragrafın Konusu","d"],["Türkçe","Paragrafta Yardımcı Düşü…","d"],["Türkçe","Paragrafın Ana Düşüncesi","d"],["Türkçe","Anlam İlişkilerine Göre C…","d"],["Türkçe","Paragrafta Yardımcı Düşü…","d"],["Türkçe","Paragrafın Ana Düşüncesi","d"],["Türkçe","Paragrafta Yardımcı Düşü…","d"],["Türkçe","Paragrafta Yardımcı Düşü…","d"],["Türkçe","Paragrafın Ana Düşüncesi","d"],["Türkçe","Anlam İlişkilerine Göre C…","d"],["Türkçe","Paragrafın Ana Düşüncesi","d"],["Türkçe","Paragrafın Ana Düşüncesi","d"],["Türkçe","Sözcükte Anlam","d"],["Türkçe","Paragrafta Yardımcı Düşü…","d"],["Türkçe","Paragrafın Ana Düşüncesi","d"],["Türkçe","Paragrafın Ana Düşüncesi","d"],["Türkçe","Paragrafın Ana Düşüncesi","y"],["Türkçe","Sözcükte Anlam","y"],["Türkçe","Paragrafın Ana Düşüncesi","d"],["Matematik","İşlem Özellikleri","d"],["Matematik","İşlem Özellikleri","b"],["Matematik","Bölünebilme OBEB ve OK…","d"],["Matematik","Birden Çok Doğal Sayının …","d"],["Matematik","Gerçek Sayı Aralıkları","y"],["Matematik","Gerçek sayıların üslü ve k…","d"],["Matematik","Gerçek sayıların üslü ve k…","y"],["Matematik","Gerçek sayıların üslü ve k…","d"],["Matematik","Mutlak Değer Fonksiyonu","b"],["Matematik","Gerçek Sayı Aralıkları","d"],["Matematik","Bölünebilme","d"],["Matematik","Algoritma Temelli Proble…","d"],["Matematik","Algoritma Temelli Proble…","d"],["Matematik","Sayma Stratejileri","b"],["Matematik","Referans Fonksiyonlar ile …","b"],["Matematik","Gerçek sayıların üslü ve k…","b"],["Matematik","Doğrusal Fonksiyonlarla …","d"],["Matematik","Mantık Bağlaçları Ve Nice…","b"],["Matematik","Tek Nicel Değişken İçeren…","d"],["Matematik","İki Kategorik Değişkenin İl…","y"],["Matematik","Algoritma Temelli Proble…","d"],["Matematik","Algoritma Temelli Proble…","d"],["Matematik","Gerçek Sayılarda Tanımlı …","d"],["Matematik","Doğrusal Fonksiyonlarla …","d"],["Matematik","Gerçek Sayılarda f(x) = √x…","b"],["Matematik","Doğrusal Fonksiyonlarla …","b"],["Matematik","Gerçek Sayılarda Tanımlı …","d"],["Matematik","Sayma Stratejileri","b"],["Matematik","Olasılığa İlişkin Akıl Yürüt…","b"],["Matematik","Eşlik ve Benzerlik Proble…","d"],["Matematik","Üçgende Açı Ve Kenarla İl…","b"],["Matematik","Gerçek Sayılarda f(x) = √x…","b"],["Matematik","Üçgende Açı Ve Kenarla İl…","d"],["Matematik","Üçgende Yardımcı Elema…","b"],["Matematik","Üçgende Yardımcı Elema…","b"],["Matematik","Üçgenlerde Eşlik ve Benz…","b"],["Matematik","Dik Üçgende Trigonometr…","b"],["Matematik","Dik Üçgende Trigonometr…","b"],["Matematik","Dik Koordinat Sisteminde…","b"],["Matematik","Dik Koordinat Sisteminde…","b"],["Tarih","Tarihin Doğası","d"],["Tarih","Tarihin Doğası","d"],["Tarih","Orta Çağ’daki Medeniyet …","d"],["Tarih","Osmanlı Devleti'nin Ciha…","d"],["Tarih","Tarım Devrimi’nin Etkisi","d"],["Coğrafya","Yerleşmelerin Fonksiyonl…","d"],["Coğrafya","Bölgeler, Ülkeler ve Küres…","d"],["Coğrafya","İklim Sisteminde Yaşanan…","d"],["Coğrafya","Türkiye’nin Coğrafi Konu…","d"],["Coğrafya","Aşınma, Taşınma ve Birik…","d"],["Felsefe","Varlık Felsefesinin Konus…","b"],["Felsefe","Bilgi Felsefesinin Konusu, …","d"],["Felsefe","Sanat Felsefesinin Temel …","d"],["Felsefe","Felsefenin Anlamı ve Geli…","d"],["Felsefe","Felsefenin Anlamı ve Geli…","y"],["Din Kültürü","İslam’da bilgi kaynakları","d"],["Din Kültürü","İslam’da bilgi kaynakları","y"],["Din Kültürü","İslam Düşüncesinde İtika…","d"],["Din Kültürü","İnsan ve İbadet","d"],["Din Kültürü","Hz. Muhammed’in Beşerî…","d"],["Fizik","Elektrik Akımı","d"],["Fizik","Yatay Doğrultuda Sabit İv…","d"],["Fizik","Hareketin Temel Kavraml…","d"],["Fizik","Kaldırma Kuvveti","b"],["Fizik","Dalgaların Temel Kavraml…","y"],["Fizik","Enerji Biçimleri","y"],["Fizik","İş, Enerji ve Güç","y"],["Kimya","Bileşiklerin Adlandırılması","b"],["Kimya","Derişim Birimleri","d"],["Kimya","Atom Orbitalleri","b"],["Kimya","Kimyasal Tepkimelerin Ol…","b"],["Kimya","Sıvıların Viskozitesi","d"],["Kimya","Sıvıların Viskozitesi","d"],["Kimya","Gazlar","d"],["Biyoloji","Canlılar ve Genel Özellikleri","d"],["Biyoloji","Fotosentez","d"],["Biyoloji","Canlılar ve Genel Özellikleri","b"],["Biyoloji","Canlılar ve Genel Özellikleri","b"],["Biyoloji","Ekolojik Ayak İzinin Küçül…","d"],["Biyoloji","Fotosentez","y"]]},{"id":"s3","k":"ayt","t":"2026-10-28","a":"11. SINIF BİLGİ SARMAL MAARİF SÜREÇ İZLEME","dyb":{"ma":[25,3,2],"fi":[7,2,1],"ki":[8,2,0],"bi":[4,6,0]},"q":[["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","İki Nicel Değişkenli Ver…","y"],["Matematik","Nicel Veri Toplama Pla…","d"],["Matematik","Nicel Veri Toplama Pla…","d"],["Matematik","Nicel Veri Toplama Pla…","d"],["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","İki Nicel Değişkenli Ver…","b"],["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","İki Nicel Değişkenli Ver…","y"],["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","İki Nicel Değişkenli Ver…","b"],["Matematik","İki Nicel Değişkenli Ver…","y"],["Matematik","İki Nicel Değişkenli Ver…","d"],["Fizik","Serbest Düşme Hareke…","d"],["Fizik","Serbest Düşme","d"],["Fizik","Serbest Düşme","y"],["Fizik","Serbest Düşme","d"],["Fizik","Serbest Düşme","d"],["Fizik","İki Boyutta Sabit İvmel…","b"],["Fizik","İki Boyutta Sabit İvmel…","d"],["Fizik","İki Boyutta Sabit İvmel…","d"],["Fizik","Serbest Düşen Cisimler","d"],["Fizik","Kuvvet ve Hareket","y"],["Kimya","Fiziksel ve Kimyasal De…","d"],["Kimya","Fiziksel ve Kimyasal De…","d"],["Kimya","Tepkime Oranı","d"],["Kimya","Fiziksel ve Kimyasal De…","y"],["Kimya","Maddelerin Enerji Kay…","y"],["Kimya","Maddelerin Enerji Kay…","d"],["Kimya","Bağ Enerjileriyle Tepki…","d"],["Kimya","Kimyasal Tepkimelerin …","d"],["Kimya","Bağ Enerjileriyle Tepki…","d"],["Kimya","Bağ Enerjileriyle Tepki…","d"],["Biyoloji","Canlılık ve Tepki","d"],["Biyoloji","Canlılık ve Tepki","y"],["Biyoloji","Bitkisel Hormonlar","y"],["Biyoloji","Bitkisel Hormonlar","d"],["Biyoloji","Bitkisel Hormonlar","y"],["Biyoloji","Bitkisel Hormonlar","y"],["Biyoloji","Bitkisel Hormonlar","y"],["Biyoloji","Bitkisel Hormonlar","d"],["Biyoloji","Bitkisel Hormonlar","d"],["Biyoloji","Bitkilerdeki Tepki Mek…","y"]]},{"id":"s4","k":"tyt","t":"2026-11-26","a":"11. SINIF HIZ KTS","dyb":{"ma":[18,8,4],"fi":[4,4,2],"ki":[9,0,1],"bi":[7,2,1]},"q":[["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","İki Nicel Değişkenli Ver…","d"],["Matematik","Başkaları Tarafından O…","y"],["Matematik","Başkaları Tarafından O…","y"],["Matematik","İki Nicel Değişkenli Ver…","y"],["Matematik","Başkaları Tarafından O…","d"],["Matematik","Başkaları Tarafından O…","y"],["Matematik","Dörtgenlerin Özellikleri","d"],["Matematik","Dörtgenlerin Özellikleri","b"],["Matematik","Dörtgenlerin Özellikleri","d"],["Matematik","Dörtgenlerin Özellikleri","y"],["Matematik","Dörtgenlerin Özellikleri","d"],["Matematik","Dörtgenlerin Özellikleri","b"],["Matematik","Dörtgenlerin Özellikleri","d"],["Matematik","Dörtgenlerin Özellikleri","d"],["Matematik","Dörtgenlerin Özellikleri","b"],["Matematik","Dörtgenlerin Özellikleri","b"],["Matematik","Dörtgenlerin Özellikleri","d"],["Matematik","Dörtgenlerin Özellikleri","d"],["Matematik","Dörtgenlerin Özellikleri","d"],["Matematik","Dörtgenlerin Özellikleri","y"],["Matematik","Dörtgenlerin Özellikleri","d"],["Matematik","Dörtgenlerin Özellikleri","d"],["Matematik","Dörtgenlerin Özellikleri","d"],["Matematik","Dörtgenlerin Özellikleri","d"],["Matematik","Dörtgenlerin Özellikleri","y"],["Matematik","Dörtgenlerin Özellikleri","y"],["Fizik","Yeryüzünde Hareket","y"],["Fizik","Serbest Cisim Diyagramı","d"],["Fizik","İki Boyutta Sabit İvmel…","d"],["Fizik","Statik ve Kinetik Sürtü…","b"],["Fizik","Serbest Cisim Diyagramı","y"],["Fizik","İki Boyutta Sabit İvmel…","d"],["Fizik","Serbest Cisim Diyagramı","y"],["Fizik","Statik ve Kinetik Sürtü…","b"],["Fizik","Serbest Cisim Diyagramı","y"],["Fizik","Newton’ın Hareket Yas…","d"],["Kimya","Kimyasal Değişim","d"],["Kimya","Kimyasal Değişim","d"],["Kimya","Maddelerin Enerji Kay…","d"],["Kimya","Bağ Enerjileriyle Tepki…","d"],["Kimya","Bağ Enerjileriyle Tepki…","d"],["Kimya","Standart Oluşum Ental…","d"],["Kimya","Standart Oluşum Ental…","d"],["Kimya","Kimyasal Tepkimelerin …","d"],["Kimya","Tepkime Hızına Etki Ed…","b"],["Kimya","Tepkime Hızına Etki Ed…","d"],["Biyoloji","Bitkisel Hormonlar","d"],["Biyoloji","Bitkisel Hormonlar","d"],["Biyoloji","Bitkilerdeki Tepki Mek…","d"],["Biyoloji","Duyu Organları","b"],["Biyoloji","İnsanda Sinir Sistemi","d"],["Biyoloji","Bitkilerdeki Tepki Mek…","y"],["Biyoloji","Farklı Canlıların Uyara…","d"],["Biyoloji","İnsanda Sinir Sistemi","d"],["Biyoloji","Duyu Organları","d"],["Biyoloji","Duyu Organları","y"]]}];
+SEED.forEach(x=>{const k=KR0.find(r=>r.id===x.id);if(k)x.dyb=k.dyb});
+const CUR={
+Matematik:{
+'9':[['Sayılar',1,['Gerçek sayılar ve sayı kümeleri','Üslü ifadeler','Köklü ifadeler','Sayı aralıkları']],
+['Nicelikler ve Değişimler',0,['Doğrusal fonksiyonlar','Mutlak değer fonksiyonu','Doğrusal denklem ve eşitsizlikler','Mutlak değerli denklem ve eşitsizlikler']],
+['Geometrik Şekiller',1,['Üçgende açı-kenar bağıntıları','Üçgen eşitsizliği']],
+['Eşlik ve Benzerlik',0,['Üçgenlerde eşlik','Üçgenlerde benzerlik','Tales, Öklid, Pisagor']],
+['Algoritma ve Bilişim',1,['Algoritma temelli problemler','Mantık bağlaçları ve niceleyiciler']],
+['İstatistiksel Araştırma',2,['Tek nicel değişkenli veri','Merkezi eğilim ve yayılım ölçüleri','Veriyi grafikle gösterme']],
+['Veriden Olasılığa',0,['Deneysel olasılık','Teorik olasılık']]],
+'10':[['Sayılar',2,['Asal sayılar','Bölünebilme','EBOB-EKOK']],
+['Nicelikler ve Değişimler',0,['Fonksiyon kavramı','Karesel fonksiyonlar','Karekök fonksiyonu','Rasyonel fonksiyonlar','Fonksiyonlarda dönüşümler','Ters fonksiyon','Denklem ve eşitsizlik çözümleri']],
+['Sayma, Algoritma ve Bilişim',0,['Toplama ve çarpma yoluyla sayma','Permütasyon ve kombinasyon','Algoritma']],
+['Geometrik Şekiller',0,['Dik üçgende trigonometrik oranlar','Trigonometrik özdeşlikler','Üçgende yardımcı elemanlar','Üçgende alan','Sinüs ve kosinüs teoremleri']],
+['Analitik İnceleme',0,['Koordinat düzlemi, iki nokta arası uzaklık','Doğrunun denklemi']],
+['İstatistik ve Olasılık',1,['İki kategorik değişkenli veri','Koşullu olasılık']]],
+'11':[['İstatistiksel Araştırma',1,['İki nicel değişkenli veri','Korelasyon']],
+['Geometrik Şekiller',1,['Dörtgenler','Çokgenler']],
+['Trigonometrik Fonksiyonlar',0,['Birim çember',['Trigonometrik fonksiyonlar',0],['Trigonometrik grafikler',3],['Trigonometrik dönüşümler',3],['Trigonometrik denklemler',3]]],
+['Üstel ve Logaritmik Fonksiyonlar',3,['Üstel fonksiyonlar','Logaritma','Üstel-logaritmik denklem ve eşitsizlikler']],
+['Bileşke Fonksiyon',3,['Fonksiyonlarda dört işlem','Bileşke fonksiyon']]]},
+Fizik:{
+'9':[['Fizik Bilimi',1,['Fizik bilimi ve alt dalları','Ölçme ve birimler']],
+['Kuvvet ve Hareket',1,['Vektörler','Temel kuvvetler','Hareket türleri']],
+['Akışkanlar',0,['Basınç','Kaldırma kuvveti','Bernoulli ilkesi']],
+['Enerji',0,['Isı ve sıcaklık','Hal değişimi','Isıl denge','Isı aktarımı']]],
+'10':[['Hareket ve Kuvvet',2,['Sabit hızlı hareket','Sabit ivmeli hareket',['Newton\'ın hareket yasaları',1]]],
+['Enerji',0,['İş ve güç','Mekanik enerji','Enerji korunumu']],
+['Elektrik',1,['Elektrik akımı ve direnç','Basit elektrik devreleri','Elektriksel güç']],
+['Dalgalar',0,['Dalga temel kavramları','Yay ve su dalgaları','Ses dalgaları','Işık dalgaları']]],
+'11':[['Kuvvet ve Hareket',0,[['Serbest düşme',2],['İki boyutta sabit ivmeli hareket',1],'Newton yasaları, serbest cisim diyagramı','Sürtünme kuvveti',['Limit hız',1],['Düzgün çembersel hareket',1]]],
+['Elektrik ve Manyetizma',3,['Elektriksel kuvvet','Elektriksel alan','Manyetik alan','Manyetik kuvvet','İndüksiyon','Transformatörler']],
+['Optik',3,['Aydınlanma','Düzlem aynalar','Küresel aynalar','Kırılma','Mercekler','Prizmalar']]]},
+Kimya:{
+'9':[['Etkileşim',0,[['Kimya hayattır',1],'Atom teorileri','Orbitaller ve elektron dizilimi','Periyodik özellikler']],
+['Çeşitlilik',0,['Kimyasal bağlar','Lewis yapıları','Polarlık','Bileşiklerin adlandırılması',['Moleküller arası etkileşimler',1],['Katılar ve sıvılar',2]]],
+['Sürdürülebilirlik',1,['Nanoparçacıklar','Yeşil kimya']]],
+'10':[['Etkileşim',0,['Kimyasal tepkimeler','Mol kavramı','Stokiyometri',['Gazlar',1]]],
+['Çeşitlilik',2,['Çözünme','Çözünürlük','Derişim','Koligatif özellikler']],
+['Sürdürülebilirlik',1,['Yeşil kimya','Atmosfer kimyası']]],
+'11':[['Etkileşim',2,['Tepkimelerde enerji','Tepkime hızı']],
+['Çeşitlilik',3,[['Kimyasal denge',1],'Asit-baz dengesi','Çözünürlük dengesi']],
+['Sürdürülebilirlik',3,['Nanoteknoloji','Yeşil hidrojen','Mikroplastikler']]]},
+Biyoloji:{
+'9':[['Yaşam',0,['Biyoloji ve bilim','Canlıların ortak özellikleri','Virüsler','Sınıflandırma','Biyoçeşitlilik']],
+['Organizasyon',0,['İnorganik moleküller','Karbonhidrat, yağ, protein','Enzimler','Nükleik asitler ve vitaminler','Hücre ve organeller','Hücre zarından madde geçişi','Hücreden organizmaya']]],
+'10':[['Enerji',1,['Fotosentez','Kemosentez','Hücresel solunum','Fermantasyon','Sindirim']],
+['Ekoloji',2,['Ekosistem','Popülasyon','Besin zinciri','Madde döngüleri','Sürdürülebilirlik']]],
+'11':[['Tepki',1,['Canlılarda tepki',['Bitkilerde tepki ve hormonlar',0],'Nöron ve sinir sistemi','Duyu organları','Destek ve hareket sistemi',['Bağışıklık',3]]],
+['Homeostazi',3,['Homeostazinin önemi','Endokrin sistem','Dolaşım sistemi','Solunum sistemi','Boşaltım sistemi','Homeostazi bozuklukları']]]}};
+const NK=[['tr','Türkçe','--tr'],['so','Sosyal','--tek'],['ma','Matematik','--mat'],['fi','Fizik','--fiz'],['ki','Kimya','--kim'],['bi','Biyoloji','--bio']];
+let nk='tyt';
+const NC={tyt:{max:120,keys:NK,grid:[0,30,60,90,120],q:{tr:40,so:20,ma:40,fi:7,ki:7,bi:6}},ayt:{max:80,keys:NK.slice(2),grid:[0,20,40,60,80],q:{ma:40,fi:14,ki:13,bi:13}}};
+const DK={'Türkçe':'tr','Edebiyat':'tr','Tarih':'so','Coğrafya':'so','Felsefe':'so','Din Kültürü':'so','Matematik':'ma','Fizik':'fi','Kimya':'ki','Biyoloji':'bi'};
+const DC={tr:'--tr',so:'--tek',ma:'--mat',fi:'--fiz',ki:'--kim',bi:'--bio'};
+
+let S={done:{},wk:{},st:{},nets:[],hide:[],kr:[],cs:{},prog:null};
+let ready=false,dbOK=false,db=null,tmr=null,stat='Yükleniyor…';
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const msg=t=>{const m=$('msg');if(m)m.textContent=t};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const now=new Date();
+const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+let curW=0;W.forEach((w,i)=>{if(pd(w.s)<=today)curW=i});
+let curD=today<pd(W[0].s)?0:(today.getDay()+6)%7;
+let selW=curW,selD=curD,view='program',md='Matematik',ms='11',kf='Hepsi',openN=null,kbusy=false,kmsg='',lastRing=null;
+let tm={b:-1,left:0,full:0,run:false,iv:null};
+
+const clean=o=>{const n={done:{},wk:{},st:{},nets:[],hide:[],kr:[],cs:{},prog:null};if(!o||typeof o!=='object')return n;
+ try{n.prog=o.prog?normProg(o.prog):null}catch(e){n.prog=null}
+ for(const k in o.done||{})if(o.done[k]===true&&/^\d+\|\d\|\d+$/.test(k))n.done[k]=true;
+ for(const k in o.wk||{})if(o.wk[k]===true&&/^\d+$/.test(k))n.wk[k]=true;
+ for(const k in o.st||{}){const v=o.st[k];if(/^\d+$/.test(k)&&Number.isInteger(v)&&v>=0&&v<4)n.st[k]=v}
+ if(Array.isArray(o.nets))n.nets=o.nets.filter(x=>x&&typeof x.id==='string').map(x=>({id:x.id,k:x.k==='ayt'?'ayt':'tyt',t:String(x.t||''),a:String(x.a||''),tr:+x.tr||0,so:+x.so||0,ma:+x.ma||0,fi:+x.fi||0,ki:+x.ki||0,bi:+x.bi||0,...(cleanDyb(x.dyb)?{dyb:cleanDyb(x.dyb)}:{})}));
+ if(Array.isArray(o.kr))n.kr=o.kr.filter(x=>x&&typeof x.id==='string'&&Array.isArray(x.q)).map(x=>({id:x.id,k:x.k==='ayt'?'ayt':'tyt',t:String(x.t||''),a:String(x.a||''),q:x.q.filter(q=>Array.isArray(q)&&q.length===3&&['d','y','b'].includes(q[2])).map(q=>[String(q[0]),String(q[1]),q[2]]).slice(0,200)}));
+ for(const k in o.cs||{}){const v=o.cs[k];if(typeof k==='string'&&Number.isInteger(v)&&v>=0&&v<4)n.cs[k]=v}
+ if(Array.isArray(o.hide))n.hide=o.hide.filter(x=>typeof x==='string');return n};
+const cleanDyb=d=>{if(!d||typeof d!=='object')return null;const r={};for(const k of ['tr','so','ma','fi','ki','bi'])if(Array.isArray(d[k])&&d[k].length===3)r[k]=d[k].map(v=>Math.max(0,Math.round(+v||0)));return Object.keys(r).length?r:null};
+const local=()=>{try{const t=localStorage.getItem('calismaPlani');if(t)S=clean(JSON.parse(t))}catch(e){}};
+const save=()=>{try{localStorage.setItem('calismaPlani',JSON.stringify(S))}catch(e){}
+ if(typeof cpush==='function')cpush()};
+
+const dk=(wi,d,b)=>`${wi}|${d}|${b}`;
+const dayDone=(wi,d)=>D[d].filter((_,b)=>S.done[dk(wi,d,b)]).length;
+const weekDone=wi=>D.reduce((a,_,d)=>a+dayDone(wi,d),0);
+const idxOf=date=>{let wi=-1;W.forEach((w,i)=>{if(pd(w.s)<=date)wi=i});if(wi<0)return null;const d=Math.round((date-pd(W[wi].s))/864e5);return d>6?null:[wi,d]};
+function streak(){let n=0,d=today;const t=idxOf(d);if(!t||dayDone(t[0],t[1])===0)d=add(d,-1);
+ for(;;){const x=idxOf(d);if(!x||dayDone(x[0],x[1])===0)break;n++;d=add(d,-1)}return n}
+const mm=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+let START=pd(W[0].s),END=pd('2027-06-18');
+const PROMPT="Sana ders çalışma programımı veriyorum (PDF ya da fotoğraf olarak ekte). Bunu LUMIO adlı çalışma uygulamasının okuyabileceği JSON koduna çevir.\n\nKURALLAR\n1. Cevap olarak SADECE tek bir JSON kod bloğu ver. Öncesinde ya da sonrasında açıklama yazma.\n2. Programda olmayan hiçbir şey uydurma. Okuyamadığın kısmı atla.\n3. Biçim tam olarak şöyle olsun:\n\n{\n  \"ad\": \"Programın kısa adı\",\n  \"gunler\": {\n    \"pzt\": [ { \"zaman\": \"17:00\", \"ders\": \"Matematik\", \"gorev\": \"{Matematik}: 30 soru\", \"dk\": 45 } ],\n    \"sal\": [], \"car\": [], \"per\": [], \"cum\": [], \"cmt\": [], \"paz\": []\n  },\n  \"haftalar\": [\n    { \"baslangic\": \"2026-12-14\", \"ad\": \"1. hafta\", \"konular\": { \"Matematik\": \"Türev\", \"Fizik\": \"Optik\" }, \"not\": \"\" }\n  ]\n}\n\n4. \"gunler\": haftanın 7 günü için çalışma blokları, programdaki sırayla. Çalışma olmayan gün boş liste [] olsun.\n   - \"zaman\": saat ya da bölüm adı (ör. \"17:00\", \"Etüt 1\", \"Sabah\").\n   - \"ders\": kısa ders adı (ör. \"Matematik\", \"Fizik\", \"Türkçe\", \"Tekrar\", \"Deneme\").\n   - \"gorev\": o blokta ne yapılacağı, kısa ve net (ör. \"Paragraf: 20 soru\").\n   - \"dk\": blok süresi, dakika olarak sadece sayı. Program süre vermiyorsa saatlerden hesapla, o da yoksa 45 yaz.\n5. \"haftalar\": Program haftadan haftaya farklı konular veriyorsa her hafta için bir kayıt yaz:\n   - \"baslangic\": o haftanın PAZARTESİ tarihi, YYYY-AA-GG biçiminde.\n   - \"konular\": ders adı → o haftanın konusu (ör. \"Matematik\": \"Türev\"). Ders adlarını \"gunler\" içindekiyle aynı yaz.\n   - \"gorev\" içinde o haftanın konusunu {Ders adı} diye yaz, ör. \"{Matematik}: 30 soru\". Uygulama her hafta yerine o haftanın konusunu koyar.\n   - \"not\": varsa o haftaya özel kısa not (tatil, sınav haftası gibi), yoksa \"\".\n6. Program her hafta aynıysa \"haftalar\": [] yaz.\n7. JSON geçerli olsun: çift tırnak kullan, sonda fazladan virgül bırakma.\n";
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const monOf=d=>add(d,-((d.getDay()+6)%7));
+const trn=v=>String(v).toLocaleLowerCase('tr').replace(/[çğıöşü]/g,c=>({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u'}[c])).trim();
+function dayIx(k){const x=trn(k);if(/^(cmt|cumartesi|sat|6$)/.test(x))return 5;if(/^(pzt|pazartesi|mon|1$)/.test(x))return 0;if(/^(paz|pazar|sun|7$|0$)/.test(x))return 6;if(/^(sal|tue|2$)/.test(x))return 1;if(/^(car|wed|3$)/.test(x))return 2;if(/^(per|thu|4$)/.test(x))return 3;if(/^(cum|fri|5$)/.test(x))return 4;return -1}
+const str=(v,n)=>v==null?'':String(v).replace(/\s+/g,' ').trim().slice(0,n);
+function normProg(p){if(!p||typeof p!=='object')return null;
+ let g=[[],[],[],[],[],[],[]],h=[];
+ if(Array.isArray(p.g)&&p.g.length===7&&Array.isArray(p.h)){g=p.g.map(d=>Array.isArray(d)?d.filter(b=>Array.isArray(b)&&b.length===4).map(b=>[str(b[0],30),str(b[1],30)||'Ders',str(b[2],160),Math.max(5,Math.min(300,Math.round(+b[3]||45)))]).slice(0,12):[]);
+  h=p.h.filter(w=>w&&/^\d{4}-\d{2}-\d{2}$/.test(w.s)).map(w=>({s:w.s,ad:str(w.ad,30),k:Object.fromEntries(Object.entries(w.k||{}).slice(0,12).map(([a,b])=>[str(a,20),str(b,80)])),o:str(w.o,160)}))}
+ else{const G=p.gunler||p.days||{};const ent=Array.isArray(G)?G.map((v,i)=>[i,v]):Object.entries(G).map(([k,v])=>[dayIx(k),v]);
+  for(const[i,v]of ent){if(i<0||i>6||!Array.isArray(v))continue;g[i]=v.filter(b=>b&&typeof b==='object').map(b=>[str(b.zaman??b.saat??b.time??'',30),str(b.ders??b.subject??b.lesson??'',30)||'Ders',str(b.gorev??b.görev??b.task??b.aciklama??'',160),Math.max(5,Math.min(300,Math.round(+(b.dk??b.dakika??b.sure??b.süre??b.minutes)||45)))]).slice(0,12)}
+  const HW=Array.isArray(p.haftalar||p.weeks)?(p.haftalar||p.weeks):[];
+  const m=new Map();for(const w of HW){if(!w||typeof w!=='object')continue;const b=str(w.baslangic??w.başlangıç??w.start,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(b))continue;const s=iso(monOf(pd(b)));const k={};const K=w.konular||w.topics||{};if(K&&typeof K==='object')Object.entries(K).slice(0,12).forEach(([a,c])=>{if(c!=null&&String(c).trim())k[str(a,20)]=str(c,80)});m.set(s,{s,ad:str(w.ad,30),k,o:str(w.not??w.note,160)})}
+  h=[...m.values()].sort((a,b)=>a.s<b.s?-1:1).slice(0,60)}
+ if(!g.some(d=>d.length))return null;
+ if(!h.length){const st=monOf(today);for(let i=0;i<26;i++)h.push({s:iso(add(st,i*7)),ad:'',k:{},o:''})}
+ return {ad:str(p.ad??p.name,40)||'Programım',g,h}}
+const fill=(t,k)=>t.replace(/\{([^}]{1,20})\}/g,(m,x)=>{const key=Object.keys(k).find(a=>trn(a)===trn(x));return key?k[key]:x});
+function applyProg(){const p=S.prog&&S.prog.g?S.prog:null;CUSTOM=p;
+ if(p){W=p.h.map((w,i)=>({n:String(i+1),s:w.s,ad:w.ad,o:w.o,k:w.k}));D=p.g.map(day=>day.map(([z,d,t,m])=>[z||'Blok',d,w=>fill(t||d,w.k||{}),m]));END=add(pd(W[W.length-1].s),6)}
+ else{W=W0;D=D0;END=pd('2027-06-18')}
+ TOT=D.reduce((a,d)=>a+d.length,0)||1;START=pd(W[0].s);curW=0;W.forEach((w,i)=>{if(pd(w.s)<=today)curW=i});curD=today<START?0:(today.getDay()+6)%7;selW=curW;selD=curD;tm.b=-1;try{route()}catch(e){}}
+function parseProg(t){let x=String(t||'').trim();x=x.replace(/^```[a-z]*\s*/i,'').replace(/```\s*$/,'');const a=x.indexOf('{'),b=x.lastIndexOf('}');if(a<0||b<a)throw new Error('Kodda { } bulunamadı. Yapay zekânın verdiği kodun tamamını kopyaladığından emin ol.');
+ let o;try{o=JSON.parse(x.slice(a,b+1))}catch(e){try{o=JSON.parse(x.slice(a,b+1).replace(/,\s*([}\]])/g,'$1').replace(/[“”]/g,'"'))}catch(e2){throw new Error('Kod bozuk görünüyor. Yapay zekâdan "geçerli JSON olarak tekrar ver" iste.')}}
+ const p=normProg(o);if(!p)throw new Error('Kodda hiç çalışma bloğu yok. Programın doğru dosyasını eklediğinden emin ol.');return p}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){}
+ try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}
+function pgCard(){const tot=D.reduce((a,d)=>a+d.reduce((x,b)=>x+b[3],0),0);
+ return `<div class="card rise pgc"><div class="pgh"><div><small>Programın</small><b>${CUSTOM?esc(CUSTOM.ad):'LUMIO · 11. sınıf Sayısal'}</b><span>${W.length} hafta · haftada ${Math.round(tot/6)/10} saat</span></div><button class="del" id="pgOpen" aria-expanded="${pgOpen}">${pgOpen?'Kapat':'Kendi programını yükle'}</button></div>
+ ${pgOpen?`<div class="pgp"><h3>Kendi programını nasıl yüklersin?</h3>
+ <ol class="pgs"><li><b>Komutu kopyala.</b><button class="btn" id="pgCopy">Komutu kopyala</button><p class="leg" id="pgcm"></p></li>
+ <li><b>Bir yapay zekâ uygulamasını aç.</b> ChatGPT, Claude, Gemini ya da Copilot olur. Programının PDF'ini ya da fotoğrafını ekle, kopyaladığın komutu yapıştır ve gönder.</li>
+ <li><b>Gelen kodu kopyala.</b> Kod kutusunun köşesindeki kopyala düğmesine dokun, kodun tamamı alınsın.</li>
+ <li><b>Buraya yapıştır ve yükle.</b><textarea id="pgIn" rows="5" placeholder="Yapay zekânın verdiği kodu buraya yapıştır" spellcheck="false">${esc(pgText)}</textarea><button class="btn" id="pgLoad">Programı yükle</button><p class="leg" id="pgMsg" role="status"></p></li></ol>
+ <details class="pgd"><summary>Komutu göster</summary><pre>${esc(PROMPT)}</pre></details>
+ <p class="leg">Yeni program yüklenince işaretlediğin bloklar sıfırlanır. Denemelerin, karnelerin ve müfredat durumların kalır.</p>
+ ${CUSTOM?`<button class="del" id="pgReset" style="margin-top:10px">LUMIO programına geri dön</button>`:''}</div>`:''}</div>`}
+const frac=d=>Math.max(0,Math.min(1,(d-START)/(END-START)));
+
+const DI=Math.max(0,Math.round((today-pd('2026-12-14'))/864e5));let hOff=0;
+function daily(){const h=H[(DI+hOff)%H.length],t=T[DI%T.length];let host='';try{host=new URL(h[4]).hostname.replace('www.','')}catch(e){}
+ $('daily').innerHTML=`<div class="dc"><div class="k"><i></i>Günün derece hikâyesi</div><div class="rk">${esc(h[1])}</div><div class="who">${esc(h[0])}</div><span class="sit">${esc(h[2])}</span><p>${esc(h[3])}</p><div class="src" style="justify-content:flex-end;margin-top:4px"><button class="nx" id="hnx">Sonraki</button></div></div>
+ <div class="dc tp"><div class="k"><i></i>Günün tavsiyesi</div><p style="margin-top:10px">${esc(t)}</p></div>`;}
+function head(){
+ $('today').textContent=`${DL[curD]}, ${today.getDate()} ${M[today.getMonth()]} · ${wl(W[curW])}`;
+ $('nStreak').textContent=streak();
+ {const l=$('sLeftL');if(l)l.textContent=CUSTOM?'gün kaldı, program sonuna':'gün kaldı, yıl sonuna'}
+ $('sLeft').textContent=Math.max(0,Math.round((END-today)/864e5));
+ $('sWeek').textContent=`%${Math.round(weekDone(curW)/TOT*100)}`;
+ $('sRoad').textContent=`${Object.keys(S.wk).length}/${W.length}`;
+}
+function route(){
+ const P='M20 150 C 170 30, 300 200, 450 120 S 720 20, 830 90 S 950 140, 980 70';
+ $('route').innerHTML=`<svg viewBox="0 0 1000 200" aria-hidden="true"><path class="road" d="${P}"/><path class="dash" d="${P}"/><path class="done" id="rd" d="${P}"/><g id="rg"></g></svg>`;
+ const p=$('rd'),L=p.getTotalLength(),f=frac(today);
+ p.style.strokeDasharray=`${L*f} ${L}`;p.style.setProperty('--len',L*f);
+ const ms=CUSTOM?[['Başlangıç',`${START.getDate()} ${M[START.getMonth()]}`,START],['Bitiş',`${END.getDate()} ${M[END.getMonth()]}`,END]]:[['Başlangıç','14 Ara',START],['Yazılılar','5 Oca',pd('2027-01-04')],['Yarıyıl','25 Oca',pd('2027-01-25')],['Ara tatil','8 Mar',pd('2027-03-08')],['TYT konuları biter','2 May',pd('2027-05-02')],['Yıl sonu','18 Haz',END]];
+ const g=$('rg');let h='',lab='';
+ ms.forEach(([a,b,d],i)=>{const fr=frac(d),pt=p.getPointAtLength(L*fr);const done=d<=today;h+=`<circle class="${done?'me':'ms'}" cx="${pt.x}" cy="${pt.y}" r="9"/>`;
+  if(Math.abs(fr-f)<.07&&i<ms.length-1)return;const up=pt.y>110,ed=i===0?'l0':i===ms.length-1?'l1':'mi';lab+=`<div class="lab ${up?'up':''} ${ed}" style="left:${pt.x/10}%;top:${(pt.y+(up?-16:16))/2}%"><b>${a}</b>${b}</div>`});
+ const q=p.getPointAtLength(L*f);
+ h+=`<circle class="pl" cx="${q.x}" cy="${q.y}" r="9"/><circle class="mk" cx="${q.x}" cy="${q.y}" r="11"/>`;
+ g.innerHTML=h;
+ const up=q.y>100;
+ $('route').insertAdjacentHTML('beforeend',lab+`<div class="lab now ${up?'up':''}" style="left:${Math.min(92,Math.max(8,q.x/10))}%;top:${(q.y+(up?-22:22))/2}%">Bugün</div>`);
+}
+
+function split(wi){
+ const r={};D.forEach((bl,d)=>bl.forEach((x,b)=>{const g=grp(x[1]);const k=g[1];r[k]=r[k]||{p:0,d:0,c:g[2]};r[k].p+=x[3];if(S.done[dk(wi,d,b)])r[k].d+=x[3]}));
+ const mx=Math.max(...Object.values(r).map(v=>v.p));
+ return Object.entries(r).sort((a,b)=>b[1].p-a[1].p).map(([k,v])=>`<div class="sr"><span>${k}</span><div class="sb"><i class="gb" style="width:${v.p/mx*100}%;background:var(${v.c})"></i><u class="gb" style="width:${v.d/mx*100}%;background:var(${v.c})"></u></div><em>${v.d}/${v.p} dk</em></div>`).join('');
+}
+function heat(){
+ let h='';W.forEach((w,wi)=>{for(let d=0;d<7;d++){const dt=add(pd(w.s),d),fut=dt>today,r=D[d].length?dayDone(wi,d)/D[d].length:0;
+  const bg=r>0?`background:color-mix(in srgb,var(--brand) ${25+r*75}%,transparent)`:'';
+  h+=`<i class="${fut?'f':''} ${dt.getTime()===today.getTime()?'c':''}" style="${bg}" title="${dt.getDate()} ${M[dt.getMonth()]}: %${Math.round(r*100)}"></i>`}});
+ return h;
+}
+
+function vProgram(){
+ const w=W[selW],bl=D[selD],isToday=selW===curW&&selD===curD;
+ const mins=bl.reduce((a,x)=>a+x[3],0),dm=bl.reduce((a,x,b)=>a+(S.done[dk(selW,selD,b)]?x[3]:0),0);
+ const dd=dayDone(selW,selD),C=2*Math.PI*52,to=C*(1-dd/bl.length);
+ const nx=isToday?bl.findIndex((_,b)=>!S.done[dk(selW,selD,b)]):-2;
+ if(nx>=0&&tm.b!==nx){stop();tm.b=nx;tm.full=tm.left=bl[nx][3]*60}
+ const TC=2*Math.PI*58;
+ $('v-program').innerHTML=`<div class="pg"><div class="col">
+ <div class="card hero rise"><div class="ring"><svg viewBox="0 0 120 120"><circle class="t0" cx="60" cy="60" r="52"/><circle class="t1" id="rp" cx="60" cy="60" r="52" stroke-dasharray="${C}" style="stroke-dashoffset:${lastRing??C}" data-to="${to}"/></svg><div><span><b>${dd}/${bl.length}</b><small>blok</small></span></div></div>
+ <div class="hs"><p class="big">${isToday?(!bl.length?'Bugün boş gün.':dd===bl.length?'Bugün tamam. Helal olsun.':dd===0?'Hadi başlayalım.':'İyi gidiyorsun, devam.'):`${DL[selD]} · ${wl(w)}`}</p><p class="mins">${dm} / ${mins} dakika çalışıldı</p><p id="msg"></p></div></div>
+ ${nx>=0?`<div class="next rise"><div><div class="lb">Sıradaki · ${bl[nx][0]} · ${bl[nx][3]} dk</div><div class="ds">${ico(bl[nx][1])}${bl[nx][1]}</div><p class="tx">${esc(bl[nx][2](w,selW))}</p></div>
+  <div class="tring"><svg viewBox="0 0 132 132"><circle class="t0" cx="66" cy="66" r="58"/><circle class="t1" id="tp" cx="66" cy="66" r="58" stroke-dasharray="${TC}" style="stroke-dashoffset:${TC*(1-tm.left/tm.full)}"/></svg><b id="clk">${mm(tm.left)}</b></div>
+  <div class="nb"><button class="go" id="tgo">${tm.run?'Duraklat':tm.left<tm.full?'Devam et':'Başlat'}</button><button id="tdone">Bitti</button>${tm.left<tm.full&&!tm.run?'<button id="trst">Sıfırla</button>':''}</div></div>`
+ :nx===-1&&!bl.length?`<div class="alldone rise">Bugün programında çalışma yok. Dinlen ya da Netler'deki eksik konulardan birine göz at.</div>`:nx===-1?`<div class="alldone rise">Bugünün bütün blokları tamam.${CUSTOM?'':' Yarın dünkü konulardan 10 soruyla başlarsın.'}</div>`:''}
+ <div class="card rise"><h2>Bu hafta ders dağılımı</h2><div class="split">${split(selW)}</div><p class="leg">Açık renk planlanan, koyu renk bitirdiğin süre.</p></div>
+ <div class="card rise"><h2>Çalışma haritası</h2><div class="scroll"><div class="heat">${heat()}</div></div><div class="hl">Az <i style="background:color-mix(in srgb,var(--brand) 30%,transparent)"></i><i style="background:color-mix(in srgb,var(--brand) 60%,transparent)"></i><i style="background:var(--brand)"></i> Çok · her sütun bir hafta</div></div>
+ </div><div class="col">
+ ${w.o&&typeof w.o==='string'?`<p class="note" style="margin:0">${esc(w.o)}</p>`:''}
+ <div><div class="wnav"><button id="wp" aria-label="Önceki hafta">‹</button><div><strong>${wl(w)}</strong><small>${rng(w.s)}</small></div><button id="wn" aria-label="Sonraki hafta">›</button></div>
+ <div class="days">${DN.map((n,d)=>`<button data-d="${d}" aria-current="${d===selD}" class="${selW===curW&&d===curD?'now':''}">${n}<i><u style="width:${D[d].length?Math.round(dayDone(selW,d)/D[d].length*100):0}%"></u></i></button>`).join('')}</div>
+ <ul class="blocks">${bl.map((x,b)=>{const on=!!S.done[dk(selW,selD,b)];return `<li class="${on?'done':''} rise">${ico(x[1])}<div><div class="t">${x[0]} · ${x[3]} dk</div><div class="d">${x[1]}</div><div class="x">${esc(x[2](w,selW))}</div></div><button class="chk" data-b="${b}" aria-pressed="${on}" aria-label="${x[1]} bitti"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></li>`}).join('')}</ul></div>
+ ${CUSTOM?(Object.keys(w.k||{}).length?`<div class="card"><h2>Bu haftanın konuları</h2><div class="tg">${Object.entries(w.k).map(([a,c])=>`<div>${ico(a)}<span><small>${esc(a)}</small>${esc(c)}</span></div>`).join('')}</div></div>`:''):` <div class="card"><h2>Bu haftanın konuları</h2><div class="tg">
+  <div>${ico('Mat')}<span><small>TYT Mat</small>${esc(w.tm)}</span></div><div>${ico('Fizik')}<span><small>TYT Fizik</small>${esc(w.tf)}</span></div><div>${ico('Kimya')}<span><small>TYT Kimya</small>${esc(w.tk)}</span></div><div>${ico('Biyoloji')}<span><small>TYT Biyoloji</small>${esc(w.tb)}</span></div>
+ </div><p class="leg">Okulda (MEB planına göre tahmin): ${typeof w.o==='object'?esc(`Mat: ${w.o.m} · Fiz: ${w.o.f} · Kim: ${w.o.k} · Bio: ${w.o.b}`):esc(w.o)}. Okulda başka konu işleniyorsa okuldakini çalış.</p></div>
+ `}
+</div></div>`;
+ msg(stat);
+ const rp=$('rp');requestAnimationFrame(()=>requestAnimationFrame(()=>{rp.style.strokeDashoffset=rp.dataset.to}));lastRing=to;
+}
+const TK='lumioTimer';
+function tsave(){try{localStorage.setItem(TK,JSON.stringify({k:dk(curW,curD,tm.b),left:tm.left,full:tm.full,end:tm.end||0,run:tm.run}))}catch(e){}}
+function tstart(){tm.end=Date.now()+tm.left*1000;tm.run=true;clearInterval(tm.iv);tm.iv=setInterval(tick,1000);tsave()}
+function stop(){if(tm.run&&tm.end)tm.left=Math.max(0,Math.ceil((tm.end-Date.now())/1000));tm.run=false;clearInterval(tm.iv);tm.iv=null;tsave()}
+function tick(){tm.left=Math.max(0,Math.ceil((tm.end-Date.now())/1000));const c=$('clk'),p=$('tp');if(c)c.textContent=mm(tm.left);if(p)p.style.strokeDashoffset=2*Math.PI*58*(1-tm.left/tm.full);
+ if(tm.left===0){stop();const b=$('tgo');if(b)b.textContent='Süre doldu'}}
+
+const AYTG=[['AYT Mat','--mat',[[0,0,'Çokgen'],[1,11,'Trigonometri'],[13,20,'Üstel-log'],[21,24,'Bileşke']]],['AYT Fizik','--fiz',[[0,0,'Çem.'],[1,15,'Elektrik-manyetizma'],[16,24,'Optik']]],['AYT Kimya','--kim',[[0,5,'Denge'],[8,13,'Asit-baz'],[14,20,'Çözünürlük'],[21,24,'Sürdür.']]],['AYT Biyoloji','--bio',[[0,8,'Kas, bağışıklık'],[9,24,'Homeostazi, sistemler']]]];
+function vYol(){
+ if(CUSTOM){$('v-yol').innerHTML=`${pgCard()}<h2 style="margin:26px 0 12px">${W.length} hafta</h2>
+ <ol class="tl">${W.map((w,i)=>{const p=Math.round(weekDone(i)/TOT*100),f=!!S.wk[i],ks=Object.entries(w.k||{});return `<li class="${i===curW?'cur':''} ${f?'fin':''}"><div class="dot">${w.n}</div><div class="bd"><h3>${esc(wl(w))}<small>${rng(w.s)}</small></h3>
+ ${ks.map(([a,c])=>`<p><i style="background:var(${grp(a)[2]})"></i><b style="font-weight:700">${esc(a)}:</b> ${esc(c)}</p>`).join('')}${w.o?`<p style="color:var(--mut)">${esc(w.o)}</p>`:''}${!ks.length&&!w.o?'<p style="color:var(--mut)">Her haftaki program</p>':''}
+ <div class="pb" title="Blokların %${p}'i bitti"><u style="width:${p}%"></u></div></div>
+ <button class="chk" data-w="${i}" aria-pressed="${f}" aria-label="${esc(wl(w))} bitti"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></li>`}).join('')}</ol>`;return}
+ const gs=[['TYT fen konuları',0,11,'--fiz'],['TYT mat konuları',0,19,'--mat'],['Deneme + zayıf konular',20,26,'--acc']];
+ const nowL=(c)=>`<span class="gnow ${c?'g2':''}" style="left:${(curW+(curD+.5)/7)/W.length*100}%;${c?'opacity:.5':''}"></span>`;
+ const seg=(a,b,c,t)=>`<i class="gb" style="left:${a/W.length*100}%;width:${(b-a+1)/W.length*100}%;background:var(${c})" title="${esc(t)}"><b>${esc(t)}</b></i>`;
+ $('v-yol').innerHTML=`${pgCard()}<div class="card rise" style="margin-top:14px"><h2>TYT bu yıl bitiyor</h2><p class="leg" style="margin:0 0 22px">Fen konuları Mart başında, matematik konuları Nisan sonunda bitiyor. Sonrası deneme ve zayıf konular.</p>
+ <div class="gantt">${gs.map(([a,s,e,c],i)=>`<div class="gr"><span>${a}</span><div class="gt">${seg(s,e,c,'')}${nowL(i>0)}</div></div>`).join('')}</div>
+ <h2 style="margin:26px 0 6px">AYT okulla birlikte</h2><p class="leg" style="margin:0 0 22px">11. sınıf konularının hepsi AYT konusu. Okulda işlendiği hafta çalışıyorsun, tatillerde 1. dönemi tekrar ediyorsun. 12. sınıf AYT konuları ve genel AYT tekrarı seneye.</p>
+ <div class="gantt ay">${AYTG.map(([a,c,ss],i)=>`<div class="gr"><span>${a}</span><div class="gt">${ss.map(([x,y,t])=>seg(x,y,c,t)).join('')}${nowL(i>0)}</div></div>`).join('')}</div></div>
+ <h2 style="margin:26px 0 12px">27 hafta</h2>
+ <ol class="tl">${W.map((w,i)=>{const p=Math.round(weekDone(i)/TOT*100),f=!!S.wk[i];return `<li class="${i===curW?'cur':''} ${f?'fin':''}"><div class="dot">${w.n}</div><div class="bd"><h3>${wl(w)}<small>${rng(w.s)}</small></h3>
+ <div class="tg2"><b>TYT</b></div>
+ <p><i style="background:var(--mat)"></i>${esc(w.tm)}</p><p><i style="background:var(--fiz)"></i>${esc(w.tf)}</p><p><i style="background:var(--kim)"></i>${esc(w.tk)}</p><p><i style="background:var(--bio)"></i>${esc(w.tb)}</p>
+ <div class="tg2 a"><b>AYT</b> 11. sınıf, okulla</div>
+ ${typeof w.o==='object'?`<p><i style="background:var(--mat)"></i>${esc(w.o.m)}</p><p><i style="background:var(--fiz)"></i>${esc(w.o.f)}</p><p><i style="background:var(--kim)"></i>${esc(w.o.k)}</p><p><i style="background:var(--bio)"></i>${esc(w.o.b)}</p>`:`<p style="color:var(--mut)"><i style="background:var(--brand)"></i>${esc(w.o)}</p>`}
+ <div class="pb" title="Blokların %${p}'i bitti"><u style="width:${p}%"></u></div></div>
+ <button class="chk" data-w="${i}" aria-pressed="${f}" aria-label="${wl(w)} bitti"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></li>`}).join('')}</ol>`;
+}
+
+const ck=(d,g,t,k)=>`${d}|${g}|${t}|${k}`;
+const kn=k=>Array.isArray(k)?k[0]:k;
+const cst=(d,g,t,k)=>{const K=ck(d,g,t,k);if(K in S.cs)return S.cs[K];const x=CUR[d][g][t],y=x[2][k];return Array.isArray(y)?y[1]:x[1]};
+const allK=(d,g)=>{const r=[];(g?[g]:['9','10','11']).forEach(gg=>CUR[d][gg].forEach((x,t)=>x[2].forEach((_,k)=>r.push([gg,t,k,cst(d,gg,t,k)]))));return r};
+function vMuf(){
+ const ders=Object.keys(CUR),cc={Matematik:'Mat',Fizik:'Fizik',Kimya:'Kimya',Biyoloji:'Biyoloji'};
+ const dn=ders.map(d=>{const rs=allK(d),c=[0,0,0,0];rs.forEach(x=>c[x[3]]++);
+  const C=2*Math.PI*38;let off=0;const segs=c.map((n,s)=>{if(!n)return '';const l=n/rs.length*C;const el=`<circle class="sg" cx="48" cy="48" r="38" stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${-off}" style="stroke:${STC[s]};--len:${l}"/>`;off+=l;return el}).join('');
+  return `<button class="dn rise ${d===md?'on':''}" data-md="${d}" aria-pressed="${d===md}"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="38" style="stroke:light-dark(#e6e6ea,#2a2b35)"/>${segs}</svg><b>${d}</b><small>${c[0]} zayıf · ${c[2]} iyi</small></button>`}).join('');
+ const zs=ms==='Z';
+ const sc=allK(md,zs?null:ms),c=[0,0,0,0];sc.forEach(x=>c[x[3]]++);
+ const row=(g,t,k)=>{const s=cst(md,g,t,k),K=ck(md,g,t,k);return `<li>${ico(cc[md])}<div><div class="k">${esc(kn(CUR[md][g][t][2][k]))}</div><div class="m">${g}. sınıf · ${g==='11'?'AYT':'TYT'}${zs?' · '+esc(CUR[md][g][t][0]):''}</div></div><button class="pill s${s}" data-c="${esc(K)}">${STN[s]}</button></li>`};
+ let body='';
+ if(zs){const z=sc.filter(x=>x[3]===0);body=z.length?`<ul class="ml">${z.map(([g,t,k])=>row(g,t,k)).join('')}</ul>`:`<p class="leg">${md} dersinde zayıf işaretli konu kalmadı. Helal olsun.</p>`}
+ else body=CUR[md][ms].map((x,t)=>`<div class="tema"><h3>${esc(x[0])}<small>${x[2].length} konu</small></h3><ul class="ml">${x[2].map((_,k)=>row(ms,t,k)).join('')}</ul></div>`).join('');
+ $('v-mufredat').innerHTML=`<h2>9, 10 ve 11. sınıf müfredatı</h2>
+ <div class="donuts">${dn}</div>
+ <div class="chips scroll">${ders.map(d=>`<button data-md="${d}" aria-pressed="${md===d}">${d}</button>`).join('')}</div>
+ <div class="seg">${['9','10','11'].map(g=>`<button data-ms="${g}" aria-pressed="${ms===g}">${g}. sınıf</button>`).join('')}<button data-ms="Z" aria-pressed="${zs}">Zayıflar</button></div>
+ <div class="lg" style="margin-top:14px">${STN.map((s,i)=>`<span><i style="background:${STC[i]}"></i>${s} ${c[i]}</span>`).join('')}</div>
+ ${body}
+ <p class="leg">Durumu değiştirmek için düğmeye dokun. Konular Maarif Modeli programına göre.</p>`;
+}
+
+const netsAll=()=>[...SEED.filter(x=>!S.hide.includes(x.id)),...S.nets].filter(x=>(x.k||'tyt')===nk).sort((a,b)=>a.t<b.t?-1:1);
+const tot=x=>x.tr+x.so+x.ma+x.fi+x.ki+x.bi;
+const f2=n=>(Math.round(n*100)/100).toString().replace('.',',');
+const krAll=()=>[...KR0.filter(x=>!S.hide.includes(x.id)),...S.kr].filter(x=>x.k===nk).sort((a,b)=>a.t<b.t?-1:1);
+function eksik(){const m={},ks=krAll();ks.forEach(r=>{const seen=new Set();r.q.forEach(([d,k,s])=>{const K=d+'|'+k;const e=m[K]=m[K]||{d,k,y:0,b:0,n:0,c:0};e.n++;if(s==='y')e.y++;if(s==='b')e.b++;if(s!=='d'&&!seen.has(K)){e.c++;seen.add(K)}})});
+ return Object.values(m).filter(e=>e.y+e.b>0).sort((a,b)=>(b.y+b.b)/b.n-(a.y+a.b)/a.n||(b.y+b.b)-(a.y+a.b)||b.c-a.c)}
+function detail(x){const C=NC[nk];if(!x.dyb)return `<div class="dyb"><p class="leg" style="margin:0">Bu denemede doğru-yanlış bilgisi yok, sadece net var.</p></div>`;
+ return `<div class="dyb">${C.keys.filter(k=>x.dyb[k[0]]).map(k=>{const[d,y,b]=x.dyb[k[0]];return `<div class="dr"><span><i style="background:var(${k[2]})"></i>${k[1]}</span><em class="cd">${d} D</em><em class="cy">${y} Y</em><em class="cb">${b} B</em><b>${f2(x[k[0]])}</b></div>`}).join('')}</div>`}
+function vNet(){
+ const N=netsAll(),last=N[N.length-1],prev=N[N.length-2],C=NC[nk],L=nk.toUpperCase();
+ const diff=last&&prev?tot(last)-tot(prev):null;
+ const E=eksik(),eds=[...new Set(E.map(e=>e.d))],KR=krAll();
+ if(kf!=='Hepsi'&&!eds.includes(kf))kf='Hepsi';
+ const ef=E.filter(e=>kf==='Hepsi'||e.d===kf);
+ $('v-netler').innerHTML=`<div class="chips" style="margin-top:0"><button data-nk="tyt" aria-pressed="${nk==='tyt'}">TYT</button><button data-nk="ayt" aria-pressed="${nk==='ayt'}">AYT (sayısal)</button></div>
+ <div class="pg"><div class="col">
+ <div class="card rise"><p class="leg" style="margin:0 0 6px">Son ${L} denemesi</p><p class="big2">${last?f2(tot(last)):'–'} <span style="font-size:16px;color:var(--mut)">net</span></p>
+ ${diff!==null?`<span class="dlt ${diff<0?'n':''}">${diff>=0?'+':''}${f2(diff)} net, öncekine göre</span>`:''}
+ <div class="lc" style="margin-top:18px"><svg id="lc"></svg></div></div>
+ <div class="card rise"><h2>Ders ders</h2><div class="lg">${C.keys.map(k=>`<span><i style="background:var(${k[2]})"></i>${k[1]}</span>`).join('')}</div>
+ ${N.length?N.map(x=>{const o=openN===x.id;return `<div class="er ${o?'open':''}"><button class="eb" data-o="${esc(x.id)}" aria-expanded="${o}"><div><span>${esc(x.a)}</span><small>${esc(x.t)} · ${f2(tot(x))} net</small></div><div class="sbar">${C.keys.map(k=>x[k[0]]>0?`<i class="gb" style="width:${x[k[0]]/C.max*100}%;background:var(${k[2]})"></i>`:'').join('')}</div></button>${o?detail(x):''}</div>`}).join(''):`<p class="leg">Henüz ${L} denemesi yok. Formdan ekle ya da karne yükle.</p>`}
+ <p class="leg">Çubuğa dokun: ders ders doğru, yanlış, boş. Çubuk ${C.max} soru üzerinden.${nk==='ayt'?' 11. sınıf AYT denemeleri daha az soruluk olabilir.':''}</p></div>
+ <div class="card rise"><h2>Eksik konular</h2>
+ ${E.length?`<p class="leg" style="margin:-4px 0 10px">${KR.length} karneden. Yanlış ve boş oranı en yüksek konular üstte.</p>
+ <div class="chips scroll" style="margin:0 0 10px">${['Hepsi',...eds].map(d=>`<button data-kf="${esc(d)}" aria-pressed="${kf===d}">${esc(d)}</button>`).join('')}</div>
+ <ul class="ek">${ef.slice(0,kf==='Hepsi'?15:40).map(e=>`<li><i style="background:var(${DC[DK[e.d]]||'--tek'})"></i><div><div class="k">${esc(e.k)}</div><div class="m">${esc(e.d)} · ${e.y?e.y+' yanlış':''}${e.y&&e.b?', ':''}${e.b?e.b+' boş':''} / ${e.n} soru${e.c>1?' · '+e.c+' denemede':''}</div></div><b>${e.y+e.b}</b></li>`).join('')}</ul>
+ ${kf==='Hepsi'&&ef.length>15?`<p class="leg">İlk 15 konu. Hepsini görmek için ders seç.</p>`:''}`:`<p class="leg" style="margin:0">Henüz ${L} karnesi yok. Konu karnesi PDF'ini yükle, eksik konuların burada çıksın.</p>`}
+ </div>
+ </div><div class="col">
+ <div class="card"><h2>Konu karnesi yükle</h2><p class="leg" style="margin:-4px 0 12px">Denemenin konu analizi PDF'ini seç. Deneme netlerle birlikte eklenir, eksik konular çıkarılır.</p>
+ <label class="btn up ${kbusy?'busy':''}"><input type="file" id="kfile" accept="application/pdf,.pdf" multiple ${kbusy?'disabled':''}>${kbusy?'Okunuyor…':'PDF seç'}</label>
+ <p class="leg" id="kmsg" role="status">${esc(kmsg)}</p>
+ ${KR.length?`<ul class="kl">${KR.map(r=>`<li><div><span>${esc(r.a)}</span><small>${esc(r.t)} · ${r.q.length} soru</small></div><button class="del" data-kx="${esc(r.id)}">Sil</button></li>`).join('')}</ul>`:''}</div>
+ <div class="card"><h2>Elle ${L} denemesi ekle</h2><form id="nf"><label class="wide">Deneme adı<input id="fa" required maxlength="60" placeholder="Örn: Kurum ${L}-2"></label>
+ <label class="wide">Tarih<input id="ft" type="date" required></label>
+ <div class="wide dyh"><span></span><span>Doğru</span><span>Yanlış</span><span>Net</span></div>
+ ${C.keys.map(([k,l])=>`<div class="wide dyr"><span>${l}<small>${C.q[k]} soru</small></span><input id="fd_${k}" type="number" min="0" max="${C.q[k]}" step="1" inputmode="numeric" placeholder="0" aria-label="${l} doğru"><input id="fy_${k}" type="number" min="0" max="${C.q[k]}" step="1" inputmode="numeric" placeholder="0" aria-label="${l} yanlış"><b id="fn_${k}">0</b></div>`).join('')}
+ <p class="wide leg" id="fmsg" style="margin:0"></p>
+ <div class="wide"><button class="btn" type="submit">Denemeyi ekle</button></div></form></div>
+ <div class="card" id="acct">${acctHTML()}</div>
+ <div class="card"><h2>Bütün ${L} denemeleri</h2><div class="scroll"><table class="mt stack"><thead><tr><th>Deneme</th>${C.keys.map(k=>`<th>${k[1]}</th>`).join('')}<th>Toplam</th><th></th></tr></thead><tbody>
+ ${N.map(x=>`<tr><td>${esc(x.a)}</td>${C.keys.map(k=>`<td>${f2(x[k[0]])}</td>`).join('')}<td><b>${f2(tot(x))}</b></td><td><button class="del" data-x="${esc(x.id)}">Sil</button></td></tr>`).join('')}
+ </tbody></table></div></div></div></div>`;
+ drawLine();
+}
+let pdfLib=null;
+const loadScript=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>no(new Error('yüklenemedi'));document.head.appendChild(e)});
+async function getPdf(){if(pdfLib)return pdfLib;const B='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/';
+ try{const lib=await import(B+'4.10.38/pdf.min.mjs');globalThis.pdfjsWorker=await import(B+'4.10.38/pdf.worker.min.mjs');pdfLib=lib;return lib}catch(e){}
+ await loadScript(B+'3.11.174/pdf.worker.min.js');await loadScript(B+'3.11.174/pdf.min.js');pdfLib=window.pdfjsLib;if(!pdfLib)throw new Error('pdf.js yok');return pdfLib}
+async function readPdf(file){const lib=await getPdf();const doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise;const pages=[];
+ for(let p=1;p<=Math.min(doc.numPages,12);p++){const pg=await doc.getPage(p),vp=pg.getViewport({scale:1}),tc=await pg.getTextContent();
+  pages.push({h:vp.height,items:tc.items.filter(i=>i.str&&i.str.trim()).map(i=>{const fs=Math.hypot(i.transform[2],i.transform[3])||i.height||8;return {s:i.str,x:i.transform[4],w:i.width,y:vp.height-i.transform[5]-fs*.8}})})}
+ return parseKarne(pages)}
+async function upload(files){if(!ready||kbusy)return;kbusy=true;kmsg='';vNet();const out=[];
+ for(const f of files){try{const r=await readPdf(f);
+  if(!r.q.length&&!Object.keys(r.dyb).length){out.push(`${f.name}: konu karnesi bulunamadı`);continue}
+  const all=[...KR0,...S.kr];if(all.some(x=>x.t===r.t&&x.a.toLocaleLowerCase('tr')===r.a.toLocaleLowerCase('tr')&&!S.hide.includes(x.id))){out.push(`${r.a}: bu karne zaten ekli`);continue}
+  const id='n'+Date.now()+Math.floor(Math.random()*1e3);
+  if(Object.keys(r.dyb).length){const n={id,k:r.k,t:r.t||new Date().toISOString().slice(0,10),a:r.a,tr:0,so:0,ma:0,fi:0,ki:0,bi:0,dyb:r.dyb};for(const k in r.net)n[k]=Math.round(r.net[k]*100)/100;S.nets.push(n)}
+  S.kr.push({id,k:r.k,t:r.t,a:r.a,q:r.q.map(q=>[q.d,q.k,q.s])});nk=r.k;
+  out.push(`${r.a} eklendi: ${r.q.length} soru, ${r.q.filter(q=>q.s!=='d').length} yanlış/boş`)}
+ catch(e){out.push(`${f.name}: okunamadı (${e.message||'hata'}). İnternet bağlantını kontrol et.`)}}
+ kbusy=false;kmsg=out.join(' · ');save();render();animate($('v-netler'))}
+function drawLine(){
+ const svg=$('lc');if(!svg||svg.closest('[hidden]'))return;const N=netsAll(),w=svg.clientWidth||300,h=220,pl=30,pr=16,pt=24,pb=26;
+ if(!N.length){svg.innerHTML='';return}
+ const MX=NC[nk].max,X=i=>N.length===1?w/2:pl+i*(w-pl-pr)/(N.length-1),Y=v=>pt+(1-v/MX)*(h-pt-pb);
+ let g='';NC[nk].grid.forEach(v=>{g+=`<line class="gl" x1="${pl}" x2="${w-pr}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="0" y="${Y(v)+4}">${v}</text>`});
+ const pts=N.map((x,i)=>[X(i),Y(tot(x))]);const d=pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ');
+ const len=pts.reduce((a,p,i)=>i?a+Math.hypot(p[0]-pts[i-1][0],p[1]-pts[i-1][1]):0,0)||1;
+ g+=`<path class="ar" d="${d} L${pts[pts.length-1][0]} ${Y(0)} L${pts[0][0]} ${Y(0)}Z"/><path class="ln" d="${d}" style="stroke-dasharray:${len};--len:${len}"/>`;
+ pts.forEach((p,i)=>{g+=`<circle class="pt" cx="${p[0]}" cy="${p[1]}" r="6"/><text class="vl" x="${p[0]}" y="${p[1]-12}" text-anchor="middle">${f2(tot(N[i]))}</text><text class="ax" x="${p[0]}" y="${h-4}" text-anchor="middle">${esc(N[i].t.slice(5).split('-').reverse().join('.'))}</text>`});
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=g;
+}
+/* karne okuyucu */
+// pages: [{h, items: [{s, x, w, y}]}]  y: üstten aşağı
+const LIG = [[/Matema\s+k/g, 'Matematik'], [/Me\s+ndeki/g, 'Metindeki'], [/Me\s+nleri/g, 'Metinleri'], [/Sta\s+k\b/g, 'Statik'], [/Kine\s+k\b/g, 'Kinetik'], [/Man\s+k\b/g, 'Mantık'],
+  [/Devle\s+(?=['’])/g, 'Devleti'], [/Hareke\s+n\b/g, 'Hareketin'], [/Kuvve\s+(?=\s|$|\.)/g, 'Kuvveti'], [/Kuvve$/g, 'Kuvveti'], [/Yerleş\s+r/g, 'Yerleştir'], [/Geliş\s+rme/g, 'Geliştirme'], [/İ\s+ka/g, 'İtika'],
+  [/Bi\s+şik/g, 'Bitişik'], [/Paragra\s+n\b/g, 'Paragrafın'], [/Paragra\s+a\b/g, 'Paragrafta'], [/Paragra\s+(?=[A-ZÇĞİÖŞÜ])/g, 'Paragrafı '], [/Tara\s+ndan/g, 'Tarafından'], [/Edebiya\s+n\b/g, 'Edebiyatın'],
+  [/Boyu\s+a\b/g, 'Boyutta'], [/Anla\s+m\b/g, 'Anlatım'], [/\s+klayarak/g, ' tıklayarak']];
+function fixTxt(t) {
+  let s = String(t).replace(/\u0000/g, ' ').normalize('NFKC').replace(/\s+/g, ' ').trim();
+  for (const [a, b] of LIG) s = s.replace(a, b);
+  return s.replace(/\s+/g, ' ').trim();
+}
+function lines(items, tol = 3) {
+  const a = [...items].sort((p, q) => p.y - q.y || p.x - q.x), out = [];
+  for (const it of a) {
+    const L = out[out.length - 1];
+    if (L && Math.abs(L.y - it.y) <= tol) L.items.push(it); else out.push({ y: it.y, items: [it] });
+  }
+  out.forEach(L => L.items.sort((p, q) => p.x - q.x));
+  return out;
+}
+const DERS = [['TÜRKÇE', 'tr'], ['SOSYAL BİLİMLER', 'so'], ['MATEMATİK', 'ma'], ['FİZİK', 'fi'], ['KİMYA', 'ki'], ['BİYOLOJİ', 'bi']];
+const DNAME = { tr: 'Türkçe', so: 'Sosyal', ma: 'Matematik', fi: 'Fizik', ki: 'Kimya', bi: 'Biyoloji' };
+function parseKarne(pages) {
+  const res = { a: '', t: '', k: 'tyt', dyb: {}, net: {}, q: [] };
+  // 1) ders analizi
+  for (const pg of pages) {
+    const L = lines(pg.items);
+    for (const l of L) {
+      const txt = fixTxt(l.items.map(i => i.s).join(' '));
+      if (!res.t && /Tarihi/.test(txt)) { const m = txt.match(/(\d{2})\.(\d{2})\.(\d{4})/); if (m) res.t = `${m[3]}-${m[2]}-${m[1]}`; }
+      if (!res.a && /Sınav Adı/.test(txt)) { res.a = txt.replace(/.*Sınav Adı\s*/, '').replace(/\s*Kitapçık.*/, '').replace(/\(.*$/, '').trim().slice(0, 60); }
+    }
+    const hi = L.findIndex(l => { const t = l.items.map(i => i.s).join(' '); return /SORU/.test(t) && /DOĞRU/.test(t) && /YANLIŞ/.test(t) && /NET/.test(t); });
+    if (hi < 0) continue;
+    const H = {}; for (const it of L[hi].items) { const s = it.s.trim(); if (['SORU', 'DOĞRU', 'YANLIŞ', 'BOŞ', 'NET', 'ORT'].includes(s)) H[s] = it.x + it.w / 2; }
+    if (!H.SORU || !H.NET) continue;
+    let ayt = false;
+    for (let i = hi + 1; i < L.length; i++) {
+      const l = L[i], nameItems = l.items.filter(it => it.x + it.w < H.SORU - 12), name = fixTxt(nameItems.map(i => i.s).join(' ')).toLocaleUpperCase('tr');
+      if (/TOPLAM/.test(name) || !name) break;
+      if (/^AYT-/.test(name)) ayt = true;
+      const base = name.replace(/^(TYT|AYT)-/, '');
+      const hit = DERS.find(([n]) => base === n);
+      if (!hit) continue;
+      if (/^AYT-/.test(name) && hit[1] !== 'ma') continue;
+      const v = {};
+      for (const it of l.items) {
+        if (nameItems.includes(it)) continue;
+        const cx = it.x + it.w / 2; let best = null, bd = 1e9;
+        for (const k in H) { const d = Math.abs(H[k] - cx); if (d < bd) { bd = d; best = k; } }
+        v[best] = parseFloat(it.s.replace(',', '.'));
+      }
+      if (hit[1] === 'so' && /^AYT/.test(name)) continue;
+      res.dyb[hit[1]] = [v.DOĞRU || 0, v.YANLIŞ || 0, v.BOŞ || 0];
+      res.net[hit[1]] = v.NET === undefined || isNaN(v.NET) ? (v.DOĞRU || 0) - (v.YANLIŞ || 0) / 4 : v.NET;
+    }
+    if (!res.a) {
+      const lab = pg.items.find(i => /^Adı$/.test(i.s.trim()) || /Sınav Adı/.test(i.s)), kit = pg.items.find(i => /Kitapçık/.test(i.s));
+      if (lab) { const x0 = lab.x + lab.w + 20, x1 = kit ? kit.x : 1e9;
+        res.a = fixTxt(pg.items.filter(i => i.x >= x0 - 30 && i.x < x1 && Math.abs(i.y - lab.y) < 14 && !/Adı/.test(i.s)).sort((p, q) => p.y - q.y || p.x - q.x).map(i => i.s).join(' ')).replace(/\(.*$/, '').trim().slice(0, 60); }
+    }
+    if (ayt) { res.k = 'ayt'; delete res.dyb.tr; delete res.dyb.so; delete res.net.tr; delete res.net.so; }
+    break;
+  }
+  // 2) konu analizi
+  let cols = null, lastDers = '';
+  for (const pg of pages) {
+    const L = lines(pg.items);
+    const hdr = L.find(l => l.items.filter(i => i.s.trim() === 'No').length >= 1 && l.items.some(i => i.s.trim() === 'DC'));
+    let startY = -1;
+    if (hdr) {
+      const nos = hdr.items.filter(i => i.s.trim() === 'No').map(i => i.x);
+      cols = nos.map((x, k) => {
+        const end = nos[k + 1] ?? 1e9, inC = hdr.items.filter(i => i.x >= x - 2 && i.x < end - 2), f = n => { const it = inC.find(i => i.s.trim() === n); return it ? it.x + it.w / 2 : null; };
+        return { x, dc: f('DC'), oc: f('ÖC'), so: f('SO'), ders: '' };
+      });
+      startY = hdr.y;
+    }
+    if (!cols) continue;
+    const colOf = x => { let c = 0; cols.forEach((C, k) => { if (x >= C.x - 6) c = k; }); return c; };
+    const byCol = cols.map(() => []);
+    for (const it of pg.items) if (it.y > startY + 2 && it.s.trim()) byCol[colOf(it.x)].push(it);
+    byCol.forEach((items, ci) => {
+      const C = cols[ci];
+      for (const l of lines(items)) {
+        const ans = l.items.filter(i => C.dc && i.x + i.w / 2 >= C.dc - 9), rest = l.items.filter(i => !ans.includes(i));
+        let txt = fixTxt(rest.map(i => i.s).join(' '));
+        const m = txt.match(/^(\d{1,3})\s+(.*)$/);
+        if (!m) {
+          if (!ans.length && txt && txt.length < 30 && !/[:.]/.test(txt) && !/Puan|Sorunun/.test(txt)) { C.ders = txt; lastDers = txt; }
+          continue;
+        }
+        const near = target => { if (target == null) return ''; let b = '', bd = 9; for (const i of ans) { const d = Math.abs(i.x + i.w / 2 - target); if (d < bd) { bd = d; b = i.s.trim(); } } return b; };
+        const so = near(C.so), oc = near(C.oc);
+        const st = so === '+' ? 'd' : so === '-' ? 'y' : oc ? 'y' : 'b';
+        res.q.push({ d: C.ders || lastDers, k: m[2].replace(/\.\.\.$/, '…').trim(), s: st });
+      }
+    });
+  }
+  // girilmeyen bölümleri at (bütün soruları boş), AYT'de sadece sayısal dersler
+  const by = {}; res.q.forEach(q => (by[q.d] = by[q.d] || []).push(q));
+  const SAY = ['Matematik', 'Fizik', 'Kimya', 'Biyoloji'];
+  const KEY = { 'Türkçe': 'tr', 'Edebiyat': 'tr', 'Tarih': 'so', 'Coğrafya': 'so', 'Felsefe': 'so', 'Din Kültürü': 'so', 'Matematik': 'ma', 'Fizik': 'fi', 'Kimya': 'ki', 'Biyoloji': 'bi' };
+  const has = Object.keys(res.dyb).length > 0;
+  res.q = res.q.filter(q => (has ? KEY[q.d] in res.dyb : by[q.d].some(x => x.s !== 'b')) && (res.k !== 'ayt' || SAY.includes(q.d)));
+  if (!res.a) res.a = (res.k === 'ayt' ? 'AYT' : 'TYT') + ' denemesi';
+  return res;
+}
+
+
+const lro=new ResizeObserver(()=>drawLine());
+
+function render(){const pj=S.prog?JSON.stringify(S.prog):'';if(pj!==curPJ){curPJ=pj;applyProg()}head();({program:vProgram,yol:vYol,mufredat:vMuf,netler:vNet})[view]();
+ ['program','yol','mufredat','netler'].forEach(v=>$('v-'+v).hidden=v!==view);$('top').classList.toggle('compact',view!=='program');
+ const tabs=[...document.querySelectorAll('#tabs button')];tabs.forEach((b,i)=>{const on=b.dataset.v===view;b.setAttribute('aria-current',on);if(on)$('ind').style.transform=`translateX(${i*100}%)`});
+ drawLine();}
+function animate(el){if(RM)return;el.classList.remove('anim');void el.offsetWidth;el.classList.add('anim');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('anim'),1600)}
+
+function go(v){view=v;render();animate($('v-'+v));scrollTo({top:0});try{if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}catch(e){}}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)});
+const h0=location.hash.slice(1);if(['program','yol','mufredat','netler'].includes(h0))view=h0;
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['program','yol','mufredat','netler'].includes(h)&&h!==view)go(h)});
+
+function burst(el){if(RM||!el)return;const r=el.getBoundingClientRect(),cs=['--mat','--fiz','--kim','--bio','--acc','--tr'];
+ for(let i=0;i<14;i++){const s=document.createElement('i'),a=i/14*Math.PI*2,d=40+Math.random()*30;s.className='bp';s.style.left=r.left+r.width/2-4+'px';s.style.top=r.top+r.height/2-4+'px';s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');s.style.background=`var(${cs[i%6]})`;document.body.appendChild(s);setTimeout(()=>s.remove(),750)}}
+function mark(k,on,el){if(on)burst(el);if(on)S.done[k]=true;else delete S.done[k];save();render();if(on){const b=document.querySelector(`[data-b="${k.split('|')[2]}"]`);if(b)b.classList.add('pp')}}
+
+document.querySelector('main').addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.id==='wp'){selW=Math.max(0,selW-1);vProgram();animate($('v-program'));return}
+ if(t.id==='wn'){selW=Math.min(W.length-1,selW+1);vProgram();animate($('v-program'));return}
+ if(t.dataset.d){selD=+t.dataset.d;vProgram();return}
+ if(t.id==='pgOpen'){pgOpen=!pgOpen;vYol();return}
+ if(t.id==='pgCopy'){copyText(PROMPT).then(ok=>{const m=$('pgcm');if(m)m.textContent=ok?'Kopyalandı. Şimdi yapay zekâ uygulamasına yapıştır.':'Kopyalanamadı. Aşağıdaki "Komutu göster"e dokunup metni elle seç.'});return}
+ if(t.id==='pgLoad'||t.id==='pgReset'){if(!ready)return;const m=$('pgMsg');let p=null;
+  if(t.id==='pgLoad'){pgText=$('pgIn').value;try{p=parseProg(pgText)}catch(e){if(m)m.textContent=e.message;return}}
+  const hasMarks=Object.keys(S.done).length+Object.keys(S.wk).length>0;
+  if(hasMarks&&Date.now()-pgArm>8000){pgArm=Date.now();const tx=(p?`"${p.ad}" okundu: ${p.h.length} hafta, ${p.g.reduce((a,d)=>a+d.length,0)} blok. `:'')+'İşaretlerin sıfırlanacak. Onaylamak için tekrar dokun.';if(m)m.textContent=tx;else msg(tx);t.textContent='Onayla';return}
+  pgArm=0;S.prog=p;S.done={};S.wk={};pgOpen=false;pgText='';stop();try{localStorage.removeItem('lumioTimer')}catch(e){}save();render();animate($('v-yol'));
+  setTimeout(()=>{const pm=document.querySelector('.pgh span');if(pm)pm.insertAdjacentHTML('afterend',`<em class="pgok">${p?'Program yüklendi. Bugün sekmesinde seni bekliyor.':'LUMIO programına dönüldü.'}</em>`)},50);return}
+ if(t.dataset.md){md=t.dataset.md;vMuf();return}
+ if(t.dataset.ms){ms=t.dataset.ms;vMuf();return}
+ if(t.dataset.kf){kf=t.dataset.kf;vNet();return}
+ if(t.dataset.o){openN=openN===t.dataset.o?null:t.dataset.o;vNet();return}
+ if(t.dataset.nk){nk=t.dataset.nk;vNet();animate($('v-netler'));return}
+ if(t.id==='bkS'){backup();return}
+ if(t.id==='accOut'){if(cloud){clearTimeout(cloud.tmr);cpush(true);cloud.U.signOut(cloud.auth)}return}
+ if(t.id==='accIn'){try{localStorage.removeItem('lumioLocal')}catch(e){}showLogin();return}
+ if(t.id==='tgo'){if(tm.run){stop();vProgram()}else if(tm.left>0){tstart();vProgram()}return}
+ if(t.id==='trst'){stop();tm.left=tm.full;tsave();vProgram();return}
+ if(!ready){msg('Bir saniye, kayıtlar yükleniyor…');return}
+ if(t.id==='tdone'){stop();const b=tm.b;tm.b=-1;mark(dk(selW,selD,b),true,t);return}
+ if(t.dataset.b){const k=dk(selW,selD,+t.dataset.b);mark(k,!S.done[k],t);return}
+ if(t.dataset.w){const i=t.dataset.w;const on=!S.wk[i];if(on){S.wk[i]=true;burst(t)}else delete S.wk[i];save();render();return}
+ if(t.dataset.c){const[a,b,c2,d]=t.dataset.c.split('|');S.cs[t.dataset.c]=(cst(a,b,+c2,+d)+1)%4;save();vMuf();return}
+ if(t.dataset.kx){const id=t.dataset.kx;if(KR0.some(x=>x.id===id)){if(!S.hide.includes(id))S.hide.push(id)}else S.kr=S.kr.filter(x=>x.id!==id);save();render();return}
+ if(t.dataset.x){const id=t.dataset.x;if(id.startsWith('s'))S.hide.push(id);else{S.nets=S.nets.filter(x=>x.id!==id);S.kr=S.kr.filter(x=>x.id!==id)}save();render();return}
+});
+const dyv=(k,C)=>{const g=id=>{const e=$(id);return e?Math.max(0,Math.floor(+e.value||0)):0};return [g('fd_'+k),g('fy_'+k)]};
+document.querySelector('main').addEventListener('input',e=>{if(e.target.id==='pgIn'){pgText=e.target.value;return}const m=e.target.id&&e.target.id.match(/^f[dy]_(\w+)$/);if(!m)return;const C=NC[nk],[d,y]=dyv(m[1],C),o=$('fn_'+m[1]);if(o){o.textContent=f2(d-y/4);o.classList.toggle('bad',d+y>C.q[m[1]])}});
+document.querySelector('main').addEventListener('change',e=>{if(e.target.id==='kfile'&&e.target.files.length)upload([...e.target.files]);if(e.target.id==='bkL'&&e.target.files[0])restore(e.target.files[0])});
+async function backup(){const name=`LUMIO-yedek-${new Date().toISOString().slice(0,10)}.json`,txt=JSON.stringify({app:'LUMIO',v:1,at:new Date().toISOString(),S});
+ const f=new File([txt],name,{type:'application/json'}),bm=$('bmsg');
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});if(bm)bm.textContent='Yedek hazır. "Dosyalara Kaydet" ile saklayabilirsin.';return}}catch(e){if(e&&e.name==='AbortError')return}
+ const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);if(bm)bm.textContent='Yedek indirildi.'}
+async function restore(file){const bm=$('bmsg');try{const o=JSON.parse(await file.text());const d=o&&o.app==='LUMIO'?o.S:o;if(!d||typeof d!=='object'||!('done' in d))throw 0;
+ if(!confirmBox())return;S=clean(d);save();render();const b=$('bmsg');if(b)b.textContent='Yedek geri yüklendi.'}catch(e){if(bm)bm.textContent='Bu dosya bir LUMIO yedeği değil.'}}
+let rArm=0;function confirmBox(){if(Date.now()-rArm<8000)return true;rArm=Date.now();const b=$('bmsg');if(b)b.textContent='Bu cihazdaki kayıtların yedekteki ile değişecek. Onaylamak için dosyayı 8 saniye içinde tekrar seç.';return false}
+document.querySelector('main').addEventListener('submit',e=>{
+ e.preventDefault();if(!ready)return;const C=NC[nk];
+ const a=$('fa').value.trim(),t=$('ft').value;if(!a||!t)return;
+ const n={id:'n'+Date.now(),k:nk,t,a,tr:0,so:0,ma:0,fi:0,ki:0,bi:0,dyb:{}};
+ for(const[k,l]of C.keys){const[d,y]=dyv(k,C);if(d+y>C.q[k]){$('fmsg').textContent=`${l}: doğru + yanlış ${C.q[k]} soruyu geçemez.`;return}n[k]=d-y/4;n.dyb[k]=[d,y,C.q[k]-d-y]}
+ S.nets.push(n);save();render();animate($('v-netler'))});
+
+daily();$('daily').addEventListener('click',e=>{if(e.target.closest('#hnx')){hOff++;daily()}});route();render();animate($('v-'+view));lro.observe(document.querySelector('main'));
+const setStat=t=>{stat=t;msg(t)};
+
+/* hesap ve senkronizasyon */
+const FBC=window.LUMIO_FB&&window.LUMIO_FB.apiKey?window.LUMIO_FB:null;
+const FV='https://www.gstatic.com/firebasejs/10.12.2/';
+let cloud=null,acct=null,pendR=false;
+const lsave=()=>{try{localStorage.setItem('calismaPlani',JSON.stringify(S))}catch(e){}};
+const bkBtns=`<div class="bk"><button class="btn" id="bkS">Yedeği kaydet</button><label class="btn up alt"><input type="file" id="bkL" accept="application/json,.json">Yedeği geri yükle</label></div><p class="leg" id="bmsg" role="status"></p>`;
+function acctHTML(){
+ if(!FBC)return `<h2>Yedek</h2><p class="leg" style="margin:-4px 0 12px">Kayıtların sadece bu cihazda. Arada bir yedek al, Dosyalar'a kaydet.</p>${bkBtns}`;
+ if(acct){const on=navigator.onLine,st=acct.state==='err'?['e','Bağlanamadı, kayıtlar bu cihazda']:!on?['w','Çevrimdışı, internet gelince eşitlenecek']:acct.state==='ok'?['','Senkronize']:['w','Bağlanıyor…'];
+  return `<h2>Hesap</h2><div class="acc"><i class="${st[0]}"></i>${esc(acct.name)}<span>· ${st[1]}</span></div><div class="bk" style="margin-bottom:14px"><button class="btn alt" id="accOut" style="grid-column:1/-1">Çıkış yap</button></div><p class="leg" style="margin:0 0 10px">İsteğe bağlı: elinde dosya olarak da bir yedek dursun.</p>${bkBtns}`}
+ return `<h2>Hesap</h2><p class="leg" style="margin:-4px 0 12px">Hesapsız kullanıyorsun, kayıtlar sadece bu cihazda. Giriş yaparsan iPad ve iPhone aynı ilerlemeyi gösterir.</p><div class="bk" style="margin-bottom:14px"><button class="btn" id="accIn" style="grid-column:1/-1">Giriş yap / Hesap aç</button></div>${bkBtns}`}
+function refreshAcct(){const e=$('acct');if(e)e.innerHTML=acctHTML()}
+addEventListener('online',refreshAcct);addEventListener('offline',refreshAcct);
+const hasData=o=>Object.keys(o.done).length||Object.keys(o.wk).length||o.nets.length||o.kr.length||Object.keys(o.cs).length;
+function merge(a,b){const u=(x,y)=>{const m=new Map();[...y,...x].forEach(i=>m.set(i.id,i));return [...m.values()]};
+ return clean({done:{...b.done,...a.done},wk:{...b.wk,...a.wk},st:{...b.st,...a.st},cs:{...b.cs,...a.cs},nets:u(a.nets,b.nets),kr:u(a.kr,b.kr),hide:[...new Set([...a.hide,...b.hide])]})}
+function softRender(){const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('form')&&ae.closest('main')){pendR=true;return}render()}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pendR&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('main form'))){pendR=false;render()}},50));
+function cpush(now){if(!cloud||!cloud.ref)return;clearTimeout(cloud.tmr);const go=()=>{const t=JSON.stringify(S);cloud.last=t;return cloud.F.setDoc(cloud.ref,{s:t,at:Date.now()}).catch(()=>{acct&&(acct.state='err');refreshAcct()})};if(now)return go();cloud.tmr=setTimeout(go,600)}
+const showLogin=()=>{$('login').hidden=false;$('lmsg').textContent=''};
+const hideLogin=()=>{$('login').hidden=true};
+async function cloudInit(){if(!FBC)return;
+ try{const[A,U,F]=await Promise.all([import(FV+'firebase-app.js'),import(FV+'firebase-auth.js'),import(FV+'firebase-firestore.js')]);
+  const app=A.initializeApp(FBC),auth=U.getAuth(app);let fs;try{fs=F.initializeFirestore(app,{localCache:F.persistentLocalCache()})}catch(e){fs=F.getFirestore(app)}
+  cloud={U,F,auth,fs,ref:null,unsub:null,tmr:null,last:''};
+  U.onAuthStateChanged(auth,u=>u?attach(u):detach())}
+ catch(e){if(localStorage.getItem('lumioUid'))acct={name:localStorage.getItem('lumioName')||'',state:'err'};refreshAcct()}}
+function detach(){if(cloud.unsub)cloud.unsub();cloud.unsub=null;cloud.ref=null;acct=null;refreshAcct();if(localStorage.getItem('lumioLocal')!=='1')showLogin()}
+async function attach(u){hideLogin();const F=cloud.F,name=(u.email||'').split('@')[0];acct={name,state:'sync'};refreshAcct();
+ try{localStorage.setItem('lumioName',name)}catch(e){}
+ const ref=F.doc(cloud.fs,'users',u.uid);cloud.ref=ref;
+ try{const sn=await F.getDoc(ref),d=sn.exists()?sn.data():null,remote=d&&d.s?clean(JSON.parse(d.s)):null,prev=localStorage.getItem('lumioUid');
+  if(!remote)await cpush(true);
+  else if(prev!==u.uid&&hasData(S)){S=merge(remote,S);await cpush(true)}
+  else{S=remote;cloud.last=d.s}
+  try{localStorage.setItem('lumioUid',u.uid);localStorage.removeItem('lumioLocal')}catch(e){}
+  lsave();render();acct.state='ok';refreshAcct();
+  cloud.unsub=F.onSnapshot(ref,sn=>{if(sn.metadata.hasPendingWrites||!sn.exists())return;const t=sn.data().s;if(!t||t===cloud.last)return;cloud.last=t;try{S=clean(JSON.parse(t))}catch(e){return}lsave();softRender()},()=>{acct.state='err';refreshAcct()})}
+ catch(e){acct.state='err';refreshAcct()}}
+const UNM=v=>v.trim().toLocaleLowerCase('tr').replace(/[çğıöşü]/g,c=>({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u'}[c]));
+const AERR={'auth/invalid-credential':'Kullanıcı adı ya da şifre yanlış.','auth/wrong-password':'Kullanıcı adı ya da şifre yanlış.','auth/user-not-found':'Böyle bir hesap yok. "Hesap aç" ile oluştur.','auth/invalid-login-credentials':'Kullanıcı adı ya da şifre yanlış.','auth/email-already-in-use':'Bu kullanıcı adı alınmış. Giriş yap ya da başka bir ad seç.','auth/weak-password':'Şifre en az 6 karakter olmalı.','auth/network-request-failed':'İnternet bağlantısı yok.','auth/too-many-requests':'Çok fazla deneme. Biraz bekleyip tekrar dene.','auth/operation-not-allowed':'Firebase\'de E-posta/Şifre girişi açık değil.'};
+async function doLogin(create){const m=$('lmsg');if(!cloud){m.textContent='Bağlantı kurulamadı. İnterneti kontrol et.';return}
+ const u=UNM($('lu').value),p=$('lp').value;
+ if(!/^[a-z0-9._-]{3,20}$/.test(u)){m.textContent='Kullanıcı adı 3-20 karakter olsun: harf, rakam, nokta, tire.';return}
+ if(p.length<6){m.textContent='Şifre en az 6 karakter olmalı.';return}
+ m.textContent=create?'Hesap açılıyor…':'Giriş yapılıyor…';$('lin').disabled=$('lnew').disabled=true;
+ try{await (create?cloud.U.createUserWithEmailAndPassword:cloud.U.signInWithEmailAndPassword)(cloud.auth,u+'@lumio.app',p);$('lp').value=''}
+ catch(e){m.textContent=AERR[e&&e.code]||'Olmadı, tekrar dene.'}
+ finally{$('lin').disabled=$('lnew').disabled=false}}
+$('lf').addEventListener('submit',e=>{e.preventDefault();doLogin(false)});
+$('lnew').addEventListener('click',()=>doLogin(true));
+$('lskip').addEventListener('click',()=>{try{localStorage.setItem('lumioLocal','1')}catch(e){}hideLogin()});
+local();ready=true;curPJ=S.prog?JSON.stringify(S.prog):'';applyProg();
+try{const x=JSON.parse(localStorage.getItem(TK)||'null');if(x&&x.full>0){const p=x.k.split('|');if(+p[0]===curW&&+p[1]===curD&&!S.done[x.k]){tm.b=+p[2];tm.full=x.full;tm.left=x.left;tm.end=x.end;if(x.run){tm.left=Math.max(0,Math.ceil((x.end-Date.now())/1000));if(tm.left>0){tm.run=true;tm.iv=setInterval(tick,1000)}}}}}catch(e){}
+render();setStat('');
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tm.run)tick()});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+cloudInit();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});}
+</script>
+</body>
+</html>
