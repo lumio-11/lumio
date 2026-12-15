@@ -145,12 +145,12 @@ main{padding-top:14px;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px
 <div id="onb" class="lgn" hidden><div class="lbx obx" id="onbBox"></div></div>
 <div id="login" class="lgn" hidden><div class="lbx">
 <svg viewBox="0 0 40 40" class="lgo" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#15161c"/><circle cx="20" cy="20" r="6.5" fill="#f2541b"/><path d="M20 8.5a11.5 11.5 0 0 1 11.5 11.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
-<h1>LUMIO</h1><p class="lsub">Hesabınla gir, iPad ve iPhone'da ilerlemen hep aynı olsun.</p>
-<form id="lf" novalidate><label>Kullanıcı adı<input id="lu" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20"></label>
-<label>Şifre<input id="lp" type="password" autocomplete="current-password" maxlength="64"></label>
+<h1>LUMIO</h1><p class="lsub">Hesabınla gir, ilerlemen tüm cihazlarında seninle olsun.</p>
+<div class="lseg"><button type="button" data-lm="new">Hesap oluştur</button><button type="button" data-lm="in">Giriş yap</button></div><form id="lf" novalidate><label>Kullanıcı adı ya da e-posta<input id="lu" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="60" placeholder="ör. dogukan ya da ad@gmail.com"></label>
+<label>Şifre<span class="pwr"><input id="lp" type="password" autocomplete="current-password" maxlength="64"><button type="button" id="lpv" aria-label="Şifreyi göster">👁</button></span></label><label id="lp2w">Şifre tekrar<input id="lp2" type="password" autocomplete="new-password" maxlength="64"></label><p class="lhint">E-postayla hesap açarsan şifreni unuttuğunda sıfırlayabilirsin. Kullanıcı adıyla açarsan şifreni bir yere not et.</p>
 <p id="lmsg" class="lerr" role="alert"></p>
-<button class="btn" type="submit" id="lin">Giriş yap</button><button class="btn alt" type="button" id="lnew">Hesap aç</button>
-<button type="button" class="lskip" id="lskip">Hesapsız devam et (sadece bu cihaz)</button></form></div></div>
+<button class="btn" type="submit" id="lin">Giriş yap</button><button class="btn alt" type="button" id="lnew" hidden>Hesap aç</button>
+<button type="button" class="lskip" id="lfg">Şifremi unuttum</button><button type="button" class="lsw" id="lsw"></button><button type="button" class="lskip" id="lskip">Hesapsız devam et (sadece bu cihaz)</button></form></div></div>
 <main class="wrap">
 <section id="v-program"></section>
 
@@ -625,6 +625,11 @@ html[data-m=dark] .tl .bd p i{display:none}
 @keyframes frp{50%{filter:brightness(1.25)}}
 @keyframes fra{0%,100%{box-shadow:0 0 0 3px #F2541B,0 -4px 14px #FF8A00}50%{box-shadow:0 0 0 3px #FFB020,0 -6px 22px #F2541B}}
 @keyframes fre{0%{box-shadow:0 0 0 3px #FF6A9A,0 0 20px #FF6A9A}33%{box-shadow:0 0 0 3px #F5C04A,0 0 24px #F5C04A}66%{box-shadow:0 0 0 3px #7CC8FF,0 0 24px #7CC8FF}100%{box-shadow:0 0 0 3px #FF6A9A,0 0 20px #FF6A9A}}
+.pwr{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:6px}.pwr button{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;font-size:18px}
+.lseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;margin:0 0 14px}.lseg button{border:0;background:none;color:var(--mut);font-weight:800;font-size:14px;min-height:42px;border-radius:9px}.lseg button[aria-pressed=true]{background:var(--brand);color:#fff}
+.lsw{border:0;background:none;color:var(--mut);font-weight:600;font-size:14px;min-height:40px}.lsw b{color:var(--brand)}
+.ndg.bad{background:linear-gradient(90deg,#B4232C,#E5484D)}
+.lerr{color:#FF6B6B!important}.lhint{font-size:12px;color:var(--mut);font-weight:600;margin:0;line-height:1.4}
 .bk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .btn.alt{background:var(--ink);color:var(--bg)}
 .pgh{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -1098,7 +1103,7 @@ function vNetOld(){
  ${kf==='Hepsi'&&ef.length>15?`<p class="leg">İlk 15 konu. Hepsini görmek için ders seç.</p>`:''}`:`<p class="leg" style="margin:0">Henüz ${L} karnesi yok. Konu karnesi PDF'ini yükle, eksik konuların burada çıksın.</p>`}
  </div>
  </div><div class="col">
- <div class="card"><h2>Konu karnesi yükle</h2><p class="leg" style="margin:-4px 0 12px">Denemenin konu analizi PDF'ini seç. Deneme netlerle birlikte eklenir, eksik konular çıkarılır.</p>
+ <div class="card"><h2>Konu karnesi yükle</h2><p class="leg" style="margin:-4px 0 12px">Denemenin <b>sonuç / konu analizi (karne) PDF'ini</b> seç, soru kitapçığını değil. Deneme netlerle birlikte eklenir, eksik konular çıkarılır.</p>
  <label class="btn up ${kbusy?'busy':''}"><input type="file" id="kfile" accept="application/pdf,.pdf" multiple ${kbusy?'disabled':''}>${kbusy?'Okunuyor…':'PDF seç'}</label>
  <p class="leg" id="kmsg" role="status">${esc(kmsg)}</p>
  ${KR.length?`<ul class="kl">${KR.map(r=>`<li><div><span>${esc(r.a)}</span><small>${esc(r.t)} · ${r.q.length} soru</small></div><button class="del" data-kx="${esc(r.id)}">Sil</button></li>`).join('')}</ul>`:''}</div>
@@ -1115,23 +1120,24 @@ function vNetOld(){
 }
 let pdfLib=null;
 const loadScript=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>no(new Error('yüklenemedi'));document.head.appendChild(e)});
-async function getPdf(){if(pdfLib)return pdfLib;const B='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/';
+async function getPdf(){if(pdfLib)return pdfLib;if(typeof Promise.withResolvers!=='function')Promise.withResolvers=function(){let a,b;const p=new Promise((x,y)=>{a=x;b=y});return {promise:p,resolve:a,reject:b}};if(typeof structuredClone!=='function')window.structuredClone=o=>JSON.parse(JSON.stringify(o));const B='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/';
  try{const lib=await import(B+'4.10.38/pdf.min.mjs');globalThis.pdfjsWorker=await import(B+'4.10.38/pdf.worker.min.mjs');pdfLib=lib;return lib}catch(e){}
  await loadScript(B+'3.11.174/pdf.worker.min.js');await loadScript(B+'3.11.174/pdf.min.js');pdfLib=window.pdfjsLib;if(!pdfLib)throw new Error('pdf.js yok');return pdfLib}
 async function readPdf(file){const lib=await getPdf();const doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise;const pages=[];
  for(let p=1;p<=Math.min(doc.numPages,12);p++){const pg=await doc.getPage(p),vp=pg.getViewport({scale:1}),tc=await pg.getTextContent();
   pages.push({h:vp.height,items:tc.items.filter(i=>i.str&&i.str.trim()).map(i=>{const fs=Math.hypot(i.transform[2],i.transform[3])||i.height||8;return {s:i.str,x:i.transform[4],w:i.width,y:vp.height-i.transform[5]-fs*.8}})})}
  return parseKarne(pages)}
-async function upload(files){if(!ready||kbusy)return;kbusy=true;kmsg='';vNet();const out=[];
+function ktoast(t,bad){const e=document.createElement('div');e.className='ndg'+(bad?' bad':'');e.innerHTML=t;e.onclick=()=>e.remove();document.body.appendChild(e);setTimeout(()=>e.remove(),7000)}
+async function upload(files){if(!ready||kbusy)return;kbusy=true;kmsg='';vNet();ktoast('<b>📄 Karne okunuyor…</b><span>Biraz sürebilir, sayfadan çıkma.</span>');const out=[];
  for(const f of files){try{const r=await readPdf(f);
-  if(!r.q.length&&!Object.keys(r.dyb).length){out.push(`${f.name}: konu karnesi bulunamadı`);continue}
-  const all=[...KR0,...S.kr];if(all.some(x=>x.t===r.t&&x.a.toLocaleLowerCase('tr')===r.a.toLocaleLowerCase('tr')&&!S.hide.includes(x.id))){out.push(`${r.a}: bu karne zaten ekli`);continue}
+  if(!r.q.length&&!Object.keys(r.dyb).length){out.push(`${f.name}: bu dosyada konu karnesi bulunamadı. Deneme kitapçığını değil, sonuç/konu analizi (karne) PDF'ini seç`);continue}
+  const all=[...(S.me?KR0:[]),...S.kr];if(all.some(x=>x.t===r.t&&x.a.toLocaleLowerCase('tr')===r.a.toLocaleLowerCase('tr')&&!S.hide.includes(x.id))){out.push(`${r.a}: bu karne zaten ekli`);continue}
   const id='n'+Date.now()+Math.floor(Math.random()*1e3);
   if(Object.keys(r.dyb).length){const n={id,k:r.k,t:r.t||new Date().toISOString().slice(0,10),a:r.a,tr:0,so:0,ma:0,fi:0,ki:0,bi:0,dyb:r.dyb};for(const k in r.net)n[k]=Math.round(r.net[k]*100)/100;S.nets.push(n)}
   S.kr.push({id,k:r.k,t:r.t,a:r.a,q:r.q.map(q=>[q.d,q.k,q.s])});nk=r.k;
   out.push(`${r.a} eklendi: ${r.q.length} soru, ${r.q.filter(q=>q.s!=='d').length} yanlış/boş`)}
  catch(e){out.push(`${f.name}: okunamadı (${e.message||'hata'}). İnternet bağlantını kontrol et.`)}}
- kbusy=false;kmsg=out.join(' · ');save();render();animate($('v-netler'))}
+ kbusy=false;kmsg=out.join(' · ');save();render();animate($('v-netler'));document.querySelectorAll('.ndg').forEach(x=>x.remove());const okc=out.filter(x=>x.includes('eklendi')).length;ktoast(okc?`<b>✅ ${okc} karne eklendi</b><span>${esc(out.join(' · '))}</span>`:`<b>⚠️ Karne eklenemedi</b><span>${esc(out.join(' · ')||'Dosya okunamadı.')}</span>`,!okc)}
 function drawLine(){
  const svg=$('lc');if(!svg||svg.closest('[hidden]'))return;const N=netsAll(),w=svg.clientWidth||300,h=220,pl=30,pr=16,pt=24,pb=26;
  if(!N.length){svg.innerHTML='';return}
@@ -1590,15 +1596,27 @@ async function attach(u){hideLogin();const F=cloud.F,name=(u.email||'').split('@
 const UNM=v=>v.trim().toLocaleLowerCase('tr').replace(/[çğıöşü]/g,c=>({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u'}[c]));
 const AERR={'auth/invalid-credential':'Kullanıcı adı ya da şifre yanlış.','auth/wrong-password':'Kullanıcı adı ya da şifre yanlış.','auth/user-not-found':'Böyle bir hesap yok. "Hesap aç" ile oluştur.','auth/invalid-login-credentials':'Kullanıcı adı ya da şifre yanlış.','auth/email-already-in-use':'Bu kullanıcı adı alınmış. Giriş yap ya da başka bir ad seç.','auth/weak-password':'Şifre en az 6 karakter olmalı.','auth/network-request-failed':'İnternet bağlantısı yok.','auth/too-many-requests':'Çok fazla deneme. Biraz bekleyip tekrar dene.','auth/operation-not-allowed':'Firebase\'de E-posta/Şifre girişi açık değil.'};
 async function doLogin(create){const m=$('lmsg');if(!cloud){m.textContent='Bağlantı kurulamadı. İnterneti kontrol et.';return}
- const u=UNM($('lu').value),p=$('lp').value;
- if(!/^[a-z0-9._-]{3,20}$/.test(u)){m.textContent='Kullanıcı adı 3-20 karakter olsun: harf, rakam, nokta, tire.';return}
+ const raw=$('lu').value.trim(),isMail=raw.includes('@'),u=isMail?raw.toLowerCase():UNM(raw),p=$('lp').value;
+ if(isMail?!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(u):!/^[a-z0-9._-]{3,20}$/.test(u)){m.textContent=isMail?'E-posta adresi geçerli görünmüyor.':'Kullanıcı adı 3-20 karakter olsun: harf, rakam, nokta, tire.';return}
  if(p.length<6){m.textContent='Şifre en az 6 karakter olmalı.';return}
+ if(create&&$('lp2').value!==p){m.textContent='İki şifre aynı değil.';return}
  m.textContent=create?'Hesap açılıyor…':'Giriş yapılıyor…';$('lin').disabled=$('lnew').disabled=true;
- try{await (create?cloud.U.createUserWithEmailAndPassword:cloud.U.signInWithEmailAndPassword)(cloud.auth,u+'@lumio.app',p);$('lp').value=''}
+ try{await (create?cloud.U.createUserWithEmailAndPassword:cloud.U.signInWithEmailAndPassword)(cloud.auth,isMail?u:u+'@lumio.app',p);$('lp').value='';$('lp2').value=''}
  catch(e){m.textContent=AERR[e&&e.code]||'Olmadı, tekrar dene.'}
  finally{$('lin').disabled=$('lnew').disabled=false}}
-$('lf').addEventListener('submit',e=>{e.preventDefault();doLogin(false)});
-$('lnew').addEventListener('click',()=>doLogin(true));
+$('lf').addEventListener('submit',e=>{e.preventDefault();doLogin(lMode==='new')});
+var lMode='new';
+function setLM(m){lMode=m;const n=m==='new';$('lp2w').style.display=n?'':'none';$('lfg').hidden=n;document.querySelector('.lhint').hidden=!n;$('lin').textContent=n?'Hesap oluştur':'Giriş yap';$('lp').autocomplete=n?'new-password':'current-password';
+ document.querySelectorAll('[data-lm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lm===m));$('lsw').innerHTML=n?'Zaten hesabın var mı? <b>Giriş yap</b>':'Hesabın yok mu? <b>Hesap oluştur</b>';$('lmsg').textContent='';
+ document.querySelector('#login .lsub').textContent=n?'Kullanıcı adını seç, hesabını oluştur. İlerlemen tüm cihazlarında seninle olsun.':'Hesabınla gir, ilerlemen tüm cihazlarında seninle olsun.'}
+document.querySelectorAll('[data-lm]').forEach(b=>b.addEventListener('click',()=>setLM(b.dataset.lm)));
+$('lsw').addEventListener('click',()=>setLM(lMode==='new'?'in':'new'));
+setLM(localStorage.getItem('lumioUid')||localStorage.getItem('lumioName')?'in':'new');
+$('lpv').addEventListener('click',()=>{const i=$('lp'),j=$('lp2');const t=i.type==='password'?'text':'password';i.type=t;j.type=t});
+$('lfg').addEventListener('click',async()=>{const m=$('lmsg'),v=$('lu').value.trim().toLowerCase();
+ if(!v.includes('@')){m.textContent='Kullanıcı adıyla açılan hesaplarda şifre sıfırlanamıyor, çünkü e-posta yok. Hesabın sahibi Firebase panelinden hesabı silip yeniden açabilir.';return}
+ if(!cloud||!cloud.U.sendPasswordResetEmail){m.textContent='Bağlantı kurulamadı.';return}
+ try{await cloud.U.sendPasswordResetEmail(cloud.auth,v);m.textContent='Şifre sıfırlama bağlantısı '+v+' adresine gönderildi. Gereksiz klasörüne de bak.'}catch(e){m.textContent=e&&e.code==='auth/user-not-found'?'Bu e-postayla hesap yok.':'Gönderilemedi, tekrar dene.'}});
 $('lskip').addEventListener('click',()=>{try{localStorage.setItem('lumioLocal','1')}catch(e){}hideLogin();maybeOnboard()});
 let onbStep=1;
 const needOnb=()=>!S.me&&!S.setup&&!S.prog&&!Object.keys(S.done).length&&!S.nets.length&&!S.kr.length;
@@ -1704,7 +1722,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tm.run)ti
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 cloudInit();if(!FBC)maybeOnboard();applyTheme();refreshAcct();
 $('accTab').addEventListener('click',()=>go('hesap'));
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});}
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').then(r=>{r.update();setInterval(()=>r.update(),3e5)}).catch(()=>{});let rl=false;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}})}}
 </script>
 </body>
 </html>
