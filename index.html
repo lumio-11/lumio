@@ -1131,7 +1131,7 @@ function ktoast(t,bad){const e=document.createElement('div');e.className='ndg'+(
 async function upload(files){if(!ready||kbusy)return;kbusy=true;kmsg='';vNet();ktoast('<b>📄 Karne okunuyor…</b><span>Biraz sürebilir, sayfadan çıkma.</span>');const out=[];
  for(const f of files){try{const r=await readPdf(f);
   if(!r.q.length&&!Object.keys(r.dyb).length){out.push(`${f.name}: bu dosyada konu karnesi bulunamadı. Deneme kitapçığını değil, sonuç/konu analizi (karne) PDF'ini seç`);continue}
-  const all=[...(S.me?KR0:[]),...S.kr];if(all.some(x=>x.t===r.t&&x.a.toLocaleLowerCase('tr')===r.a.toLocaleLowerCase('tr')&&!S.hide.includes(x.id))){out.push(`${r.a}: bu karne zaten ekli`);continue}
+  const all=[...(S.me?KR0:[]),...S.kr];if(all.some(x=>x.t===r.t&&x.a.toLocaleLowerCase('tr')===r.a.toLocaleLowerCase('tr')&&!S.hide.includes(x.id))){nk=r.k;out.push(`${r.a}: bu karne zaten ekli. Netler'de ${r.k.toUpperCase()} sekmesinde, "Yüklenen karneler" listesinde duruyor. Yeniden eklemek istersen önce oradan sil`);continue}
   const id='n'+Date.now()+Math.floor(Math.random()*1e3);
   if(Object.keys(r.dyb).length){const n={id,k:r.k,t:r.t||new Date().toISOString().slice(0,10),a:r.a,tr:0,so:0,ma:0,fi:0,ki:0,bi:0,dyb:r.dyb};for(const k in r.net)n[k]=Math.round(r.net[k]*100)/100;S.nets.push(n)}
   S.kr.push({id,k:r.k,t:r.t,a:r.a,q:r.q.map(q=>[q.d,q.k,q.s])});nk=r.k;
