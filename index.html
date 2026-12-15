@@ -629,7 +629,18 @@ html[data-m=dark] .tl .bd p i{display:none}
 .lseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;margin:0 0 14px}.lseg button{border:0;background:none;color:var(--mut);font-weight:800;font-size:14px;min-height:42px;border-radius:9px}.lseg button[aria-pressed=true]{background:var(--brand);color:#fff}
 .lsw{border:0;background:none;color:var(--mut);font-weight:600;font-size:14px;min-height:40px}.lsw b{color:var(--brand)}
 .ndg.bad{background:linear-gradient(90deg,#B4232C,#E5484D)}
+.ver{display:grid;gap:6px}.ver b{font-weight:800}.ver span{font-size:12.5px;color:var(--mut);font-weight:600}
 .lerr{color:#FF6B6B!important}.lhint{font-size:12px;color:var(--mut);font-weight:600;margin:0;line-height:1.4}
+.ndl{display:grid;gap:6px;margin-top:8px;position:relative;z-index:1}
+.ndr{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:6px 10px;font-size:12.5px;color:#fff;text-align:left;width:100%;font-weight:600}
+.ndr i{font-style:normal}.ndr span{flex:1;min-width:0}.ndr em{font-style:normal;font-size:11px;opacity:.75;font-weight:700;white-space:nowrap}.ndr.rq{border-color:rgba(255,176,32,.6);cursor:pointer}.ndr.rq em{color:#FFB020;opacity:1}
+.rqs{display:grid;gap:6px;margin:4px 0 10px}.rqs>small{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.1em;color:var(--sec,var(--brand))}
+.rqi{display:grid;grid-template-columns:38px minmax(0,1fr) auto auto;gap:8px;align-items:center;background:var(--bg);border:1px solid color-mix(in srgb,var(--sec,var(--brand)) 45%,transparent);border-radius:12px;padding:8px}
+.rqi .la{width:38px;height:38px;border-radius:50%;overflow:hidden;display:block}.rqi b{display:block;font-weight:800}.rqi small{font-size:11.5px;color:var(--mut);font-weight:700}
+.rqa{border:0;border-radius:10px;background:#13A06B;color:#fff;font-weight:800;font-size:12.5px;padding:8px 10px;min-height:38px}.rqx{border:1px solid var(--line);border-radius:10px;background:none;color:var(--mut);font-weight:800;width:38px;height:38px}
+.kt{display:inline-block;margin-left:6px;font:800 9.5px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#7EA6FF;background:rgba(43,92,255,.15);border-radius:5px;padding:1px 5px;vertical-align:2px}
+.kup{margin-top:12px}
+.kl .del.mv{margin-right:6px;opacity:.85}
 .bk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .btn.alt{background:var(--ink);color:var(--bg)}
 .pgh{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -873,13 +884,16 @@ const clean=o=>{const n={done:{},wk:{},st:{},nets:[],hide:[],kr:[],cs:{},prog:nu
  n.pr={};const P=o.pr||{};for(const k of ['ad','sinif','alan','okul','hedef','yil','saat','tempo','seri','zor','stt','imza','zayif','okulsaat'])if(P[k]!=null&&String(P[k]).trim())n.pr[k]=String(P[k]).slice(0,200);
  const U=o.ui||{};n.ui={lb:U.lb!==false,m:['sys','light','dark'].includes(U.m)?U.m:'dark',c:THEMES.some(t=>t[0]===U.c)?U.c:'orange',fr:typeof U.fr==='string'?U.fr.slice(0,20):'',rt:typeof U.rt==='string'?U.rt.slice(0,5):'20:00'};
  n.fr=Array.isArray(o.fr)?o.fr.filter(x=>typeof x==='string'&&x.length<64).slice(0,50):[];
+ n.frs=Array.isArray(o.frs)?o.frs.filter(x=>typeof x==='string'&&x.length<64).slice(0,50):[];
+ n.nd=Array.isArray(o.nd)?o.nd.filter(x=>x&&typeof x.n==='string'&&typeof x.t==='number').slice(-10):[];
+ n.ca={};for(const k in o.ca||{})if(o.ca[k]===true)n.ca[k]=true;
  for(const k in o.done||{})if(o.done[k]===true&&/^\d+\|\d\|\d+$/.test(k))n.done[k]=true;
  for(const k in o.wk||{})if(o.wk[k]===true&&/^\d+$/.test(k))n.wk[k]=true;
  for(const k in o.st||{}){const v=o.st[k];if(/^\d+$/.test(k)&&Number.isInteger(v)&&v>=0&&v<4)n.st[k]=v}
  if(Array.isArray(o.nets))n.nets=o.nets.filter(x=>x&&typeof x.id==='string').map(x=>({id:x.id,k:x.k==='ayt'?'ayt':'tyt',t:String(x.t||''),a:String(x.a||''),tr:+x.tr||0,so:+x.so||0,ma:+x.ma||0,fi:+x.fi||0,ki:+x.ki||0,bi:+x.bi||0,...(cleanDyb(x.dyb)?{dyb:cleanDyb(x.dyb)}:{})}));
  if(Array.isArray(o.kr))n.kr=o.kr.filter(x=>x&&typeof x.id==='string'&&Array.isArray(x.q)).map(x=>({id:x.id,k:x.k==='ayt'?'ayt':'tyt',t:String(x.t||''),a:String(x.a||''),q:x.q.filter(q=>Array.isArray(q)&&q.length===3&&['d','y','b'].includes(q[2])).map(q=>[String(q[0]),String(q[1]),q[2]]).slice(0,200)}));
  for(const k in o.cs||{}){const v=o.cs[k];if(typeof k==='string'&&Number.isInteger(v)&&v>=0&&v<4)n.cs[k]=v}
- if(Array.isArray(o.hide))n.hide=o.hide.filter(x=>typeof x==='string');return n};
+ if(Array.isArray(o.hide))n.hide=o.hide.filter(x=>typeof x==='string');if(!o.kfix){const A=new Set();n.nets.forEach(x=>{const d=x.dyb||{},s=k=>(d[k]||[]).reduce((a,b)=>a+b,0);if(x.k==='tyt'&&x.dyb&&!d.tr&&['fi','ki','bi'].some(k=>s(k)>=10)){x.k='ayt';A.add(x.id)}});n.kr.forEach(x=>{const c=w=>x.q.filter(q=>q[0]===w).length;if(x.k==='tyt'&&(A.has(x.id)||(!c('Türkçe')&&['Fizik','Kimya','Biyoloji'].some(w=>c(w)>=10)))){x.k='ayt';n.nets.forEach(y=>{if(y.id===x.id)y.k='ayt'})}})}n.kfix=1;return n};
 const cleanDyb=d=>{if(!d||typeof d!=='object')return null;const r={};for(const k of ['tr','so','ma','fi','ki','bi'])if(Array.isArray(d[k])&&d[k].length===3)r[k]=d[k].map(v=>Math.max(0,Math.round(+v||0)));return Object.keys(r).length?r:null};
 const local=()=>{try{const t=localStorage.getItem('calismaPlani');if(t)S=clean(JSON.parse(t))}catch(e){}};
 const save=()=>{try{localStorage.setItem('calismaPlani',JSON.stringify(S))}catch(e){}
@@ -952,7 +966,7 @@ const frac=d=>Math.max(0,Math.min(1,(d-START)/(END-START)));
 const DI=Math.max(0,Math.round((today-pd('2026-12-14'))/864e5));let hOff=0;
 function daily(){const h=H[(DI+hOff)%H.length],t=T[DI%T.length];let host='';try{host=new URL(h[4]).hostname.replace('www.','')}catch(e){}
  $('daily').innerHTML=`<div class="dc"><div class="k"><i></i>Günün derece hikâyesi</div><div class="rk">${esc(h[1])}</div><div class="who">${esc(h[0])}</div><span class="sit">${esc(h[2])}</span><p>${esc(h[3])}</p><div class="src" style="justify-content:flex-end;margin-top:4px"><button class="nx" id="hnx">Sonraki</button></div></div>
- <div class="dc tp"><div class="k"><i></i>Günün tavsiyesi</div><p style="margin-top:10px">${esc(t)}</p></div>`;}
+ <div class="dc tp"><div class="k"><i></i>Günün tavsiyesi</div><p style="margin-top:10px">${esc(t)}</p></div>${typeof ndStrip==='function'?ndStrip():''}`;}
 function head(){
  $('today').textContent=`${DL[curD]}, ${today.getDate()} ${M[today.getMonth()]} · ${wl(W[curW])}`;
  $('nStreak').textContent=streak();
@@ -1061,7 +1075,7 @@ function vMuf(){
   const ms2=Math.round((c[2]+c[1]*.5)/rs.length*100);return `<button class="dn sc rise ${d===md?'on':''}" data-md="${d}" aria-pressed="${d===md}" style="--sc:var(${grp(d)[2]})">${art(d)}<span class="scl"><small>USTALIK</small><b>%${ms2}</b></span><svg viewBox="0 0 96 96" class="scr"><circle cx="48" cy="48" r="38" style="stroke:rgba(255,255,255,.12)"/>${segs}</svg><b class="scn">${d.toLocaleUpperCase('tr')}</b><small class="scc"><i class="z">${c[0]} zayıf</i><i class="o">${c[1]} orta</i><i class="y">${c[2]} iyi</i></small></button>`}).join('');
  const zs=ms==='Z';
  const sc=allK(md,zs?null:ms),c=[0,0,0,0];sc.forEach(x=>c[x[3]]++);
- const SIC=['⚠','◐','✓','🔒'];const row=(g,t,k)=>{const s=cst(md,g,t,k),K=ck(md,g,t,k);return `<li class="st${s}"><span class="sic">${SIC[s]}</span><div><div class="k">${esc(kn(CUR[md][g][t][2][k]))}</div><div class="m">${g}. sınıf · ${g==='11'?'AYT':'TYT'}${zs?' · '+esc(CUR[md][g][t][0]):''}</div></div><button class="pill s${s}" data-c="${esc(K)}">${STN[s]}</button></li>`};
+ const SIC=['⚠','◐','✓','🔒'];const row=(g,t,k)=>{const s=cst(md,g,t,k),K=ck(md,g,t,k);return `<li class="st${s}"><span class="sic">${SIC[s]}</span><div><div class="k">${esc(kn(CUR[md][g][t][2][k]))}${S.ca&&S.ca[K]?'<small class="kt">karneden</small>':''}</div><div class="m">${g}. sınıf · ${g==='11'?'AYT':'TYT'}${zs?' · '+esc(CUR[md][g][t][0]):''}</div></div><button class="pill s${s}" data-c="${esc(K)}">${STN[s]}</button></li>`};
  let body='';
  if(zs){const z=sc.filter(x=>x[3]===0);body=z.length?`<ul class="ml">${z.map(([g,t,k])=>row(g,t,k)).join('')}</ul>`:`<p class="leg">${md} dersinde zayıf işaretli konu kalmadı. Helal olsun.</p>`}
  else body=CUR[md][ms].map((x,t)=>`<div class="tema"><h3>${esc(x[0])}<small>${x[2].length} konu</small></h3><ul class="ml">${x[2].map((_,k)=>row(ms,t,k)).join('')}</ul></div>`).join('');
@@ -1069,7 +1083,7 @@ function vMuf(){
  <div class="donuts">${dn}</div>
  <div class="chips scroll">${ders.map(d=>`<button data-md="${d}" aria-pressed="${md===d}">${d}</button>`).join('')}</div>
  <div class="seg">${['9','10','11'].map(g=>`<button data-ms="${g}" aria-pressed="${ms===g}">${g}. sınıf</button>`).join('')}<button data-ms="Z" aria-pressed="${zs}">Zayıflar</button></div>
- <div class="lg" style="margin-top:14px">${STN.map((s,i)=>`<span><i style="background:${STC[i]}"></i>${s} ${c[i]}</span>`).join('')}</div>
+ <button class="btn alt kup" id="caB">📄 Karnelerden güncelle</button><p class="leg" id="caM" style="margin:6px 0 0">Konu karnelerindeki doğru, yanlış ve boşlara göre konuların durumu kendiliğinden ayarlanır.</p><div class="lg" style="margin-top:14px">${STN.map((s,i)=>`<span><i style="background:${STC[i]}"></i>${s} ${c[i]}</span>`).join('')}</div>
  ${body}
  <p class="leg">Durumu değiştirmek için düğmeye dokun. Konular Maarif Modeli programına göre.</p>`;
 }
@@ -1106,7 +1120,7 @@ function vNetOld(){
  <div class="card"><h2>Konu karnesi yükle</h2><p class="leg" style="margin:-4px 0 12px">Denemenin <b>sonuç / konu analizi (karne) PDF'ini</b> seç, soru kitapçığını değil. Deneme netlerle birlikte eklenir, eksik konular çıkarılır.</p>
  <label class="btn up ${kbusy?'busy':''}"><input type="file" id="kfile" accept="application/pdf,.pdf" multiple ${kbusy?'disabled':''}>${kbusy?'Okunuyor…':'PDF seç'}</label>
  <p class="leg" id="kmsg" role="status">${esc(kmsg)}</p>
- ${KR.length?`<ul class="kl">${KR.map(r=>`<li><div><span>${esc(r.a)}</span><small>${esc(r.t)} · ${r.q.length} soru</small></div><button class="del" data-kx="${esc(r.id)}">Sil</button></li>`).join('')}</ul>`:''}</div>
+ ${KR.length?`<ul class="kl">${KR.map(r=>`<li><div><span>${esc(r.a)}</span><small>${esc(r.t)} · ${r.q.length} soru</small></div>${KR0.some(z=>z.id===r.id)?'':`<button class="del mv" data-kk="${esc(r.id)}">${r.k==='ayt'?'TYT\'ye taşı':'AYT\'ye taşı'}</button>`}<button class="del" data-kx="${esc(r.id)}">Sil</button></li>`).join('')}</ul>`:''}</div>
  <div class="card"><h2>Elle ${L} denemesi ekle</h2><form id="nf"><label class="wide">Deneme adı<input id="fa" required maxlength="60" placeholder="Örn: Kurum ${L}-2"></label>
  <label class="wide">Tarih<input id="ft" type="date" required></label>
  <div class="wide dyh"><span></span><span>Doğru</span><span>Yanlış</span><span>Net</span></div>
@@ -1134,7 +1148,7 @@ async function upload(files){if(!ready||kbusy)return;kbusy=true;kmsg='';vNet();k
   const all=[...(S.me?KR0:[]),...S.kr];if(all.some(x=>x.t===r.t&&x.a.toLocaleLowerCase('tr')===r.a.toLocaleLowerCase('tr')&&!S.hide.includes(x.id))){nk=r.k;out.push(`${r.a}: bu karne zaten ekli. Netler'de ${r.k.toUpperCase()} sekmesinde, "Yüklenen karneler" listesinde duruyor. Yeniden eklemek istersen önce oradan sil`);continue}
   const id='n'+Date.now()+Math.floor(Math.random()*1e3);
   if(Object.keys(r.dyb).length){const n={id,k:r.k,t:r.t||new Date().toISOString().slice(0,10),a:r.a,tr:0,so:0,ma:0,fi:0,ki:0,bi:0,dyb:r.dyb};for(const k in r.net)n[k]=Math.round(r.net[k]*100)/100;S.nets.push(n)}
-  S.kr.push({id,k:r.k,t:r.t,a:r.a,q:r.q.map(q=>[q.d,q.k,q.s])});nk=r.k;
+  S.kr.push({id,k:r.k,t:r.t,a:r.a,q:r.q.map(q=>[q.d,q.k,q.s])});try{autoCur()}catch(e){}nk=r.k;
   out.push(`${r.a} eklendi: ${r.q.length} soru, ${r.q.filter(q=>q.s!=='d').length} yanlış/boş`)}
  catch(e){out.push(`${f.name}: okunamadı (${e.message||'hata'}). İnternet bağlantını kontrol et.`)}}
  kbusy=false;kmsg=out.join(' · ');save();render();animate($('v-netler'));document.querySelectorAll('.ndg').forEach(x=>x.remove());const okc=out.filter(x=>x.includes('eklendi')).length;ktoast(okc?`<b>✅ ${okc} karne eklendi</b><span>${esc(out.join(' · '))}</span>`:`<b>⚠️ Karne eklenemedi</b><span>${esc(out.join(' · ')||'Dosya okunamadı.')}</span>`,!okc)}
@@ -1202,6 +1216,7 @@ function parseKarne(pages) {
         v[best] = parseFloat(it.s.replace(',', '.'));
       }
       if (hit[1] === 'so' && /^AYT/.test(name)) continue;
+      (res._s = res._s || {})[hit[1]] = v.SORU || 0;
       res.dyb[hit[1]] = [v.DOĞRU || 0, v.YANLIŞ || 0, v.BOŞ || 0];
       res.net[hit[1]] = v.NET === undefined || isNaN(v.NET) ? (v.DOĞRU || 0) - (v.YANLIŞ || 0) / 4 : v.NET;
     }
@@ -1210,6 +1225,7 @@ function parseKarne(pages) {
       if (lab) { const x0 = lab.x + lab.w + 20, x1 = kit ? kit.x : 1e9;
         res.a = fixTxt(pg.items.filter(i => i.x >= x0 - 30 && i.x < x1 && Math.abs(i.y - lab.y) < 14 && !/Adı/.test(i.s)).sort((p, q) => p.y - q.y || p.x - q.x).map(i => i.s).join(' ')).replace(/\(.*$/, '').trim().slice(0, 60); }
     }
+    if (!ayt && (/\bAYT\b/i.test(res.a) || (!res.dyb.tr && ['fi', 'ki', 'bi'].some(k => (res._s || {})[k] >= 10)))) ayt = true;
     if (ayt) { res.k = 'ayt'; delete res.dyb.tr; delete res.dyb.so; delete res.net.tr; delete res.net.so; }
     break;
   }
@@ -1302,10 +1318,15 @@ document.querySelector('main').addEventListener('click',e=>{
  if(t.dataset.o){openN=openN===t.dataset.o?null:t.dataset.o;vNet();return}
  if(t.dataset.nk){nk=t.dataset.nk;vNet();animate($('v-netler'));return}
  if(t.dataset.fr&&!t.disabled){S.ui={...(S.ui||{}),fr:t.dataset.fr};save();lbPush();refreshAcct();vSezon();return}
+ if(t.dataset.ra){acceptReq(t.dataset.ra);return}
+ if(t.dataset.rx){rejectReq(t.dataset.rx);return}
+ if(t.id==='caB'){const n=autoCur();vMuf();const m=$('caM');if(m)m.textContent=n?`${n} konunun durumu karnelerine göre güncellendi.`:'Eşleşen konu bulunamadı. Önce Netler sayfasından konu karnesi yükle.';return}
+ if(t.id==='ntB'){if('Notification' in window)Notification.requestPermission().then(p=>{const m=$('ntM');if(m)m.textContent=p==='granted'?'Bildirimler açık. Uygulama açıkken dürtme ve isteklerde bildirim gelir.':'İzin verilmedi. Telefon ayarlarından açabilirsin.'});else{const m=$('ntM');if(m)m.textContent='Bu cihaz bildirimleri desteklemiyor. iPhone/iPad\'de önce ana ekrana ekle.'}return}
  if(t.id==='frAdd'){const i=$('frIn');addFriend(i&&i.value);return}
  if(t.dataset.nd){nudge(t.dataset.nd,t);return}
  if(t.dataset.fx){S.fr=(S.fr||[]).filter(x=>x!==t.dataset.fx);save();FR.rows=(FR.rows||[]).filter(r=>r.id!==t.dataset.fx);vSezon();return}
  if(t.id==='rmB'){addReminder();return}
+ if(t.id==='updB'){t.textContent='Güncelleniyor…';(async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.replace(location.pathname+'?u='+Date.now())})();return}
  if(t.id==='obReplay'){openOnb();return}
  if(t.id==='useLum'){S.setup='lumio';save();render();return}
  if(t.id==='bkS'){backup();return}
@@ -1322,8 +1343,9 @@ document.querySelector('main').addEventListener('click',e=>{
  if(t.dataset.b){const k=dk(selW,selD,+t.dataset.b);mark(k,!S.done[k],t);return}
  if(t.dataset.w){const i=t.dataset.w;const on=!S.wk[i];if(on){S.wk[i]=true;burst(t)}else delete S.wk[i];save();render();return}
  if(t.dataset.c){const[a,b,c2,d]=t.dataset.c.split('|');S.cs[t.dataset.c]=(cst(a,b,+c2,+d)+1)%4;save();vMuf();return}
- if(t.dataset.kx){const id=t.dataset.kx;if(KR0.some(x=>x.id===id)){if(!S.hide.includes(id))S.hide.push(id)}else S.kr=S.kr.filter(x=>x.id!==id);save();render();return}
- if(t.dataset.x){const id=t.dataset.x;if(id.startsWith('s'))S.hide.push(id);else{S.nets=S.nets.filter(x=>x.id!==id);S.kr=S.kr.filter(x=>x.id!==id)}save();render();return}
+ if(t.dataset.kx){const id=t.dataset.kx;if(KR0.some(x=>x.id===id)){if(!S.hide.includes(id))S.hide.push(id)}else{S.kr=S.kr.filter(x=>x.id!==id);S.nets=S.nets.filter(x=>x.id!==id)}try{autoCur()}catch(e){}save();render();return}
+ if(t.dataset.kk){const id=t.dataset.kk,nk2=(S.kr.find(x=>x.id===id)||S.nets.find(x=>x.id===id)||{}).k==='ayt'?'tyt':'ayt';S.kr.forEach(x=>{if(x.id===id)x.k=nk2});S.nets.forEach(x=>{if(x.id===id)x.k=nk2});nk=nk2;try{autoCur()}catch(e){}save();render();return}
+ if(t.dataset.x){const id=t.dataset.x;if(id.startsWith('s'))S.hide.push(id);else{S.nets=S.nets.filter(x=>x.id!==id);S.kr=S.kr.filter(x=>x.id!==id)}try{autoCur()}catch(e){}save();render();return}
 });
 const dyv=(k,C)=>{const g=id=>{const e=$(id);return e?Math.max(0,Math.floor(+e.value||0)):0};return [g('fd_'+k),g('fy_'+k)]};
 document.querySelector('main').addEventListener('input',e=>{{const m=e.target.id&&e.target.id.match(/^pf_(ad|okul|hedef)$/);if(m){S.pr=S.pr||{};const v=e.target.value.trim();if(v)S.pr[m[1]]=v.slice(0,60);else delete S.pr[m[1]];save();if(m[1]==='ad'){const b=document.querySelector('.ph .pi b');if(b)b.textContent=v||(acct?acct.name:'Misafir');refreshAcct()}else{const sp=document.querySelector('.ph .pi span');const P=S.pr;if(sp)sp.textContent=[P.sinif?(P.sinif==='Mezun'?'Mezun':P.sinif+'. sınıf'):'',P.alan||'',P.okul||''].filter(Boolean).join(' · ')||'Profilini aşağıdan doldur'}return}}if(e.target.id==='pgIn'){pgText=e.target.value;return}const m=e.target.id&&e.target.id.match(/^f[dy]_(\w+)$/);if(!m)return;const C=NC[nk],[d,y]=dyv(m[1],C),o=$('fn_'+m[1]);if(o){o.textContent=f2(d-y/4);o.classList.toggle('bad',d+y>C.q[m[1]])}});
@@ -1342,13 +1364,13 @@ document.querySelector('main').addEventListener('submit',e=>{
  for(const[k,l]of C.keys){const[d,y]=dyv(k,C);if(d+y>C.q[k]){$('fmsg').textContent=`${l}: doğru + yanlış ${C.q[k]} soruyu geçemez.`;return}n[k]=d-y/4;n.dyb[k]=[d,y,C.q[k]-d-y]}
  S.nets.push(n);save();render();animate($('v-netler'))});
 
-daily();$('daily').addEventListener('click',e=>{if(e.target.closest('#hnx')){hOff++;daily()}else{const d=e.target.closest('.dc');if(d)d.classList.toggle('open')}});route();render();animate($('v-'+view));lro.observe(document.querySelector('main'));
+daily();$('daily').addEventListener('click',e=>{if(e.target.closest('.ndr.rq')){go('sezon');return}if(e.target.closest('#hnx')){hOff++;daily()}else{const d=e.target.closest('.dc');if(d)d.classList.toggle('open')}});route();{const v0=view;try{render()}catch(e){view='program';render()}if(v0!==view)queueMicrotask(()=>{view=v0;try{render()}catch(e){view='program';render()}})}animate($('v-'+view));lro.observe(document.querySelector('main'));
 const setStat=t=>{stat=t;msg(t)};
 
 /* hesap ve senkronizasyon */
 const FBC=window.LUMIO_FB&&window.LUMIO_FB.apiKey?window.LUMIO_FB:null;
 const FV='https://www.gstatic.com/firebasejs/10.12.2/';
-let cloud=null,acct=null,pendR=false;
+var cloud=null,acct=null,pendR=false;addEventListener('pagehide',()=>{if(cloud&&cloud.tmr&&typeof cpush==='function')cpush(true)});document.addEventListener('visibilitychange',()=>{if(document.hidden&&cloud&&cloud.tmr&&typeof cpush==='function')cpush(true)});
 const lsave=()=>{try{localStorage.setItem('calismaPlani',JSON.stringify(S))}catch(e){}};
 const bkBtns=`<div class="bk"><button class="btn" id="bkS">Yedeği kaydet</button><label class="btn up alt"><input type="file" id="bkL" accept="application/json,.json">Yedeği geri yükle</label></div><p class="leg" id="bmsg" role="status"></p>`;
 function acctHTML(){
@@ -1419,7 +1441,7 @@ function powers(){const P={};for(const k in S.done){const[w,d,b]=k.split('|').ma
  return Object.values(P).sort((a,b)=>b.v-a.v).slice(0,6)}
 var LB={at:0,rows:null,err:''};
 async function lbFetch(force){if(!cloud||!cloud.ref||!cloud.F.getDocs)return;if(!force&&Date.now()-LB.at<60000&&LB.rows)return;LB.at=Date.now();const F=cloud.F,f=sKey();
- try{const qs=await F.getDocs(F.query(F.collection(cloud.fs,'board'),F.orderBy(f,'desc'),F.limit(50)));LB.rows=qs.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r[f]>0);LB.err=''}catch(e){LB.err=e&&e.code==='permission-denied'?'perm':'net'}
+ try{const qs=await F.getDocs(F.query(F.collection(cloud.fs,'board'),F.limit(300)));LB.rows=qs.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.n).sort((a,b)=>((b[f]||0)-(a[f]||0))||((b.x||0)-(a.x||0)));LB.err=''}catch(e){LB.err=e&&e.code==='permission-denied'?'perm':'net'}
  if(view==='sezon')vSezon()}
 var lbT=null;function lbPush(){if(!cloud||!cloud.ref||!cloud.uid)return;clearTimeout(lbT);lbT=setTimeout(()=>{const F=cloud.F,ref=F.doc(cloud.fs,'board',cloud.uid);
  if(S.ui&&S.ui.lb===false){F.deleteDoc&&F.deleteDoc(ref).catch(()=>{});return}
@@ -1428,7 +1450,7 @@ function vSezonOld(){const z=season(),pct=z.hi?Math.min(100,Math.round((z.sx-z.l
  if(cloud&&cloud.ref)lbFetch();
  const rows=LB.rows||[],f=sKey(),mi=rows.findIndex(r=>r.id===me);
  const lb=!FBC?'':!acct?`<p class="leg">Sıralamada yer almak için Hesap'tan giriş yap.</p>`:S.ui&&S.ui.lb===false?`<p class="leg">Sıralamada görünmeyi kapattın. Hesap sayfasından açabilirsin.</p>`:LB.err==='perm'?`<p class="leg">Sıralama için Firebase kurallarının güncellenmesi gerekiyor.</p>`:LB.err?`<p class="leg">Sıralama yüklenemedi. İnterneti kontrol et.</p>`:!LB.rows?`<p class="leg">Yükleniyor…</p>`:
- `<ol class="lb">${rows.slice(0,20).map((r,i)=>`<li class="${r.id===me?'me':''}"><span class="rk">${i+1}</span><span class="la fr-${esc(r.fr||'none')}">${avSvg(r.n)}</span><span class="ln"><b>${esc(r.n||'Öğrenci')}</b><small>🔥 ${r.st||0} · Sv ${r.L||1}</small></span><span class="lx">${nf(r[f]||0)}<small>XP</small></span></li>`).join('')}</ol>
+ `<ol class="lb">${rows.slice(0,20).map((r,i)=>`<li class="${r.id===me?'me':''}"><span class="rk">${i+1}</span><span class="la fr-${esc(r.fr||'none')}">${avSvg(r.n)}</span><span class="ln"><b>${esc(r.n||'Öğrenci')}</b><small>🔥 ${r.st||0} · Sv ${r.L||1}${(S.fr||[]).includes(r.id)?' · 🤝 arkadaş':''}</small></span><span class="lx">${nf(r[f]||0)}<small>XP</small></span></li>`).join('')}</ol>
  ${mi<0||mi>=20?`<div class="lb"><li class="me pin"><span class="rk">${mi<0?'–':mi+1}</span><span class="la fr-${(S.ui&&S.ui.fr)||'none'}">${avSvg(dispName()||'?')}</span><span class="ln"><b>Sen</b><small>🔥 ${streak()}</small></span><span class="lx">${nf(z.sx)}<small>XP</small></span></li></div>`:''}`;
  $('v-sezon').innerHTML=`<div class="pg"><div class="col">
  <div class="card rise ssn"><div class="sh"><small>SEZON · ${esc(z.name.toLocaleUpperCase('tr'))}</small><span>${z.left} gün kaldı</span></div>
@@ -1490,13 +1512,45 @@ var FR={at:0,rows:[],msg:''};
 async function frFetch(force){if(!cloud||!cloud.ref||!(S.fr||[]).length){FR.rows=[];return}if(!force&&Date.now()-FR.at<60000)return;FR.at=Date.now();const F=cloud.F;
  const rows=await Promise.all(S.fr.map(async id=>{try{const d=await F.getDoc(F.doc(cloud.fs,'board',id));return d.exists()?{id,...d.data()}:{id,n:'?',gone:1}}catch(e){return {id,n:'?',gone:1}}}));FR.rows=rows;if(view==='sezon')vSezon()}
 function shared(ds){const me=new Set(actDays()),them=new Set(ds||[]);let n=0,d=dnum(today);if(!(me.has(d)&&them.has(d)))d--;while(me.has(d)&&them.has(d)){n++;d--}return n}
-async function addFriend(name){const m=$('frm');const u=UNM(name||'');if(!u){return}if(!cloud||!cloud.ref){m.textContent='Arkadaş eklemek için giriş yap.';return}
+async function addFriendOld(name){const m=$('frm');const u=UNM(name||'');if(!u){return}if(!cloud||!cloud.ref){m.textContent='Arkadaş eklemek için giriş yap.';return}
  if(acct&&u===acct.name){m.textContent='Kendini ekleyemezsin 🙂';return}m.textContent='Aranıyor…';const F=cloud.F;
  try{const qs=await F.getDocs(F.query(F.collection(cloud.fs,'board'),F.where('u','==',u),F.limit(1)));if(!qs.docs.length){m.textContent='Bu kullanıcı adıyla kimse bulunamadı. Arkadaşın en az bir kez giriş yapmış ve "Sıralamada görün" açık olmalı.';return}
   const id=qs.docs[0].id;if((S.fr||[]).includes(id)){m.textContent='Zaten arkadaşın.';return}S.fr=[...(S.fr||[]),id];save();m.textContent='Eklendi!';FR.at=0;frFetch(true)}catch(e){m.textContent='Olmadı. İnterneti ve Firebase kurallarını kontrol et.'}}
 async function nudge(id,btn){if(!cloud||!cloud.uid)return;const F=cloud.F;try{await F.setDoc(F.doc(cloud.fs,'nudge',id,'from',cloud.uid),{n:(dispName()||'Bir arkadaşın').slice(0,24),t:Date.now()});btn.textContent='Dürtüldü 👊';btn.disabled=true}catch(e){btn.textContent='Olmadı'}}
-async function checkNudges(){if(!cloud||!cloud.uid||!cloud.F.getDocs)return;const F=cloud.F;try{const qs=await F.getDocs(F.query(F.collection(cloud.fs,'nudge',cloud.uid,'from')));
+async function checkNudgesOld(){if(!cloud||!cloud.uid||!cloud.F.getDocs)return;const F=cloud.F;try{const qs=await F.getDocs(F.query(F.collection(cloud.fs,'nudge',cloud.uid,'from')));
  qs.docs.forEach((d,i)=>{const x=d.data();setTimeout(()=>{const e=document.createElement('div');e.className='ndg';e.innerHTML=`<b>👊 ${esc(x.n||'Bir arkadaşın')} seni dürttü!</b><span>Hadi masaya, seri bekliyor.</span>`;e.onclick=()=>e.remove();document.body.appendChild(e);setTimeout(()=>e.remove(),6000)},i*1500);F.deleteDoc&&F.deleteDoc(d.ref||F.doc(cloud.fs,'nudge',cloud.uid,'from',d.id)).catch(()=>{})})}catch(e){}}
+
+/* ===== v21: friend requests, nudge strip, karne->müfredat ===== */
+const STOPW=new Set(['ve','ile','de','da','bir','icin','olan','ozellikleri','ozelligi','problemleri','problemler','kavrami','kavramlari','konusu','temel','genel']);
+function tokz(x){return trn(x).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>=3&&!STOPW.has(w)).map(w=>w.slice(0,4)).filter((v,i,a)=>a.indexOf(v)===i)}
+var CURIX=null;function curIx(){if(CURIX)return CURIX;CURIX=[];for(const d in CUR)for(const g in CUR[d])CUR[d][g].forEach((t,ti)=>t[2].forEach((k,ki)=>{const n=kn(k);CURIX.push({d,g,ti,ki,tk:tokz(n),tt:tokz(n+' '+t[0])})}));return CURIX}
+function curMatch(d,k,typ){const T=tokz(k);if(!T.length)return null;let best=null,bs=0;for(const c of curIx()){if(c.d!==d||!c.tk.length)continue;const sh=T.filter(x=>c.tk.includes(x)).length,sh2=T.filter(x=>c.tt.includes(x)).length;let sc=sh/Math.min(T.length,c.tk.length)+sh2*.1;if(typ==='ayt'?c.g==='11':c.g!=='11')sc+=.15;if(sc>bs){bs=sc;best=c}}return bs>=.6?best:null}
+function autoCur(){const agg={};[...(S.me?KR0:[]).filter(x=>!S.hide.includes(x.id)),...S.kr].forEach(r=>r.q.forEach(([d,k,st])=>{const c=curMatch(d,k,r.k);if(!c)return;const K=ck(c.d,c.g,c.ti,c.ki),a=agg[K]=agg[K]||{d:0,n:0};a.n++;if(st==='d')a.d++}));
+ let n=0;S.ca=S.ca||{};for(const K in agg){const a=agg[K],r=a.d/a.n,v=r>=.75&&a.n>=2?2:r>=.4||(a.n===1&&r===1)?1:0;S.cs[K]=v;S.ca[K]=true;n++}save();return n}
+var RQ={in:[],at:0};
+function frName(){return (dispName()||(acct&&acct.name)||'Bir arkadaşın').slice(0,24)}
+async function checkReqs(){if(!cloud||!cloud.uid||!cloud.F.getDocs)return;const F=cloud.F;try{const qs=await F.getDocs(F.query(F.collection(cloud.fs,'req',cloud.uid,'from')));const inc=[];let ch=false;
+ for(const d of qs.docs){const x=d.data(),id=d.id;if(x.k==='acc'){if(!(S.fr||[]).includes(id))S.fr=[...(S.fr||[]),id];S.frs=(S.frs||[]).filter(z=>z!==id);ch=true;ktoast(`<b>🎉 ${esc(x.n||'Arkadaşın')} isteğini kabul etti</b><span>Artık arkadaşsınız.</span>`);F.deleteDoc(F.doc(cloud.fs,'req',cloud.uid,'from',id)).catch(()=>{})}
+  else if((S.fr||[]).includes(id)){F.deleteDoc(F.doc(cloud.fs,'req',cloud.uid,'from',id)).catch(()=>{})}else inc.push({id,n:x.n||'?',u:x.u||'',t:x.t||0})}
+ const fresh=inc.filter(r=>!RQ.in.some(o=>o.id===r.id));RQ.in=inc;if(ch){save();FR.at=0}if(fresh.length&&RQ.at)fresh.forEach(r=>sysNote(`${r.n} seninle arkadaş olmak istiyor`));RQ.at=Date.now();daily();if(view==='sezon')vSezon()}catch(e){}}
+async function sendReq(id){const F=cloud.F;await F.setDoc(F.doc(cloud.fs,'req',id,'from',cloud.uid),{n:frName(),u:(acct&&acct.name)||'',t:Date.now(),k:'req'});S.frs=[...new Set([...(S.frs||[]),id])];save()}
+async function acceptReq(id){const F=cloud.F;try{await F.setDoc(F.doc(cloud.fs,'req',id,'from',cloud.uid),{n:frName(),u:(acct&&acct.name)||'',t:Date.now(),k:'acc'})}catch(e){}
+ F.deleteDoc(F.doc(cloud.fs,'req',cloud.uid,'from',id)).catch(()=>{});if(!(S.fr||[]).includes(id))S.fr=[...(S.fr||[]),id];S.frs=(S.frs||[]).filter(z=>z!==id);RQ.in=RQ.in.filter(r=>r.id!==id);save();FR.at=0;frFetch(true);daily();vSezon()}
+function rejectReq(id){cloud.F.deleteDoc(cloud.F.doc(cloud.fs,'req',cloud.uid,'from',id)).catch(()=>{});RQ.in=RQ.in.filter(r=>r.id!==id);daily();vSezon()}
+async function addFriend(name){const m=$('frm');const raw=(name||'').trim(),u=raw.includes('@')?raw.toLowerCase().split('@')[0]:UNM(raw);if(!u)return;if(!cloud||!cloud.ref){m.textContent='Arkadaş eklemek için giriş yap.';return}
+ if(acct&&u===acct.name){m.textContent='Kendini ekleyemezsin 🙂';return}m.textContent='Aranıyor…';const F=cloud.F;
+ try{const qs=await F.getDocs(F.query(F.collection(cloud.fs,'board'),F.where('u','==',u),F.limit(1)));if(!qs.docs.length){m.textContent='Bu kullanıcı adıyla kimse bulunamadı. Arkadaşın en az bir kez giriş yapmış olmalı.';return}
+  const id=qs.docs[0].id;if((S.fr||[]).includes(id)){m.textContent='Zaten arkadaşsınız.';return}
+  if(RQ.in.some(r=>r.id===id)){await acceptReq(id);return}
+  await sendReq(id);FR.msg='';m.textContent='İstek gönderildi. Kabul edince arkadaş listende görünecek.';vSezon();const mm=$('frm');if(mm)mm.textContent='İstek gönderildi. Kabul edince arkadaş listende görünecek.'}catch(e){m.textContent='Olmadı. İnterneti ve Firebase kurallarını kontrol et.'}}
+async function checkNudges(){if(!cloud||!cloud.uid||!cloud.F.getDocs)return;const F=cloud.F;try{const qs=await F.getDocs(F.query(F.collection(cloud.fs,'nudge',cloud.uid,'from')));if(!qs.docs.length)return;
+ qs.docs.forEach((d,i)=>{const x=d.data(),t=x.t||Date.now();S.nd=[...(S.nd||[]),{n:String(x.n||'Bir arkadaşın').slice(0,24),t}].slice(-10);
+  setTimeout(()=>ktoast(`<b>👊 ${esc(x.n||'Bir arkadaşın')} seni dürttü!</b><span>Hadi masaya, seri bekliyor.</span>`),i*1500);sysNote(`👊 ${x.n||'Bir arkadaşın'} seni dürttü! Hadi masaya.`);
+  F.deleteDoc(F.doc(cloud.fs,'nudge',cloud.uid,'from',d.id)).catch(()=>{})});save();daily()}catch(e){}}
+function sysNote(txt){try{if(!('Notification' in window)||Notification.permission!=='granted')return;navigator.serviceWorker&&navigator.serviceWorker.getRegistration?navigator.serviceWorker.getRegistration().then(r=>{if(r)r.showNotification('LUMIO',{body:txt,icon:'icon-192.png',badge:'icon-192.png'});else new Notification('LUMIO',{body:txt,icon:'icon-192.png'})}):new Notification('LUMIO',{body:txt})}catch(e){}}
+function ndStrip(){const now=Date.now(),hh=t=>{const d=new Date(t);return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`},day=t=>{const d=new Date(t);return d.toDateString()===new Date().toDateString()?'bugün':'dün'};
+ const nd=(typeof S!=='undefined'&&S.nd||[]).filter(x=>now-x.t<36e5*30).slice(-3).reverse(),rq=((RQ&&RQ.in)||[]).slice(0,3);if(!nd.length&&!rq.length)return '';
+ return `<div class="ndl">${rq.map(r=>`<button class="ndr rq" data-go="sezon"><i>🤝</i><span><b>${esc(r.n)}</b> seninle arkadaş olmak istiyor</span><em>Yanıtla ›</em></button>`).join('')}${nd.map(x=>`<div class="ndr"><i>👊</i><span><b>${esc(x.n)}</b> seni dürttü</span><em>${day(x.t)} ${hh(x.t)}</em></div>`).join('')}</div>`}
 function weekReport(){const t=idxOf(today);if(!t)return '';const w=t[0],sum=i=>{const o={};let tot=0;for(const k in S.done){const[a,d,b]=k.split('|').map(Number);if(a!==i)continue;const x=D[d]&&D[d][b];if(x){const n=grp(x[1])[1];o[n]=(o[n]||0)+x[3];tot+=x[3]}}return [o,tot]};
  const [a,ta]=sum(w),[b,tb]=sum(w-1),plan={};D.forEach(day=>day.forEach(x=>{const n=grp(x[1])[1];plan[n]=(plan[n]||0)+x[3]}));
  const names=Object.keys(plan).sort((x,y)=>plan[y]-plan[x]).slice(0,6);const dd=tb?Math.round((ta-tb)/tb*100):null;
@@ -1508,10 +1562,10 @@ function vSezon(){vSezonOld();const cols=document.querySelectorAll('#v-sezon .co
  const F2=frames(),cur=(S.ui&&S.ui.fr)||'none';
  cols[1].insertAdjacentHTML('beforeend',`<div class="card rise"><h2>Ödüller <small class="bc">${F2.filter(f=>f[3]).length}/${F2.length}</small></h2><p class="leg" style="margin:-4px 0 10px">Avatar çerçeveleri. Açtığın birine dokun, takılsın. Sıralamada herkes görür.</p><div class="rwg">${F2.map(([id,n,c,ok])=>`<button class="rw ${ok?'':'lk'} ${cur===id?'on':''}" data-fr="${id}" ${ok?'':'disabled'}><span class="rwa fr-${id}">${avSvg(dispName()||'?')}</span><b>${n}</b><small>${ok?(cur===id?'Takılı':'Açıldı'):'🔒 '+c}</small></button>`).join('')}</div></div>`);
  if(FBC){if(acct)frFetch();const fl=FR.rows||[];cols[1].insertAdjacentHTML('beforeend',`<div class="card rise"><h2>Arkadaşlar</h2>${!acct?`<p class="leg">Arkadaş eklemek için giriş yap.</p>`:`<div class="fra"><input id="frIn" placeholder="Arkadaşının kullanıcı adı" autocapitalize="none" autocorrect="off"><button class="btn" id="frAdd">Ekle</button></div><p class="leg" id="frm">${esc(FR.msg||'')}</p>
- <p class="leg" style="margin:0 0 8px">Senin kullanıcı adın: <b>${esc(acct.name)}</b>. Arkadaşına bunu söyle.</p>
+ <p class="leg" style="margin:0 0 8px">Senin kullanıcı adın: <b>${esc(acct.name)}</b>. Arkadaşına bunu söyle.</p>${RQ.in.length?`<div class="rqs"><small>ARKADAŞLIK İSTEKLERİ</small>${RQ.in.map(r=>`<div class="rqi"><span class="la">${avSvg(r.n)}</span><span><b>${esc(r.n)}</b><small>seninle arkadaş olmak istiyor</small></span><button class="rqa" data-ra="${r.id}">✓ Kabul et</button><button class="rqx" data-rx="${r.id}" aria-label="Reddet">✕</button></div>`).join('')}</div>`:''}${(S.frs||[]).length?`<p class="leg" style="margin:0 0 8px">⏳ ${(S.frs||[]).length} istek gönderildi, yanıt bekleniyor.</p>`:''}
  ${fl.length?`<ul class="frl">${fl.map(r=>{const sh=shared(r.ds),td=(r.ds||[]).includes(dnum(today));return `<li><span class="la fr-${esc(r.fr||'none')}">${avSvg(r.n)}</span><span class="ln"><b>${esc(r.n||'?')}</b><small>🔥 ${r.st||0} seri · Sv ${r.L||1}${sh?` · <em>🤝 ${sh} gün ortak seri</em>`:''}</small><small>${td?'✅ Bugün çalıştı':'💤 Bugün henüz çalışmadı'}</small></span><span class="fb">${td?'':`<button class="nd" data-nd="${r.id}">Dürt 👊</button>`}<button class="fx" data-fx="${r.id}" aria-label="Arkadaşı çıkar">×</button></span></li>`}).join('')}</ul>`:`<p class="leg">Henüz arkadaşın yok. Ortak seri yapmak için birini ekle.</p>`}`}</div>`)}}
 function vHesap(){vHesapOld();const pf=document.querySelector('.pfa');if(pf)pf.classList.add('fr-'+((S.ui&&S.ui.fr)||'none'));const a=$('acct');if(!a)return;
- a.insertAdjacentHTML('beforebegin',`<div class="card rise"><h2>Hatırlatıcı</h2><p class="leg" style="margin:-4px 0 10px">Her gün aynı saatte telefonunun takvimi seni uyarsın. Bir kez kurman yeter.</p><div class="rmd"><input type="time" id="rmT" value="${esc((S.ui&&S.ui.rt)||'20:00')}"><button class="btn" id="rmB">Takvime ekle</button></div><p class="leg" id="rmM">Dosya açılınca "Takvime ekle"yi seç. iPhone'da Safari'den açman gerekebilir.</p></div>`)}
+ a.insertAdjacentHTML('afterend',`<div class="card rise ver"><b>LUMIO sürüm 22</b><span>Bir şey eski görünüyorsa güncellemeyi zorla. Kayıtların silinmez.</span><button class="btn alt" id="updB">Uygulamayı güncelle</button></div>`);a.insertAdjacentHTML('beforebegin',`<div class="card rise"><h2>Hatırlatıcı</h2><p class="leg" style="margin:-4px 0 10px">Her gün aynı saatte telefonunun takvimi seni uyarsın. Bir kez kurman yeter.</p><div class="rmd"><input type="time" id="rmT" value="${esc((S.ui&&S.ui.rt)||'20:00')}"><button class="btn" id="rmB">Takvime ekle</button></div><button class="btn alt" id="ntB" style="margin-top:8px">🔔 Bildirimlere izin ver</button><p class="leg" id="ntM" style="margin:6px 0 0"></p><p class="leg" id="rmM">Dosya açılınca "Takvime ekle"yi seç. iPhone'da Safari'den açman gerekebilir.</p></div>`)}
 function icsFile(hm){const [h,m]=hm.split(':'),p=n=>String(n).padStart(2,'0'),d=`${today.getFullYear()}${p(today.getMonth()+1)}${p(today.getDate())}`,st=`${d}T${p(h)}${p(m)}00`;
  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//LUMIO//TR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:lumio-'+Date.now()+'@lumio','DTSTAMP:'+d+'T000000Z','DTSTART:'+st,'DURATION:PT30M','RRULE:FREQ=DAILY','SUMMARY:🔥 LUMIO: çalışma vakti','DESCRIPTION:Serini koru. Bugünün bloklarını bitir\\, XP kazan.','BEGIN:VALARM','TRIGGER:-PT0M','ACTION:DISPLAY','DESCRIPTION:LUMIO: çalışma vakti','END:VALARM','BEGIN:VALARM','TRIGGER:-PT10M','ACTION:DISPLAY','DESCRIPTION:10 dakika sonra çalışma vakti','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
 async function addReminder(){const t=($('rmT')||{}).value||'20:00';S.ui={...(S.ui||{}),rt:t};save();const txt=icsFile(t),f=new File([txt],'LUMIO-hatirlatici.ics',{type:'text/calendar'});
@@ -1590,7 +1644,7 @@ async function attach(u){hideLogin();const F=cloud.F,name=(u.email||'').split('@
   else if(prev!==u.uid&&hasData(S)){S=merge(remote,S);await cpush(true)}
   else{S=remote;cloud.last=d.s}
   try{localStorage.setItem('lumioUid',u.uid);localStorage.removeItem('lumioLocal')}catch(e){}
-  gSilent=true;lsave();render();acct.state='ok';refreshAcct();maybeOnboard();checkNudges();lbPush();
+  gSilent=true;lsave();render();acct.state='ok';refreshAcct();maybeOnboard();checkNudges();checkReqs();lbPush();
   cloud.unsub=F.onSnapshot(ref,sn=>{if(sn.metadata.hasPendingWrites||!sn.exists())return;const t=sn.data().s;if(!t||t===cloud.last)return;cloud.last=t;try{S=clean(JSON.parse(t))}catch(e){return}gSilent=true;lsave();softRender()},()=>{acct.state='err';refreshAcct()})}
  catch(e){acct.state='err';refreshAcct()}}
 const UNM=v=>v.trim().toLocaleLowerCase('tr').replace(/[çğıöşü]/g,c=>({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u'}[c]));
@@ -1720,7 +1774,7 @@ try{const x=JSON.parse(localStorage.getItem(TK)||'null');if(x&&x.full>0){const p
 render();setStat('');
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tm.run)tick()});
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-cloudInit();if(!FBC)maybeOnboard();applyTheme();refreshAcct();
+cloudInit();if(!FBC)maybeOnboard();setInterval(()=>{if(!document.hidden&&cloud&&cloud.uid){checkNudges();checkReqs()}},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cloud&&cloud.uid){checkNudges();checkReqs()}});applyTheme();refreshAcct();
 $('accTab').addEventListener('click',()=>go('hesap'));
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').then(r=>{r.update();setInterval(()=>r.update(),3e5)}).catch(()=>{});let rl=false;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}})}}
 </script>
