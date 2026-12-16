@@ -310,6 +310,16 @@ form .wide{grid-column:1/-1}
 .lver .lvi{font-size:40px}.lver>b{font-size:18px}.lver p{margin:0;color:var(--mut);font-size:14px;line-height:1.45}.lver p b{color:inherit}
 .lunI{width:100%;min-height:48px;border-radius:12px;border:1px solid light-dark(#dadce0,#3a3b45);background:light-dark(#fff,#15161c);color:inherit;font:700 16px inherit;font-family:inherit;padding:0 14px;text-align:center}
 #lun[hidden],#lmig[hidden]{display:none}
+.evs{position:relative;z-index:2;margin-top:6px}
+.evl{display:flex;flex-wrap:wrap;gap:6px}
+.evc{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:12px;color:inherit;font-family:inherit}
+.evc b{font-weight:700}.evc small{opacity:.75;font-weight:700}
+.evc.ex{background:rgba(239,68,68,.18);border-color:rgba(239,68,68,.45)}
+.evadd{cursor:pointer;font-weight:700;border-style:dashed}
+.evx{background:none;border:0;color:inherit;opacity:.7;font-size:15px;line-height:1;padding:0 0 0 2px;cursor:pointer}
+.evf{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.evf input{flex:1 1 140px;min-height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;padding:0 10px;font-family:inherit;font-size:14px}.evf .btn{min-height:40px;padding:0 16px}
+circle.ex{fill:#fff!important;stroke:#ef4444!important;stroke-width:6!important}circle.sc{fill:#94a3b8!important}
+@media(max-width:640px){.route{display:block!important;margin:0}.route svg,.route .lab{display:none}.evs{margin:4px 0 8px}}
 .lskip{background:none;border:0;color:var(--mut);font-weight:700;font-size:13px;min-height:44px;text-decoration:underline}
 .acc{display:flex;align-items:center;gap:10px;margin:-2px 0 14px;font-size:14px;font-weight:700}
 .acc i{width:10px;height:10px;border-radius:50%;background:var(--bio);flex:none}
@@ -901,7 +911,7 @@ const clean=o=>{const n={done:{},wk:{},st:{},nets:[],hide:[],kr:[],cs:{},prog:nu
  if(Array.isArray(o.nets))n.nets=o.nets.filter(x=>x&&typeof x.id==='string').map(x=>({id:x.id,k:x.k==='ayt'?'ayt':'tyt',t:String(x.t||''),a:String(x.a||''),tr:+x.tr||0,so:+x.so||0,ma:+x.ma||0,fi:+x.fi||0,ki:+x.ki||0,bi:+x.bi||0,...(cleanDyb(x.dyb)?{dyb:cleanDyb(x.dyb)}:{})}));
  if(Array.isArray(o.kr))n.kr=o.kr.filter(x=>x&&typeof x.id==='string'&&Array.isArray(x.q)).map(x=>({id:x.id,k:x.k==='ayt'?'ayt':'tyt',t:String(x.t||''),a:String(x.a||''),q:x.q.filter(q=>Array.isArray(q)&&q.length===3&&['d','y','b'].includes(q[2])).map(q=>[String(q[0]),String(q[1]),q[2]]).slice(0,200)}));
  for(const k in o.cs||{}){const v=o.cs[k];if(typeof k==='string'&&Number.isInteger(v)&&v>=0&&v<4)n.cs[k]=v}
- if(Array.isArray(o.hide))n.hide=o.hide.filter(x=>typeof x==='string');if(!o.kfix){const A=new Set();n.nets.forEach(x=>{const d=x.dyb||{},s=k=>(d[k]||[]).reduce((a,b)=>a+b,0);if(x.k==='tyt'&&x.dyb&&!d.tr&&['fi','ki','bi'].some(k=>s(k)>=10)){x.k='ayt';A.add(x.id)}});n.kr.forEach(x=>{const c=w=>x.q.filter(q=>q[0]===w).length;if(x.k==='tyt'&&(A.has(x.id)||(!c('Türkçe')&&['Fizik','Kimya','Biyoloji'].some(w=>c(w)>=10)))){x.k='ayt';n.nets.forEach(y=>{if(y.id===x.id)y.k='ayt'})}})}n.kfix=1;if(typeof o.un==='string'&&/^[a-z0-9._-]{3,20}$/.test(o.un))n.un=o.un;return n};
+ if(Array.isArray(o.hide))n.hide=o.hide.filter(x=>typeof x==='string');if(!o.kfix){const A=new Set();n.nets.forEach(x=>{const d=x.dyb||{},s=k=>(d[k]||[]).reduce((a,b)=>a+b,0);if(x.k==='tyt'&&x.dyb&&!d.tr&&['fi','ki','bi'].some(k=>s(k)>=10)){x.k='ayt';A.add(x.id)}});n.kr.forEach(x=>{const c=w=>x.q.filter(q=>q[0]===w).length;if(x.k==='tyt'&&(A.has(x.id)||(!c('Türkçe')&&['Fizik','Kimya','Biyoloji'].some(w=>c(w)>=10)))){x.k='ayt';n.nets.forEach(y=>{if(y.id===x.id)y.k='ayt'})}})}n.kfix=1;if(Array.isArray(o.ev))n.ev=o.ev.filter(x=>x&&typeof x.t==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.t)&&typeof x.a==='string'&&x.a.trim()).slice(0,30).map(x=>({id:String(x.id||Math.random().toString(36).slice(2)).slice(0,20),t:x.t,a:x.a.trim().slice(0,30)}));if(typeof o.un==='string'&&/^[a-z0-9._-]{3,20}$/.test(o.un))n.un=o.un;return n};
 const cleanDyb=d=>{if(!d||typeof d!=='object')return null;const r={};for(const k of ['tr','so','ma','fi','ki','bi'])if(Array.isArray(d[k])&&d[k].length===3)r[k]=d[k].map(v=>Math.max(0,Math.round(+v||0)));return Object.keys(r).length?r:null};
 const local=()=>{try{const t=localStorage.getItem('calismaPlani');if(t)S=clean(JSON.parse(t))}catch(e){}};
 const save=()=>{try{localStorage.setItem('calismaPlani',JSON.stringify(S))}catch(e){}
@@ -988,15 +998,15 @@ function route(){
  $('route').innerHTML=`<svg viewBox="0 0 1000 200" aria-hidden="true"><path class="road" d="${P}"/><path class="dash" d="${P}"/><path class="done" id="rd" d="${P}"/><g id="rg"></g></svg>`;
  const p=$('rd'),L=p.getTotalLength(),f=frac(today);
  p.style.strokeDasharray=`${L*f} ${L}`;p.style.setProperty('--len',L*f);
- const ms=CUSTOM?[['Başlangıç',`${START.getDate()} ${M[START.getMonth()]}`,START],['Bitiş',`${END.getDate()} ${M[END.getMonth()]}`,END]]:[['Başlangıç','14 Ara',START],['Yazılılar','5 Oca',pd('2027-01-04')],['Yarıyıl','25 Oca',pd('2027-01-25')],['Ara tatil','8 Mar',pd('2027-03-08')],['TYT konuları biter','2 May',pd('2027-05-02')],['Yıl sonu','18 Haz',END]];
+ const ms=CUSTOM?evMs():[['Başlangıç','14 Ara',START],['Yazılılar','5 Oca',pd('2027-01-04')],['Yarıyıl','25 Oca',pd('2027-01-25')],['Ara tatil','8 Mar',pd('2027-03-08')],['TYT konuları biter','2 May',pd('2027-05-02')],['Yıl sonu','18 Haz',END]];
  const g=$('rg');let h='',lab='';
  ms.forEach(([a,b,d],i)=>{const fr=frac(d),pt=p.getPointAtLength(L*fr);const done=d<=today;h+=`<circle class="${done?'me':'ms'}" cx="${pt.x}" cy="${pt.y}" r="9"/>`;
-  if(Math.abs(fr-f)<.07&&i<ms.length-1)return;const up=pt.y>110,ed=i===0?'l0':i===ms.length-1?'l1':'mi';lab+=`<div class="lab ${up?'up':''} ${ed}" style="left:${pt.x/10}%;top:${(pt.y+(up?-16:16))/2}%"><b>${a}</b>${b}</div>`});
+  if(ms[i][3])h=h.replace(/class="(me|ms)"([^>]*)\/>$/,'class="$1 '+(ms[i][3]==='ex'?'ex':'sc')+'"$2/>');if(Math.abs(fr-f)<.07&&i<ms.length-1)return;if(CUSTOM&&i>0&&i<ms.length-1)return;const up=pt.y>110,ed=i===0?'l0':i===ms.length-1?'l1':'mi';lab+=`<div class="lab ${up?'up':''} ${ed}" style="left:${pt.x/10}%;top:${(pt.y+(up?-16:16))/2}%"><b>${a}</b>${b}</div>`});
  const q=p.getPointAtLength(L*f);
  h+=`<circle class="pl" cx="${q.x}" cy="${q.y}" r="9"/><circle class="mk" cx="${q.x}" cy="${q.y}" r="11"/>`;
  g.innerHTML=h;
  const up=q.y>100;
- $('route').insertAdjacentHTML('beforeend',lab+`<div class="lab now ${up?'up':''}" style="left:${Math.min(92,Math.max(8,q.x/10))}%;top:${(q.y+(up?-22:22))/2}%">Bugün</div>`);
+ $('route').insertAdjacentHTML('beforeend',lab+`<div class="lab now ${up?'up':''}" style="left:${Math.min(92,Math.max(8,q.x/10))}%;top:${(q.y+(up?-22:22))/2}%">Bugün</div>`+evStrip());
 }
 
 function split(wi){
@@ -1574,7 +1584,7 @@ function vSezon(){vSezonOld();const cols=document.querySelectorAll('#v-sezon .co
  <p class="leg" style="margin:0 0 8px">Senin kullanıcı adın: <b>${esc(acct.name)}</b>. Arkadaşına bunu söyle.</p>${RQ.in.length?`<div class="rqs"><small>ARKADAŞLIK İSTEKLERİ</small>${RQ.in.map(r=>`<div class="rqi"><span class="la">${avSvg(r.n)}</span><span><b>${esc(r.n)}</b><small>seninle arkadaş olmak istiyor</small></span><button class="rqa" data-ra="${r.id}">✓ Kabul et</button><button class="rqx" data-rx="${r.id}" aria-label="Reddet">✕</button></div>`).join('')}</div>`:''}${(S.frs||[]).length?`<p class="leg" style="margin:0 0 8px">⏳ ${(S.frs||[]).length} istek gönderildi, yanıt bekleniyor.</p>`:''}
  ${fl.length?`<ul class="frl">${fl.map(r=>{const sh=shared(r.ds),td=(r.ds||[]).includes(dnum(today));return `<li><span class="la fr-${esc(r.fr||'none')}">${avSvg(r.n)}</span><span class="ln"><b>${esc(r.n||'?')}</b><small>🔥 ${r.st||0} seri · Sv ${r.L||1}${sh?` · <em>🤝 ${sh} gün ortak seri</em>`:''}</small><small>${td?'✅ Bugün çalıştı':'💤 Bugün henüz çalışmadı'}</small></span><span class="fb">${td?'':`<button class="nd" data-nd="${r.id}">Dürt 👊</button>`}<button class="fx" data-fx="${r.id}" aria-label="Arkadaşı çıkar">×</button></span></li>`}).join('')}</ul>`:`<p class="leg">Henüz arkadaşın yok. Ortak seri yapmak için birini ekle.</p>`}`}</div>`)}}
 function vHesap(){vHesapOld();const pf=document.querySelector('.pfa');if(pf)pf.classList.add('fr-'+((S.ui&&S.ui.fr)||'none'));const a=$('acct');if(!a)return;
- a.insertAdjacentHTML('afterend',`<div class="card rise ver"><b>LUMIO sürüm 30</b><span>Bir şey eski görünüyorsa güncellemeyi zorla. Kayıtların silinmez.</span><button class="btn alt" id="updB">Uygulamayı güncelle</button></div>`);a.insertAdjacentHTML('beforebegin',`<div class="card rise"><h2>Hatırlatıcı</h2><p class="leg" style="margin:-4px 0 10px">Her gün aynı saatte telefonunun takvimi seni uyarsın. Bir kez kurman yeter.</p><div class="rmd"><input type="time" id="rmT" value="${esc((S.ui&&S.ui.rt)||'20:00')}"><button class="btn" id="rmB">Takvime ekle</button></div><button class="btn alt" id="ntB" style="margin-top:8px">🔔 Bildirimlere izin ver</button><p class="leg" id="ntM" style="margin:6px 0 0"></p><p class="leg" id="rmM">Dosya açılınca "Takvime ekle"yi seç. iPhone'da Safari'den açman gerekebilir.</p></div>`)}
+ a.insertAdjacentHTML('afterend',`<div class="card rise ver"><b>LUMIO sürüm 31</b><span>Bir şey eski görünüyorsa güncellemeyi zorla. Kayıtların silinmez.</span><button class="btn alt" id="updB">Uygulamayı güncelle</button></div>`);a.insertAdjacentHTML('beforebegin',`<div class="card rise"><h2>Hatırlatıcı</h2><p class="leg" style="margin:-4px 0 10px">Her gün aynı saatte telefonunun takvimi seni uyarsın. Bir kez kurman yeter.</p><div class="rmd"><input type="time" id="rmT" value="${esc((S.ui&&S.ui.rt)||'20:00')}"><button class="btn" id="rmB">Takvime ekle</button></div><button class="btn alt" id="ntB" style="margin-top:8px">🔔 Bildirimlere izin ver</button><p class="leg" id="ntM" style="margin:6px 0 0"></p><p class="leg" id="rmM">Dosya açılınca "Takvime ekle"yi seç. iPhone'da Safari'den açman gerekebilir.</p></div>`)}
 function icsFile(hm){const [h,m]=hm.split(':'),p=n=>String(n).padStart(2,'0'),d=`${today.getFullYear()}${p(today.getMonth()+1)}${p(today.getDate())}`,st=`${d}T${p(h)}${p(m)}00`;
  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//LUMIO//TR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:lumio-'+Date.now()+'@lumio','DTSTAMP:'+d+'T000000Z','DTSTART:'+st,'DURATION:PT30M','RRULE:FREQ=DAILY','SUMMARY:🔥 LUMIO: çalışma vakti','DESCRIPTION:Serini koru. Bugünün bloklarını bitir\\, XP kazan.','BEGIN:VALARM','TRIGGER:-PT0M','ACTION:DISPLAY','DESCRIPTION:LUMIO: çalışma vakti','END:VALARM','BEGIN:VALARM','TRIGGER:-PT10M','ACTION:DISPLAY','DESCRIPTION:10 dakika sonra çalışma vakti','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
 async function addReminder(){const t=($('rmT')||{}).value||'20:00';S.ui={...(S.ui||{}),rt:t};save();const txt=icsFile(t),f=new File([txt],'LUMIO-hatirlatici.ics',{type:'text/calendar'});
@@ -1636,6 +1646,20 @@ function merge(a,b){const u=(x,y)=>{const m=new Map();[...y,...x].forEach(i=>m.s
 function softRender(){const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('form')&&ae.closest('main')){pendR=true;return}render()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pendR&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('main form'))){pendR=false;render()}},50));
 function cpush(now){if(!cloud||!cloud.ref)return;clearTimeout(cloud.tmr);const go=()=>{const t=JSON.stringify(S);cloud.last=t;return cloud.F.setDoc(cloud.ref,{s:t,at:Date.now()}).catch(()=>{acct&&(acct.state='err');refreshAcct()})};if(now)return go();cloud.tmr=setTimeout(go,600)}
+function MEBDL(){return [['2027-01-22','Karne günü','okul'],['2027-01-25','Yarıyıl tatili','okul'],['2027-02-08','2. dönem başlıyor','okul'],['2027-03-08','Ara tatil + bayram','okul'],['2027-06-25','Okullar kapanıyor','okul']]}
+var evOpen=false;
+function evAll(){const L=MEBDL().map(([t,a,k])=>({t,a,k,id:''}));(S.ev||[]).forEach(x=>L.push({t:x.t,a:x.a,k:'ex',id:x.id}));return L.sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0)}
+function evMs(){const r=[['Başlangıç',`${START.getDate()} ${M[START.getMonth()]}`,START]];
+ evAll().forEach(e=>{const d=pd(e.t);if(d>START&&d<END)r.push([e.a.length>16?e.a.slice(0,15)+'…':e.a,`${d.getDate()} ${M[d.getMonth()]}`,d,e.k])});
+ r.push(['Bitiş',`${END.getDate()} ${M[END.getMonth()]}`,END]);return r}
+function evStrip(){const t0=new Date(today.getFullYear(),today.getMonth(),today.getDate());const up=evAll().filter(e=>pd(e.t)>=t0).slice(0,5);
+ const ch=up.map(e=>{const n=Math.round((pd(e.t)-t0)/864e5);return `<span class="evc ${e.k==='ex'?'ex':''}"><b>${esc(e.a)}</b><small>${n===0?'bugün':n===1?'yarın':n+' gün'}</small>${e.id?`<button class="evx" data-evx="${esc(e.id)}" aria-label="${esc(e.a)} sil">×</button>`:''}</span>`}).join('');
+ return `<div class="evs"><div class="evl">${ch||'<span class="evc"><small>Yaklaşan tarih yok</small></span>'}<button class="evc evadd" id="evAdd">＋ Sınav ekle</button></div>${evOpen?`<div class="evf"><input id="evA" maxlength="30" placeholder="ör. Matematik yazılısı"><input id="evT" type="date"><button class="btn" id="evOk">Ekle</button></div>`:''}</div>`}
+document.addEventListener('click',e=>{const t=e.target.closest('#evAdd,#evOk,[data-evx]');if(!t)return;
+ if(t.id==='evAdd'){evOpen=!evOpen;route();if(evOpen)setTimeout(()=>{const i=$('evA');if(i)i.focus()},50);return}
+ if(t.dataset.evx){S.ev=(S.ev||[]).filter(x=>x.id!==t.dataset.evx);save();route();return}
+ const a=($('evA').value||'').trim(),d=$('evT').value;if(!a||!/^\d{4}-\d{2}-\d{2}$/.test(d)){$('evA').focus();return}
+ S.ev=[...(S.ev||[]),{id:Math.random().toString(36).slice(2,10),t:d,a:a.slice(0,30)}];evOpen=false;save();route()});
 const showLogin=()=>{$('login').hidden=false;$('lmsg').textContent='';$('lver').hidden=true;$('lun').hidden=true;$('lmig').hidden=true;$('lmain').hidden=false};
 var verU=null,migU=null;
 function showMig(u){migU=u;const n=(u.email||'').split('@')[0];acct={name:n,state:'sync'};refreshAcct();$('login').hidden=false;$('lmain').hidden=true;$('lver').hidden=true;$('lun').hidden=true;$('lmig').hidden=false;$('lmOk').hidden=true;$('lmM').textContent='';
