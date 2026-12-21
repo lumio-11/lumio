@@ -1450,8 +1450,8 @@ function v4evCard(){let L=[];try{L=evAll()}catch(e){}const t0=new Date(today.get
 /* görev ayrıştırma: konu + yöntem + tür */
 function v4split(t){t=String(t||'');let i=t.lastIndexOf(': ');if(i>=0&&i<4)i=-1;let k=i>0?t.slice(0,i):t,m=i>0?t.slice(i+2):'';const j=k.indexOf(' · ');if(j>0&&j<16&&!/^DENEME/.test(k))k=k.slice(j+3);k=k.replace(/^(9|10): /,'$1. sınıf · ');return [k,m]}
 function v4type(t,d){t=String(t||'')+' '+(d||'');if(/denemede \d+ yanlış/.test(t))return 'Deneme telafisi';if(/DENEME/.test(t))return 'Deneme';if(/Defter|tekrar|Tekrar/.test(t)&&!/video|konu kısmı/.test(t))return 'Tekrar';if(/video|konu kısmı|Video/.test(t))return 'Video + soru';if(/paragraf|Paragraf/.test(t))return 'Paragraf';return 'Soru'}
-function v4row(b,i,on,w,wi,attr,fx){const t=v4task(b,w,wi),[k,m]=v4split(t),ty=v4type(t,b[1]);
- return `<div class="li4 ${on?'on':''}" style="--c:${v4col(b[1])}"><button class="ck4" ${attr}="${i}" aria-pressed="${on}" aria-label="${esc(b[1])} ${on?'bitti, geri al':'bitti olarak işaretle'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>${fx?`<button class="lt4" data-fx="${i}">`:'<div class="lt4">'}<small class="sb4"><em>${esc(b[1])}</em><span class="ty4">${ty}</span></small><b>${esc(k)}</b>${m?`<span>${esc(m)}</span>`:''}${fx?'</button>':'</div>'}<span class="dm4">${b[3]} dk<br><em>+${b[3]}</em></span></div>`}
+function v4row(b,i,on,w,wi,attr,fx){const t=v4task(b,w,wi),[k,m]=v4split(t),ty=v4type(t,b[1]),vd=v4vid(b,t);
+ return `<div class="li4 ${on?'on':''}" style="--c:${v4col(b[1])}"><button class="ck4" ${attr}="${i}" aria-pressed="${on}" aria-label="${esc(b[1])} ${on?'bitti, geri al':'bitti olarak işaretle'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>${fx?`<button class="lt4" data-fx="${i}">`:'<div class="lt4">'}<small class="sb4"><em>${esc(b[1])}</em><span class="ty4">${ty}</span></small><b>${esc(k)}</b>${m?`<span>${esc(m)}</span>`:''}${fx?'</button>':'</div>'}${vd?(vd.u?`<a class="vd4" href="${vd.u}" target="_blank" rel="noopener">`:'<span class="vd4">')+`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>${esc(vd.l)}</span>`+(vd.u?'</a>':'</span>'):''}<span class="dm4">${b[3]} dk<br><em>+${b[3]}</em></span></div>`}
 /* Gemini */
 function gemIcon(){return '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gm4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cc4ff"/><stop offset=".55" stop-color="#8a7dff"/><stop offset="1" stop-color="#d86bff"/></linearGradient></defs><path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z" fill="url(#gm4)"/></svg>'}
 
@@ -1495,7 +1495,7 @@ function ai4Body(){const b=$('ai4m');if(!b)return;const near=b.scrollHeight-b.sc
 function ai4Draw(keep){let o=$('ai4');if(!AI4.open){if(o)o.remove();document.body.classList.remove('ai4on');return}
  if(!o){o=document.createElement('div');o.id='ai4';o.setAttribute('role','dialog');o.setAttribute('aria-label','LUMIO Hoca');document.body.appendChild(o);keep=false}
  document.body.classList.add('ai4on');
- if(!keep||!$('ai4m'))o.innerHTML=`<div class="ai4h"><button class="ai4x" data-ai="x" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ai4t">${gemIcon()}<span><b>LUMIO Hoca</b><small>Gemini ile</small></span></div><button class="ai4n" data-ai="new">Yeni</button></div><div id="ai4m" class="ai4m"></div><div class="ai4c"><div id="ai4p"></div><div class="ai4r"><label class="ai4a" aria-label="Fotoğraf ekle"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><input type="file" accept="image/*" id="ai4f" hidden></label><textarea id="ai4i" rows="1" placeholder="Sor ya da fotoğraf ekle…"></textarea><button class="ai4g" data-ai="go" aria-label="Gönder"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div></div>`;
+ if(!keep||!$('ai4m'))o.innerHTML=`<div class="ai4h"><button class="ai4x" data-ai="x" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ai4t">${gemIcon()}<span><b>LUMIO Hoca</b><small>Gemini ile</small></span></div><button class="ai4n" data-ai="new">Yeni</button></div><div id="ai4m" class="ai4m"></div><div class="ai4c"><div id="ai4p"></div><div class="ai4r"><button class="ai4a" data-ai="att" aria-label="Fotoğraf ekle"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button><input type="file" accept="image/*" id="ai4f" hidden><textarea id="ai4i" rows="1" placeholder="Sor ya da fotoğraf ekle…"></textarea><button class="ai4g" data-ai="go" aria-label="Gönder"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div></div>`;
  const pv=$('ai4p');if(pv)pv.innerHTML=AI4.img?`<div class="ai4pv"><img src="${AI4.img}" alt=""><button data-ai="rmimg" aria-label="Fotoğrafı kaldır">×</button></div>`:'';
  const g=o.querySelector('.ai4g');if(g)g.disabled=AI4.busy;ai4Body()}
 function aiOpen(o){AI4.open=true;if(o&&o.img)AI4.img=o.img;ai4Draw();if(o&&o.send)ai4Send(o.text||'',AI4.img);else if(o&&o.text){const i=$('ai4i');if(i){i.value=o.text;i.focus()}}}
@@ -1511,7 +1511,10 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-gem]');if(
  if(a==='new'){AI4.msgs=[];AI4.chat=null;AI4.img=null;ai4Draw();return}
  if(a==='rmimg'){AI4.img=null;ai4Draw(true);return}
  if(a==='help'){ai4Help();return}
- if(a==='ph'){$('ai4f').click();return}
+ if(a==='ph'||a==='att'){PK4.menu=true;pk4Draw();return}
+ if(a==='cam'){PK4.menu=false;pk4Draw();$('ai4f').click();return}
+ if(a==='pick'){PK4.menu=false;PK4.open=true;PK4.src=t.dataset.src||'chat';pk4Draw();return}
+ if(a==='pkx'){PK4.menu=false;PK4.open=false;pk4Draw();return}
  if(a==='go'){const i=$('ai4i');const v=i.value;i.value='';ai4Send(v,AI4.img);return}
  const q={s1:`Bugün çalıştığım konu: ${k||'program konum'}. Müfredata göre kısaca anlat, sonra anladım mı diye bir soru sor.`,s2:`Bugünkü konum: ${k||'program konum'}. Bana YKS tarzı 3 soru sor, tek tek cevaplayayım.`,s3:'Denemelerde en çok kaçırdığım konuyu seç, kısaca anlat ve bir kontrol sorusu sor.'}[a];if(q)ai4Send(q)});
 document.addEventListener('change',async e=>{if(e.target.id!=='ai4f'||!e.target.files[0])return;try{AI4.img=await shrink(e.target.files[0])}catch(er){return}e.target.value='';ai4Draw(true);const i=$('ai4i');if(i)i.focus()});
@@ -1520,15 +1523,37 @@ document.addEventListener('input',e=>{if(e.target.id==='ai4i'){e.target.style.he
 /* Defter: fotoğraf çek → LUMIO Hoca */
 var gmPh=null;
 function gmPrompt(d,k){return `Bu soruyu yanlış yaptım ya da boş bıraktım${d?` (${d}${k?', '+k:''})`:''}. Konusunu söyle, adım adım çöz, sonra anladım mı diye sor.`}
+(function(){try{new MutationObserver(()=>{if(view==='defter')gmDefter()}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
 function gmDefter(){if(view!=='defter')return;const col=document.querySelector('#v-defter .col');if(!col||col.querySelector('.gm4c'))return;
  const c=document.createElement('div');c.className='card gm4c';
- c.innerHTML=`<div class="gm4h">${gemIcon()}<div><b>Soruyu LUMIO Hoca çözsün</b><small>Fotoğrafını çek. Konuyu bulur, çözer, anladın mı diye sorar.</small></div></div><label class="b4 gm4p">Fotoğraf çek ya da seç<input type="file" accept="image/*" id="gmIn" hidden></label>`;
+ c.innerHTML=`<div class="gm4h">${gemIcon()}<div><b>Soruyu LUMIO Hoca çözsün</b><small>Fotoğrafını çek. Konuyu bulur, çözer, anladın mı diye sorar.</small></div></div><div class="gm4b"><label class="b4 gm4p">Fotoğraf çek / seç<input type="file" accept="image/*" id="gmIn" hidden></label><button class="b4 alt" data-ai="pick" data-src="card">Defterden seç</button></div>`;
  col.insertBefore(c,col.children[1]||null)}
 document.addEventListener('change',async e=>{if(e.target.id!=='gmIn'||!e.target.files[0])return;let d;try{d=await shrink(e.target.files[0])}catch(er){ktoast('<b>Fotoğraf açılamadı.</b>',1);return}e.target.value='';aiOpen({img:d,text:gmPrompt(),send:true})});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-ygm]');if(!t)return;
  const y=(S.yd||[]).find(x=>x.id===t.dataset.ygm);if(!y)return;
  if(y.m==='f')phGet(y.id).then(du=>aiOpen({img:du||null,text:du?gmPrompt(y.d,y.k):`${y.d}${y.k?' · '+y.k:''} sorusunu yanlış yaptım ama fotoğrafı açılmadı. Konuyu kısaca anlat, sonra bir kontrol sorusu sor.`,send:true}));
  else aiOpen({text:`${y.b} kitabı, sayfa ${y.p}, ${y.n}. soru (${y.d}${y.k?', '+y.k:''}). Sorunun fotoğrafını ekleyeceğim; ekleyene kadar konuyu kısaca hatırlat.`})});
+
+
+/* her bloğa video linki */
+var HHPL='PLm93nxypdPBVEUGVDINU834fs0rOwBUPJ';
+function v4vid(b,t){const ty=v4type(t,b[1]);if(ty!=='Video + soru')return null;const d=b[1],[k0]=v4split(t);
+ if(/boş, yarın/.test(t))return null;if(/^TYT Mat/.test(d)){const m=String(t).match(/(\d+)\.(?:\s*\(tanıtım\))?(?:\s*ve\s*(\d+)\.)?\s*video/);if(m){const n=+(m[2]||m[1]),a=+m[1];return {l:`Hasan Hoca listesi → ${m[2]?a+'. ve '+n+'.':a+'.'} video`,u:`https://www.youtube.com/watch?list=${HHPL}&index=${a}`}}return {l:'Hasan Hoca listesi',u:`https://www.youtube.com/playlist?list=${HHPL}`}}
+ let g=/^11/.test(d)?'11':'9',k=k0.replace(/^(9|10)\. sınıf · /,(x,y)=>{g=y;return ''}).replace(/\(.*?\)/g,'').trim();
+ const ch=/Fizik/.test(d)?'VIP Fizik':/Kimya/.test(d)?'Meschemy':/Bio|Biy/.test(d)?'Biosem':/Mat/.test(d)?'Hasan Hocanın Evreni':'';if(!ch||!k)return null;
+ return {l:`${ch} kanalı → ${g}. sınıf “${k}” videosu`,u:null}}
+
+
+/* Defterden soru seçme */
+var PK4={open:false,src:'chat',menu:false};
+function pk4Draw(){let o=$('pk4');if(!PK4.open&&!PK4.menu){if(o)o.remove();return}
+ if(!o){o=document.createElement('div');o.id='pk4';document.body.appendChild(o)}
+ if(PK4.menu){o.className='pk4 mn';o.innerHTML=`<div class="pk4s"><button data-ai="cam">Kamera ya da galeri</button><button data-ai="pick" data-src="chat">Yanlış defterinden seç</button><button class="cx" data-ai="pkx">Vazgeç</button></div>`;return}
+ const L=(S.yd||[]).filter(y=>y.m==='f').sort((a,b)=>a.t<b.t?1:-1);
+ o.className='pk4';o.innerHTML=`<div class="pk4s big"><div class="pk4h"><b>Defterdeki sorular</b><button data-ai="pkx">Kapat</button></div>${L.length?`<div class="pk4g">${L.map(y=>`<button data-pk="${esc(y.id)}" aria-label="${esc(y.d)}${y.k?' '+esc(y.k):''}"><img data-pkimg="${esc(y.id)}" alt=""><small>${esc(y.d)}${y.k?' · '+esc(y.k):''}</small></button>`).join('')}</div>`:'<p class="mu">Defterde fotoğraflı soru yok. Defter → Soru ekle → Fotoğraf ile ekleyebilirsin.</p>'}</div>`;
+ o.querySelectorAll('[data-pkimg]').forEach(im=>phGet(im.dataset.pkimg).then(d=>{if(d)im.src=d}))}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-pk]');if(!t)return;const y=(S.yd||[]).find(x=>x.id===t.dataset.pk);if(!y)return;const d=await phGet(y.id);PK4.open=false;pk4Draw();if(!d){ktoast('<b>Fotoğraf açılamadı.</b>',1);return}
+ if(PK4.src==='card')aiOpen({img:d,text:gmPrompt(y.d,y.k),send:true});else{AI4.img=d;ai4Draw(true);const i=$('ai4i');if(i&&!i.value)i.value=gmPrompt(y.d,y.k)}});
 
 /* Plan › Bu hafta */
 function v4week(){const has=(CUSTOM||S.me)&&W[selW];if(!has){$('v-yol').innerHTML=`<div class="c4"><h2>Program yok</h2><p class="mu">Yol haritası sekmesinden programını yükle.</p><button class="b4" data-sub="yol">Yol haritasına git</button></div>`;return}
@@ -1884,7 +1909,7 @@ function vSezon(){vSezonOld();const cols=document.querySelectorAll('#v-sezon .co
  <p class="leg" style="margin:0 0 8px">Senin kullanıcı adın: <b>${esc(acct.name)}</b>. Arkadaşına bunu söyle.</p>${RQ.in.length?`<div class="rqs"><small>ARKADAŞLIK İSTEKLERİ</small>${RQ.in.map(r=>`<div class="rqi"><span class="la">${avSvg(r.n)}</span><span><b>${esc(r.n)}</b><small>seninle arkadaş olmak istiyor</small></span><button class="rqa" data-ra="${r.id}">✓ Kabul et</button><button class="rqx" data-rx="${r.id}" aria-label="Reddet">✕</button></div>`).join('')}</div>`:''}${(S.frs||[]).length?`<p class="leg" style="margin:0 0 8px">⏳ ${(S.frs||[]).length} istek gönderildi, yanıt bekleniyor.</p>`:''}
  ${fl.length?`<ul class="frl">${fl.map(r=>{const sh=shared(r.ds),td=(r.ds||[]).includes(dnum(today));return `<li><span class="la fr-${esc(r.fr||'none')}">${avSvg(r.n)}</span><span class="ln"><b>${esc(r.n||'?')}</b><small>🔥 ${r.st||0} seri · Sv ${r.L||1}${sh?` · <em>🤝 ${sh} gün ortak seri</em>`:''}</small><small>${td?'✅ Bugün çalıştı':'💤 Bugün henüz çalışmadı'}</small></span><span class="fb">${td?'':`<button class="nd" data-nd="${r.id}">Dürt 👊</button>`}<button class="fx" data-fx="${r.id}" aria-label="Arkadaşı çıkar">×</button></span></li>`}).join('')}</ul>`:`<p class="leg">Henüz arkadaşın yok. Ortak seri yapmak için birini ekle.</p>`}`}</div>`)}}
 function vHesap(){vHesapOld();const pf=document.querySelector('.pfa');if(pf)pf.classList.add('fr-'+((S.ui&&S.ui.fr)||'none'));const a=$('acct');if(!a)return;
- a.insertAdjacentHTML('afterend',`<div class="card rise ver"><b>LUMIO sürüm 39</b><span>Bir şey eski görünüyorsa güncellemeyi zorla. Kayıtların silinmez.</span><button class="btn alt" id="updB">Uygulamayı güncelle</button></div>`);a.insertAdjacentHTML('beforebegin',`<div class="card rise"><h2>Hatırlatıcı</h2><p class="leg" style="margin:-4px 0 10px">Her gün aynı saatte telefonunun takvimi seni uyarsın. Bir kez kurman yeter.</p><div class="rmd"><input type="time" id="rmT" value="${esc((S.ui&&S.ui.rt)||'20:00')}"><button class="btn" id="rmB">Takvime ekle</button></div><button class="btn alt" id="ntB" style="margin-top:8px">🔔 Bildirimlere izin ver</button><p class="leg" id="ntM" style="margin:6px 0 0"></p><p class="leg" id="rmM">Dosya açılınca "Takvime ekle"yi seç. iPhone'da Safari'den açman gerekebilir.</p></div>`)}
+ a.insertAdjacentHTML('afterend',`<div class="card rise ver"><b>LUMIO sürüm 42</b><span>Bir şey eski görünüyorsa güncellemeyi zorla. Kayıtların silinmez.</span><button class="btn alt" id="updB">Uygulamayı güncelle</button></div>`);a.insertAdjacentHTML('beforebegin',`<div class="card rise"><h2>Hatırlatıcı</h2><p class="leg" style="margin:-4px 0 10px">Her gün aynı saatte telefonunun takvimi seni uyarsın. Bir kez kurman yeter.</p><div class="rmd"><input type="time" id="rmT" value="${esc((S.ui&&S.ui.rt)||'20:00')}"><button class="btn" id="rmB">Takvime ekle</button></div><button class="btn alt" id="ntB" style="margin-top:8px">🔔 Bildirimlere izin ver</button><p class="leg" id="ntM" style="margin:6px 0 0"></p><p class="leg" id="rmM">Dosya açılınca "Takvime ekle"yi seç. iPhone'da Safari'den açman gerekebilir.</p></div>`)}
 function icsFile(hm){const [h,m]=hm.split(':'),p=n=>String(n).padStart(2,'0'),d=`${today.getFullYear()}${p(today.getMonth()+1)}${p(today.getDate())}`,st=`${d}T${p(h)}${p(m)}00`;
  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//LUMIO//TR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:lumio-'+Date.now()+'@lumio','DTSTAMP:'+d+'T000000Z','DTSTART:'+st,'DURATION:PT30M','RRULE:FREQ=DAILY','SUMMARY:🔥 LUMIO: çalışma vakti','DESCRIPTION:Serini koru. Bugünün bloklarını bitir\\, XP kazan.','BEGIN:VALARM','TRIGGER:-PT0M','ACTION:DISPLAY','DESCRIPTION:LUMIO: çalışma vakti','END:VALARM','BEGIN:VALARM','TRIGGER:-PT10M','ACTION:DISPLAY','DESCRIPTION:10 dakika sonra çalışma vakti','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
 async function addReminder(){const t=($('rmT')||{}).value||'20:00';S.ui={...(S.ui||{}),rt:t};save();const txt=icsFile(t),f=new File([txt],'LUMIO-hatirlatici.ics',{type:'text/calendar'});
@@ -2451,6 +2476,25 @@ body.ai4on{overflow:hidden}
 #ai4i{flex:1;resize:none;border:1px solid var(--ln4,#2a2b30);background:var(--t4,#1a1b1f);color:inherit;border-radius:21px;padding:10px 14px;font:inherit;font-size:16px;line-height:1.35;max-height:120px;min-height:42px}
 .ai4pv{position:relative;display:inline-block;margin:0 0 8px}.ai4pv img{height:72px;border-radius:10px;display:block}
 .ai4pv button{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;border:0;background:#fff;color:#000;font-size:16px;line-height:1;cursor:pointer}
+.vd4{grid-column:2/4;justify-self:start;display:inline-flex;align-items:center;gap:7px;margin-top:-4px;padding:7px 12px 7px 10px;border-radius:999px;background:#ff375f1f;color:#ff8aa3;font-size:13px;font-weight:600;text-decoration:none;max-width:100%}
+.vd4 svg{width:14px;height:14px;fill:currentColor;flex:none}
+.vd4 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li4.on .vd4{opacity:.5}
+.li4>.ck4{grid-column:1;grid-row:1}.li4>.lt4{grid-column:2;grid-row:1}.li4>.dm4{grid-column:3;grid-row:1}.li4>.vd4{grid-row:2}
+.vd4 span{white-space:normal}
+span.vd4{border-radius:12px}
+.pk4{position:fixed;inset:0;z-index:320;background:#000a;display:flex;align-items:flex-end;justify-content:center}
+.pk4s{width:100%;max-width:520px;background:var(--bg4,#141518);border-radius:22px 22px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.pk4s>button{border:0;border-radius:14px;padding:15px;background:var(--t4,#1f2025);color:var(--tx4,#fff);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.pk4s>button.cx{background:transparent;color:var(--mu4,#9a9aa2)}
+.pk4s.big{max-height:80vh}
+.pk4h{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 6px}
+.pk4h b{font-size:17px}.pk4h button{border:0;background:var(--t4,#1f2025);color:inherit;border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+.pk4g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;overflow-y:auto}
+.pk4g button{border:0;padding:0;background:var(--t4,#1f2025);border-radius:12px;overflow:hidden;cursor:pointer;color:inherit;text-align:left}
+.pk4g img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#222}
+.pk4g small{display:block;padding:5px 7px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm4b .gm4p{flex:1}
 
 </style>
 </body>
