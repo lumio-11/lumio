@@ -894,7 +894,7 @@ const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 let curW=0;W.forEach((w,i)=>{if(pd(w.s)<=today)curW=i});
 let curD=today<pd(W[0].s)?0:(today.getDay()+6)%7;
 let selW=curW,selD=curD,view='program',md='Matematik',ms='11',kf='Hepsi',openN=null,kbusy=false,kmsg='',lastRing=null;
-let tm={b:-1,left:0,full:0,run:false,iv:null};
+let tm={b:-1,k:'',left:0,full:0,run:false,iv:null};
 
 const THEMES=[['orange','Turuncu','#F2541B','#D9420C','#2B5CFF','#fff'],['red','Kırmızı','#DF2F45','#BF1F33','#2B5CFF','#fff'],['blue','Mavi','#2F5BEA','#1D44C4','#F2541B','#fff'],['yellow','Sarı','#F5B800','#DDA200','#2B5CFF','#15161C'],['green','Yeşil','#13A06B','#0C8457','#2B5CFF','#fff'],['pink','Pembe','#E2468C','#C62F72','#2B5CFF','#fff']];
 const clean=o=>{const n={done:{},wk:{},st:{},nets:[],hide:[],kr:[],cs:{},prog:null};if(!o||typeof o!=='object')return n;
@@ -912,7 +912,16 @@ const clean=o=>{const n={done:{},wk:{},st:{},nets:[],hide:[],kr:[],cs:{},prog:nu
  if(Array.isArray(o.nets))n.nets=o.nets.filter(x=>x&&typeof x.id==='string').map(x=>({id:x.id,k:x.k==='ayt'?'ayt':'tyt',t:String(x.t||''),a:String(x.a||''),tr:+x.tr||0,so:+x.so||0,ma:+x.ma||0,fi:+x.fi||0,ki:+x.ki||0,bi:+x.bi||0,...(cleanDyb(x.dyb)?{dyb:cleanDyb(x.dyb)}:{})}));
  if(Array.isArray(o.kr))n.kr=o.kr.filter(x=>x&&typeof x.id==='string'&&Array.isArray(x.q)).map(x=>({id:x.id,k:x.k==='ayt'?'ayt':'tyt',t:String(x.t||''),a:String(x.a||''),q:x.q.filter(q=>Array.isArray(q)&&q.length===3&&['d','y','b'].includes(q[2])).map(q=>[String(q[0]),String(q[1]),q[2]]).slice(0,200)}));
  for(const k in o.cs||{}){const v=o.cs[k];if(typeof k==='string'&&Number.isInteger(v)&&v>=0&&v<4)n.cs[k]=v}
- if(Array.isArray(o.hide))n.hide=o.hide.filter(x=>typeof x==='string');if(!o.kfix){const A=new Set();n.nets.forEach(x=>{const d=x.dyb||{},s=k=>(d[k]||[]).reduce((a,b)=>a+b,0);if(x.k==='tyt'&&x.dyb&&!d.tr&&['fi','ki','bi'].some(k=>s(k)>=10)){x.k='ayt';A.add(x.id)}});n.kr.forEach(x=>{const c=w=>x.q.filter(q=>q[0]===w).length;if(x.k==='tyt'&&(A.has(x.id)||(!c('Türkçe')&&['Fizik','Kimya','Biyoloji'].some(w=>c(w)>=10)))){x.k='ayt';n.nets.forEach(y=>{if(y.id===x.id)y.k='ayt'})}})}n.kfix=1;if(Array.isArray(o.tk))n.tk=o.tk.filter(t=>t&&typeof t.k==='string'&&/^\d{4}-\d\d-\d\d$/.test(t.at)).slice(-60).map(t=>({id:str(t.id,30),src:str(t.src,40),k:str(t.k,80),d:str(t.d,30),n:Math.min(40,+t.n||1),at:t.at,m:[20,25].includes(t.m)?t.m:20}));if(o.ui&&o.ui.cols&&typeof o.ui.cols==='object'){const cc={};['ui','xp','nx','rg','yd','ev'].forEach(k=>{if(['neon','mavi','turuncu','pembe','mor'].includes(o.ui.cols[k]))cc[k]=o.ui.cols[k]});n.ui.cols=cc}if(Array.isArray(o.yd))n.yd=o.yd.filter(y=>y&&typeof y.id==='string'&&typeof y.due==='string').slice(0,600).map(y=>Object.assign({id:y.id.slice(0,20),t:String(y.t||'').slice(0,10),d:String(y.d||'').slice(0,20),k:String(y.k||'').slice(0,50),m:y.m==='k'?'k':'f',x:String(y.x||'').slice(0,120),s:+y.s||0,due:y.due.slice(0,10),r:Array.isArray(y.r)?y.r.filter(r=>typeof r==='string').slice(-20):[],ok:!!y.ok},y.m==='k'?{b:String(y.b||'').slice(0,40),p:String(y.p||'').slice(0,5),n:String(y.n||'').slice(0,6)}:{}));if(Array.isArray(o.ev))n.ev=o.ev.filter(x=>x&&typeof x.t==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.t)&&typeof x.a==='string'&&x.a.trim()).slice(0,30).map(x=>({id:String(x.id||Math.random().toString(36).slice(2)).slice(0,20),t:x.t,a:x.a.trim().slice(0,30)}));if(typeof o.un==='string'&&/^[a-z0-9._-]{3,20}$/.test(o.un))n.un=o.un;return n};
+ if(Array.isArray(o.hide))n.hide=o.hide.filter(x=>typeof x==='string');if(!o.kfix){const A=new Set();n.nets.forEach(x=>{const d=x.dyb||{},s=k=>(d[k]||[]).reduce((a,b)=>a+b,0);if(x.k==='tyt'&&x.dyb&&!d.tr&&['fi','ki','bi'].some(k=>s(k)>=10)){x.k='ayt';A.add(x.id)}});n.kr.forEach(x=>{const c=w=>x.q.filter(q=>q[0]===w).length;if(x.k==='tyt'&&(A.has(x.id)||(!c('Türkçe')&&['Fizik','Kimya','Biyoloji'].some(w=>c(w)>=10)))){x.k='ayt';n.nets.forEach(y=>{if(y.id===x.id)y.k='ayt'})}})}n.kfix=1;if(Array.isArray(o.tk))n.tk=o.tk.filter(t=>t&&typeof t.k==='string'&&/^\d{4}-\d\d-\d\d$/.test(t.at)).slice(-60).map(t=>({id:str(t.id,30),src:str(t.src,40),k:str(t.k,80),d:str(t.d,30),n:Math.min(40,+t.n||1),at:t.at,m:[20,25].includes(t.m)?t.m:20}));if(o.ui&&o.ui.cols&&typeof o.ui.cols==='object'){const cc={};['ui','xp','nx','rg','yd','ev'].forEach(k=>{if(['neon','mavi','turuncu','pembe','mor'].includes(o.ui.cols[k]))cc[k]=o.ui.cols[k]});n.ui.cols=cc}if(Array.isArray(o.yd))n.yd=o.yd.filter(y=>y&&typeof y.id==='string'&&typeof y.due==='string').slice(0,600).map(y=>Object.assign({id:y.id.slice(0,20),t:String(y.t||'').slice(0,10),d:String(y.d||'').slice(0,20),k:String(y.k||'').slice(0,50),m:y.m==='k'?'k':'f',x:String(y.x||'').slice(0,120),s:+y.s||0,due:y.due.slice(0,10),r:Array.isArray(y.r)?y.r.filter(r=>typeof r==='string').slice(-20):[],ok:!!y.ok},y5x(y),y.m==='k'?{b:String(y.b||'').slice(0,40),p:String(y.p||'').slice(0,5),n:String(y.n||'').slice(0,6)}:{}));if(Array.isArray(o.ev))n.ev=o.ev.filter(x=>x&&typeof x.t==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.t)&&typeof x.a==='string'&&x.a.trim()).slice(0,30).map(x=>({id:String(x.id||Math.random().toString(36).slice(2)).slice(0,20),t:x.t,a:x.a.trim().slice(0,30)}));if(typeof o.un==='string'&&/^[a-z0-9._-]{3,20}$/.test(o.un))n.un=o.un;return clean5(o,n)};
+/* v43: geç yapılan bloklar (dn), geçilenler (sk), başlangıç günü (t0), deneme konuları (rt), not, kutular */
+function isD(x){return typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)}
+function y5x(y){const r={};if(isD(y.rd)){r.rd=y.rd;if(typeof y.rk==='string')r.rk=y.rk.slice(0,20)}if(isD(y.w))r.w=y.w;return r}
+function clean5(o,n){const K=/^\d+\|\d\|\d+$/;n.dn={};for(const k in o.dn||{})if(K.test(k)&&isD(o.dn[k])&&n.done[k])n.dn[k]=o.dn[k];
+ n.sk={};for(const k in o.sk||{})if(K.test(k)&&o.sk[k]===true)n.sk[k]=true;
+ if(isD(o.t0))n.t0=o.t0;
+ n.rt={};for(const k in o.rt||{}){const v=o.rt[k];if(Array.isArray(v)&&(v[0]==='r'||v[0]==='ok')&&isD(v[1]))n.rt[k.slice(0,160)]=[v[0],v[1],String(v[2]||'').slice(0,20)]}
+ if(typeof o.note==='string'&&o.note)n.note=o.note.slice(0,2000);
+ const w=o.ui&&o.ui.wg;if(Array.isArray(w))n.ui.wg=[...new Set(w.filter(x=>WG5().some(g=>g[0]===x)))];return n}
 const cleanDyb=d=>{if(!d||typeof d!=='object')return null;const r={};for(const k of ['tr','so','ma','fi','ki','bi'])if(Array.isArray(d[k])&&d[k].length===3)r[k]=d[k].map(v=>Math.max(0,Math.round(+v||0)));return Object.keys(r).length?r:null};
 const local=()=>{try{const t=localStorage.getItem('calismaPlani');if(t)S=clean(JSON.parse(t))}catch(e){}};
 const save=()=>{try{localStorage.setItem('calismaPlani',JSON.stringify(S))}catch(e){}
@@ -922,8 +931,10 @@ const dk=(wi,d,b)=>`${wi}|${d}|${b}`;
 const dayDone=(wi,d)=>DB(wi,d).filter((_,b)=>S.done[dk(wi,d,b)]).length;
 const weekDone=wi=>D.reduce((a,_,d)=>a+dayDone(wi,d),0);
 const idxOf=date=>{let wi=-1;W.forEach((w,i)=>{if(pd(w.s)<=date)wi=i});if(wi<0)return null;const d=Math.round((date-pd(W[wi].s))/864e5);return d>6?null:[wi,d]};
-function streak(){let n=0,d=today;const t=idxOf(d);if(!t||dayDone(t[0],t[1])===0)d=add(d,-1);
- for(;;){const x=idxOf(d);if(!x||dayDone(x[0],x[1])===0)break;n++;d=add(d,-1)}return n}
+function doneDay(k){if(S.dn&&S.dn[k])return pd(S.dn[k]);const[w,d]=k.split('|').map(Number);return W[w]?add(pd(W[w].s),d):null}
+function restDay(dt){const x=idxOf(dt);return !!x&&!DB(x[0],x[1]).length}
+function streak(){const a=new Set(actDays());let n=0,d=today;if(!a.has(dnum(d)))d=add(d,-1);
+ for(let i=0;i<800;i++){if(a.has(dnum(d)))n++;else if(!restDay(d))break;d=add(d,-1)}return n}
 const mm=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
 let START=pd(W[0].s),END=pd('2027-06-18');
 const PROMPT="Sana ders çalışma programımı veriyorum (PDF ya da fotoğraf olarak ekte). Bunu LUMIO adlı çalışma uygulamasının okuyabileceği JSON koduna çevir.\n\nKURALLAR\n1. Cevap olarak SADECE tek bir JSON kod bloğu ver. Öncesinde ya da sonrasında açıklama yazma.\n2. Programda olmayan hiçbir şey uydurma. Okuyamadığın kısmı atla.\n3. Biçim tam olarak şöyle olsun:\n\n{\n  \"ad\": \"Programın kısa adı\",\n  \"gunler\": {\n    \"pzt\": [ { \"zaman\": \"17:00\", \"ders\": \"Matematik\", \"gorev\": \"{Matematik}: 30 soru\", \"dk\": 45 } ],\n    \"sal\": [], \"car\": [], \"per\": [], \"cum\": [], \"cmt\": [], \"paz\": []\n  },\n  \"haftalar\": [\n    { \"baslangic\": \"2026-12-14\", \"ad\": \"1. hafta\", \"konular\": { \"Matematik\": \"Türev\", \"Fizik\": \"Optik\" }, \"not\": \"\" }\n  ]\n}\n\n4. \"gunler\": haftanın 7 günü için çalışma blokları, programdaki sırayla. Çalışma olmayan gün boş liste [] olsun.\n   - \"zaman\": saat ya da bölüm adı (ör. \"17:00\", \"Etüt 1\", \"Sabah\").\n   - \"ders\": kısa ders adı (ör. \"Matematik\", \"Fizik\", \"Türkçe\", \"Tekrar\", \"Deneme\").\n   - \"gorev\": o blokta ne yapılacağı, kısa ve net (ör. \"Paragraf: 20 soru\").\n   - \"dk\": blok süresi, dakika olarak sadece sayı. Program süre vermiyorsa saatlerden hesapla, o da yoksa 45 yaz.\n5. \"haftalar\": Program haftadan haftaya farklı konular veriyorsa her hafta için bir kayıt yaz:\n   - \"baslangic\": o haftanın PAZARTESİ tarihi, YYYY-AA-GG biçiminde.\n   - \"konular\": ders adı → o haftanın konusu (ör. \"Matematik\": \"Türev\"). Ders adlarını \"gunler\" içindekiyle aynı yaz.\n   - \"gorev\" içinde o haftanın konusunu {Ders adı} diye yaz, ör. \"{Matematik}: 30 soru\". Uygulama her hafta yerine o haftanın konusunu koyar.\n   - \"not\": varsa o haftaya özel kısa not (tatil, sınav haftası gibi), yoksa \"\".\n6. Program her hafta aynıysa \"haftalar\": [] yaz.\n7. JSON geçerli olsun: çift tırnak kullan, sonda fazladan virgül bırakma.\n";
@@ -948,7 +959,7 @@ const fill=(t,k)=>t.replace(/\{([^}]{1,20})\}/g,(m,x)=>{const key=Object.keys(k)
 function applyProg(){const p=S.prog&&S.prog.g?S.prog:null;CUSTOM=p;
  if(p){W=p.h.map((w,i)=>({n:String(i+1),s:w.s,ad:w.ad,o:w.o,k:w.k}));D=p.g.map(day=>day.map(([z,d,t,m])=>[z||'Blok',d,w=>fill(t||d,w.k||{}),m]));END=add(pd(W[W.length-1].s),6)}
  else{W=W0;D=D0;END=pd('2027-06-18')}
- TOT=D.reduce((a,d)=>a+d.length,0)||1;START=pd(W[0].s);curW=0;W.forEach((w,i)=>{if(pd(w.s)<=today)curW=i});curD=today<START?0:(today.getDay()+6)%7;selW=curW;selD=curD;tm.b=-1;try{route()}catch(e){}}
+ TOT=D.reduce((a,d)=>a+d.length,0)||1;START=pd(W[0].s);curW=0;W.forEach((w,i)=>{if(pd(w.s)<=today)curW=i});curD=today<START?0:(today.getDay()+6)%7;selW=curW;selD=curD;tm.b=-1;tm.k='';try{route()}catch(e){}}
 function parseProg(t){let x=String(t||'').trim();x=x.replace(/^```[a-z]*\s*/i,'').replace(/```\s*$/,'');const a=x.indexOf('{'),b=x.lastIndexOf('}');if(a<0||b<a)throw new Error('Kodda { } bulunamadı. Yapay zekânın verdiği kodun tamamını kopyaladığından emin ol.');
  let o;try{o=JSON.parse(x.slice(a,b+1))}catch(e){try{o=JSON.parse(x.slice(a,b+1).replace(/,\s*([}\]])/g,'$1').replace(/[“”]/g,'"'))}catch(e2){throw new Error('Kod bozuk görünüyor. Yapay zekâdan "geçerli JSON olarak tekrar ver" iste.')}}
  const p=normProg(o);if(!p)throw new Error('Kodda hiç çalışma bloğu yok. Programın doğru dosyasını eklediğinden emin ol.');return p}
@@ -1052,12 +1063,11 @@ function vProgram(){if(!S.prog&&!S.me){$('v-program').innerHTML=`<div class="car
  const rp=$('rp');requestAnimationFrame(()=>requestAnimationFrame(()=>{rp.style.strokeDashoffset=rp.dataset.to}));lastRing=to;
 }
 const TK='lumioTimer';
-function tsave(){try{localStorage.setItem(TK,JSON.stringify({k:dk(curW,curD,tm.b),left:tm.left,full:tm.full,end:tm.end||0,run:tm.run}))}catch(e){}}
+function tsave(){try{localStorage.setItem(TK,JSON.stringify({k:tm.k||'',left:tm.left,full:tm.full,end:tm.end||0,run:tm.run}))}catch(e){}}
 function tstart(){tm.end=Date.now()+tm.left*1000;tm.run=true;clearInterval(tm.iv);tm.iv=setInterval(tick,1000);tsave()}
 function stop(){if(tm.run&&tm.end)tm.left=Math.max(0,Math.ceil((tm.end-Date.now())/1000));tm.run=false;clearInterval(tm.iv);tm.iv=null;tsave()}
-function tick(){tm.left=Math.max(0,Math.ceil((tm.end-Date.now())/1000));const c=$('clk'),p=$('tp');if(c)c.textContent=mm(tm.left);if(p)p.style.strokeDashoffset=2*Math.PI*58*(1-tm.left/tm.full);
- if(tm.left===0){stop();const b=$('tgo');if(b)b.textContent='Süre doldu'}}
-
+function tick(){tm.left=Math.max(0,Math.ceil((tm.end-Date.now())/1000));document.querySelectorAll('#clk,.clk5').forEach(c=>c.textContent=mm(tm.left));const p=$('tp');if(p)p.style.strokeDashoffset=2*Math.PI*58*(1-tm.left/tm.full);
+ if(tm.left===0){stop();try{navigator.vibrate&&navigator.vibrate([80,60,80])}catch(e){}if(document.hidden)sysNote('Süre doldu. Bloğu bitirdiysen işaretle.');if(fxOpen)fxRender();else ktoast('<b>Süre doldu</b><span>Bloğu bitirdiysen işaretlemeyi unutma.</span>')}}
 const AYTG=[['AYT Mat','--mat',[[0,0,'Çokgen'],[1,11,'Trigonometri'],[13,20,'Üstel-log'],[21,24,'Bileşke']]],['AYT Fizik','--fiz',[[0,0,'Çem.'],[1,15,'Elektrik-manyetizma'],[16,24,'Optik']]],['AYT Kimya','--kim',[[0,5,'Denge'],[8,13,'Asit-baz'],[14,20,'Çözünürlük'],[21,24,'Sürdür.']]],['AYT Biyoloji','--bio',[[0,8,'Kas, bağışıklık'],[9,24,'Homeostazi, sistemler']]]];
 function vYol(){
  if(!CUSTOM&&!S.me){$('v-yol').innerHTML=pgCard().replace('class="card rise pgc"','class="card rise pgc"')+`<div class="card rise emp" style="margin-top:12px"><h2>Yol haritan burada çıkacak</h2><p class="leg">Programını yükleyince haftalar, konular ve ilerlemen kampanya haritası gibi burada görünür.</p></div>`;return}
@@ -1297,15 +1307,15 @@ function parseKarne(pages) {
 const lro=new ResizeObserver(()=>drawLine());
 
 function render(){setTimeout(gameCheck,0);applyTheme();document.body.dataset.v=view;const pj=S.prog?JSON.stringify(S.prog):'';if(pj!==curPJ){curPJ=pj;applyProg()}head();({program:vProgram,yol:vPlan,mufredat:vMuf,netler:vNet,hesap:vHesap,sezon:vSezon,defter:vDefter})[view]();try{v3prune()}catch(e){console.error(e)}try{v4head();v4colors();fxRender();gmDefter()}catch(e){console.error(e)}
- ['program','sezon','yol','mufredat','netler','hesap','defter'].forEach(v=>$('v-'+v).hidden=v!==view);$('top').classList.toggle('compact',view!=='program');
+ ['program','sezon','yol','mufredat','netler','hesap','defter'].forEach(v=>$('v-'+v).hidden=v!==view);if(view==='program')wgFlow();$('top').classList.toggle('compact',view!=='program');
  const tabs=[...document.querySelectorAll('#tabs button')];tabs.forEach((b,i)=>{const on=b.dataset.v===view||(view==='mufredat'&&b.dataset.v==='yol');b.setAttribute('aria-current',on);if(on)$('ind').style.transform=`translateX(${i*100}%)`});$('ind').style.opacity=(view==='hesap'||view==='sezon')?0:1;$('accTab').setAttribute('aria-current',view==='hesap');
  drawLine();}
 function animate(el){if(RM)return;el.classList.remove('anim');void el.offsetWidth;el.classList.add('anim');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('anim'),1600)}
 
 /* ===== LUMIO v3: sade görünüm, haftalık XP, yanlış defteri, ders grafiği ===== */
 function wkOf(dt){let i=-1;W.forEach((w,j)=>{if(pd(w.s)<=dt)i=j});return i}
-function xpWeek(i){if(!W[i])return 0;let x=0;for(const k in S.done){const[w,d,b]=k.split('|').map(Number);if(w!==i)continue;const t=DX(w,d,b);if(t)x+=t[3]}
- const ws=pd(W[i].s),we=add(ws,7);(S.nets||[]).forEach(n=>{const d=pd(n.t);if(d>=ws&&d<we)x+=100});
+function xpWeek(i){if(!W[i])return 0;let x=0;const ws=pd(W[i].s),we=add(ws,7);for(const k in S.done){const[w,d,b]=k.split('|').map(Number),dt=doneDay(k);if(!dt||dt<ws||dt>=we)continue;const t=DX(w,d,b);if(t)x+=t[3]}
+ (S.nets||[]).forEach(n=>{const d=pd(n.t);if(d>=ws&&d<we)x+=100});
  (S.yd||[]).forEach(y=>(y.r||[]).forEach(r=>{const d=pd(r);if(d>=ws&&d<we)x+=5}));return x}
 function xpGoal(i){const w=W[i];if(!w)return 0;let t=0;D.forEach(d=>d.forEach(b=>t+=b[3]));tkList().forEach(k=>{const wd=tkWD(k.at);if(wd&&wd[0]===i)t+=k.m||20});return t}
 function xpToday(){const i=curW,d=curD;let x=0;DB(i,d).forEach((b,j)=>{if(S.done[i+'|'+d+'|'+j])x+=b[3]});return x}
@@ -1349,7 +1359,8 @@ var ydOpen=false,ydMode='f',ydFilt='due',ydDers='Hepsi',ydPh=null,ydMsg='';funct
 function YDL(){return ['Matematik','Geometri','Fizik','Kimya','Biyoloji','Türkçe','Sosyal']}
 function ydCol(d){return {Matematik:'--mat',Geometri:'--mat',Fizik:'--fiz',Kimya:'--kim',Biyoloji:'--bio','Türkçe':'--tr',Sosyal:'--tek'}[d]||'--tek'}
 function ymd(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-function ydDue(){const t=ymd(today);return (S.yd||[]).filter(y=>!y.ok&&y.due<=t)}
+function ydIsDue(y){return !y.ok&&(!!y.rd||y.due<=ymd(today))}
+function ydDue(){return (S.yd||[]).filter(ydIsDue).sort((a,b)=>(b.rd?1:0)-(a.rd?1:0)||(a.due<b.due?-1:1))}
 function ydTodayCard(){const n=ydDue().length;if(!n)return '';return `<button class="card ydt rise" data-go="defter"><div><small>Yanlış defteri</small><b>Bugün ${n} soru tekrar</b><span>Çöz, doğru yaptıkça seyrekleşsin. Soru başı +5 XP.</span></div><span class="ydg">›</span></button>`}
 function idbO(){return new Promise((ok,no)=>{try{const r=indexedDB.open('lumio',1);r.onupgradeneeded=()=>r.result.createObjectStore('ph');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})}
 async function idbSet(id,v){try{const b=await idbO();const tx=b.transaction('ph','readwrite');v==null?tx.objectStore('ph').delete(id):tx.objectStore('ph').put(v,id)}catch(e){}}
@@ -1359,15 +1370,17 @@ async function phPut(id,d){await idbSet(id,d);const r=phRef(id);if(r){try{await 
 async function phGet(id){const v=await idbGet(id);if(v)return v;const r=phRef(id);if(r){try{const s2=await cloud.F.getDoc(r);if(s2.exists()){const d=s2.data().d;idbSet(id,d);return d}}catch(e){}}return null}
 async function phDel(id){await idbSet(id,null);const r=phRef(id);if(r){try{await cloud.F.deleteDoc(r)}catch(e){}}}
 function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const M=1200,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);let q=.72,d=c.toDataURL('image/jpeg',q);while(d.length>700000&&q>.35){q-=.12;d=c.toDataURL('image/jpeg',q)}ok(d)};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('img'))};im.src=u})}
-function ydDueTxt(y){if(y.ok)return 'Öğrenildi';const t=ymd(today);if(y.due<=t)return 'Bugün tekrar';const n=Math.round((pd(y.due)-pd(t))/864e5);return n===1?'Yarın tekrar':`${n} gün sonra tekrar`}
-function vDefter(){const all=S.yd||[],t=ymd(today),due=all.filter(y=>!y.ok&&y.due<=t),act=all.filter(y=>!y.ok),okc=all.length-act.length;
- let L=(ydFilt||'due')==='due'?due:ydFilt==='ok'?all.filter(y=>y.ok):act;if(ydDers!=='Hepsi')L=L.filter(y=>y.d===ydDers);L=[...L].sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:0);
+function ydDueTxt(y){if(y.ok)return 'Öğrenildi';if(y.rd)return 'Konusunu çalıştın, şimdi çöz';const t=ymd(today);if(y.due<=t)return 'Bugün tekrar';if(y.w)return `Konusu ${dTxt5(y.w)} programında, çalışınca gelecek`;const n=Math.round((pd(y.due)-pd(t))/864e5);return n===1?'Yarın tekrar':`${n} gün sonra tekrar`}
+function dTxt5(ds){const n=Math.round((pd(ds)-today)/864e5);return n<=0?'bugün':n===1?'yarın':`${pd(ds).getDate()} ${M[pd(ds).getMonth()]}`}
+function vDefter(){const all=S.yd||[],t=ymd(today),due=ydDue(),wt=all.filter(y=>!ydIsDue(y)&&!y.ok&&y.w),act=all.filter(y=>!y.ok),okc=all.length-act.length;
+ let L=(ydFilt||'due')==='due'?due:ydFilt==='ok'?all.filter(y=>y.ok):ydFilt==='w'?wt:act;if(ydDers!=='Hepsi')L=L.filter(y=>y.d===ydDers);L=[...L].sort((a,b)=>(b.rd?1:0)-(a.rd?1:0)||(a.due<b.due?-1:a.due>b.due?1:0));
  const books=[...new Set(all.filter(y=>y.b).map(y=>y.b))].slice(-12),konus=[...new Set(Object.values((W[curW]&&W[curW].k)||{}).filter(v=>!/DENEME|defter|soru/i.test(v)).map(v=>v.split(':')[0].trim()))].slice(0,20);
  const form=ydOpen?`<div class="ydf">
   <div class="seg2"><button data-ym="f" aria-pressed="${ydMode==='f'}">Fotoğraf</button><button data-ym="k" aria-pressed="${ydMode==='k'}">Kitap · sayfa · soru</button></div>
   ${ydMode==='f'?`<label class="ydph">${ydPh?`<img src="${ydPh}" alt="Seçilen soru fotoğrafı">`:'<span>Soruyu çekmek ya da galeriden seçmek için dokun</span>'}<input type="file" accept="image/*" id="ydFile" hidden></label>`
   :`<div class="ydr3"><label>Kitap<input id="ydB" list="ydBl" maxlength="40" placeholder="ör. 345 TYT Fizik"></label><datalist id="ydBl">${books.map(b=>`<option value="${esc(b)}">`).join('')}</datalist><label>Sayfa<input id="ydP" inputmode="numeric" maxlength="5" placeholder="123"></label><label>Soru no<input id="ydN" maxlength="6" placeholder="7"></label></div>`}
-  <div class="ydr2"><label>Ders<select id="ydD">${YDL().map(d=>`<option>${d}</option>`).join('')}</select></label><label>Konu<input id="ydK" list="ydKl" maxlength="50" placeholder="isteğe bağlı"></label><datalist id="ydKl">${konus.map(k=>`<option value="${esc(k)}">`).join('')}</datalist></div>
+  <div class="ydr2"><label>Ders<select id="ydD">${YDL().map(d=>`<option>${d}</option>`).join('')}</select></label><label>Konu<input id="ydK" list="ydKl" maxlength="50" placeholder="ör. Serbest düşme"></label><datalist id="ydKl">${konus.map(k=>`<option value="${esc(k)}">`).join('')}</datalist></div>
+  <div class="kc5" id="ydC">${ydChips('')}</div>
   <label>Neden yanlış yaptın?<input id="ydX" maxlength="120" placeholder="ör. formülü karıştırdım (isteğe bağlı)"></label>
   ${ydMsg?`<p class="lerr">${esc(ydMsg)}</p>`:''}
   <div class="ydbt"><button class="btn" id="ydSave">Deftere ekle</button><button class="btn alt" id="ydCancel">Vazgeç</button></div></div>`:'';
@@ -1376,16 +1389,16 @@ function vDefter(){const all=S.yd||[],t=ymd(today),due=all.filter(y=>!y.ok&&y.du
   <div class="ydb"><b>${esc(y.d)}${y.k?` · ${esc(y.k)}`:''}</b><small>${y.m==='k'?esc(y.b)+' · ':''}${y.t.slice(8,10)}.${y.t.slice(5,7)} eklendi · ${ydDueTxt(y)}</small>${y.x?`<p>${esc(y.x)}</p>`:''}
   <div class="yda">${y.ok?`<button data-ya="back" data-id="${esc(y.id)}">Deftere geri al</button>`:`<button class="ok" data-ya="ok" data-id="${esc(y.id)}">Doğru çözdüm</button><button data-ya="no" data-id="${esc(y.id)}">Yine yanlış</button>`}<button class="gmb" data-ygm="${esc(y.id)}">Hoca'ya sor</button><button class="del" data-ya="del" data-id="${esc(y.id)}" aria-label="Sil">Sil</button></div></div></div>`).join('');
  $('v-defter').innerHTML=`<div class="pg"><div class="col">
- <div class="card rise"><p class="leg" style="margin-top:0">Yanlış yaptığın soruyu kaydet. LUMIO onu 1, 3, 7 ve 21 gün sonra yeniden önüne getirir. 4 kez üst üste doğru çözersen öğrenildi sayılır.</p>
+ <div class="card rise"><p class="leg" style="margin-top:0">Yanlış yaptığın soruyu konusuyla kaydet. Konuyu çalıştığın gün “artık çözebilirsin” diye önüne gelir, sonra 1, 3, 7 ve 21 gün arayla tekrar edersin.</p>
   <div class="ydst"><div><b>${due.length}</b><span>bugün tekrar</span></div><div><b>${act.length}</b><span>defterde</span></div><div><b>${okc}</b><span>öğrenildi</span></div></div>
-  ${ydOpen?form:`<button class="btn" id="ydNew">＋ Soru ekle</button>`}</div></div>
- <div class="col"><div class="card rise"><div class="chips" style="margin:0 0 8px">${[['due','Bugün'],['all','Hepsi'],['ok','Öğrenildi']].map(([k,l])=>`<button data-yf="${k}" aria-pressed="${ydFilt===k}">${l}</button>`).join('')}</div>
+  ${ydOpen?form:`<div class="yb5"><button class="btn" id="ydNew">Soru ekle</button>${due.length?`<button class="btn alt" data-sv5="due">Sırayla çöz (${due.length})</button>`:''}</div>`}</div></div>
+ <div class="col"><div class="card rise"><div class="chips" style="margin:0 0 8px">${[['due','Bugün',due.length],['w','Konu bekleyen',wt.length],['all','Hepsi',act.length],['ok','Öğrenildi',okc]].map(([k,l,n])=>`<button data-yf="${k}" aria-pressed="${ydFilt===k}">${l}${n?` <i class="cn5">${n}</i>`:''}</button>`).join('')}</div>
   <div class="chips sm" style="margin:0 0 10px">${['Hepsi',...YDL()].map(d=>`<button data-yd="${d}" aria-pressed="${ydDers===d}">${d}</button>`).join('')}</div>
-  ${items||`<p class="leg">${ydFilt==='due'?(all.length?'Bugün tekrar edilecek soru yok. Yarın yine bak.':'Defterin boş. İlk yanlış sorunu ekle.'):'Burada soru yok.'}</p>`}</div></div></div><div class="ydv" id="ydV" hidden><img alt="Soru fotoğrafı"><button id="ydVx" aria-label="Kapat">×</button></div>`;
+  ${items||`<p class="leg">${ydDers!=='Hepsi'&&all.length?`${ydDers} için burada soru yok.`:ydFilt==='due'?(all.length?'Bugün tekrar edilecek soru yok. Yarın yine bak.':'Defterin boş. İlk yanlış sorunu ekle.'):ydFilt==='w'?'Konusunu bekleyen soru yok. Daha işlemediğin bir konudan soru ekleyince burada bekler.':'Burada soru yok.'}</p>`}</div></div></div><div class="ydv" id="ydV" hidden><img alt="Soru fotoğrafı"><button id="ydVx" aria-label="Kapat">×</button></div>`;
  document.querySelectorAll('#v-defter img[data-ph]').forEach(async im=>{const d=await phGet(im.dataset.ph);if(d)im.src=d;else im.closest('.ydth').classList.add('nop')})}
 document.addEventListener('change',async e=>{if(e.target.id!=='ydFile')return;const f=e.target.files&&e.target.files[0];if(!f)return;try{ydPh=await shrink(f);ydMsg=''}catch(er){ydMsg='Fotoğraf açılamadı, başka bir tane dene.'}const keep=ydKeep();vDefter();ydRestore(keep)});
 function ydKeep(){const o={};['ydD','ydK','ydX','ydB','ydP','ydN'].forEach(i=>{const e=$(i);if(e)o[i]=e.value});return o}
-function ydRestore(o){for(const i in o){const e=$(i);if(e&&o[i]!=null)e.value=o[i]}}
+function ydRestore(o){for(const i in o){const e=$(i);if(e&&o[i]!=null)e.value=o[i]}ydChipR()}
 document.addEventListener('click',async e=>{const t=e.target.closest('#ydNew,#ydCancel,#ydSave,[data-ym],[data-yf],[data-yd],[data-ya],[data-yv],#ydVx,#ydV');if(!t)return;
  if(t.id==='ydNew'){ydOpen=true;ydPh=null;ydMsg='';vDefter();return}
  if(t.id==='ydCancel'){ydOpen=false;ydPh=null;ydMsg='';vDefter();return}
@@ -1398,21 +1411,124 @@ document.addEventListener('click',async e=>{const t=e.target.closest('#ydNew,#yd
   const y={id,t:ymd(today),d:v('ydD')||'Matematik',k:v('ydK').slice(0,50),m:ydMode,x:v('ydX').slice(0,120),s:0,due:ymd(add(today,1)),r:[],ok:false};
   if(ydMode==='f'){if(!ydPh){ydMsg='Önce sorunun fotoğrafını ekle.';const k=ydKeep();vDefter();ydRestore(k);return}}
   else{y.b=v('ydB').slice(0,40);y.p=v('ydP').slice(0,5);y.n=v('ydN').slice(0,6);if(!y.b||!y.p||!y.n){ydMsg='Kitap adı, sayfa ve soru numarasını yaz.';const k=ydKeep();vDefter();ydRestore(k);return}}
+  const nx=y.k&&!tkStudied(y.d,y.k,ymd(today))?ydNextBlk(y.d,y.k):'';if(nx){y.w=nx;y.due=ymd(add(pd(nx),8))}
   t.disabled=true;if(ydMode==='f')await phPut(id,ydPh);
-  S.yd=[y,...(S.yd||[])].slice(0,600);ydOpen=false;ydPh=null;save();if(typeof toast==='function')try{toast('Deftere eklendi. Yarın tekrar karşına çıkacak.')}catch(er){}vDefter();return}
+  S.yd=[y,...(S.yd||[])].slice(0,600);ydOpen=false;ydPh=null;save();vDefter();ktoast(`<b>Deftere eklendi</b><span>${nx?`Bu konu ${dTxt5(nx)} programında. Çalışınca önüne gelecek.`:'Yarın tekrar karşına çıkacak.'}</span>`);return}
  const id=t.dataset.id,y=(S.yd||[]).find(z=>z.id===id);if(!y)return;const a=t.dataset.ya;
  if(a==='del'){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Emin misin?';setTimeout(()=>{if(t.isConnected){t.dataset.sure='';t.textContent='Sil'}},3000);return}S.yd=S.yd.filter(z=>z.id!==id);if(y.m==='f')phDel(id);save();vDefter();return}
- if(a==='back'){y.ok=false;y.s=0;y.due=ymd(add(today,1));save();vDefter();return}
- y.r=[...(y.r||[]),ymd(today)].slice(-20);
- if(a==='ok'){y.s=(y.s||0)+1;if(y.s>=YDI().length){y.ok=true}else y.due=ymd(add(today,YDI()[y.s]))}
- else{y.s=0;y.due=ymd(add(today,1))}
- save();try{xpToast(5)}catch(er){}vDefter()});
+ if(a==='back'){delete y.w;delete y.rd;delete y.rk;y.ok=false;y.s=0;y.due=ymd(add(today,1));save();vDefter();return}
+ ydAnswer(y,a==='ok');vDefter()});
+/* ===== LUMIO v5: kaçan bloklar, konu çalışılınca açılan sorular, kutular ===== */
+var tlMore=false,wgEd=false,wgPick=false,SV5={q:[],i:0,n:0};
+function t0Set(){if(S.t0||!(CUSTOM||S.me)||(acct&&acct.state==='sync'))return;let m=ymd(today);const lim=ymd(add(today,-7));for(const k in S.done){const d=doneDay(k);if(d){const x=ymd(d);if(x>=lim&&x<m)m=x}}S.t0=m;save();if(view==='program')vToday()}
+/* tekrar blokları ve sadece "10 paragraf" gibi günlük işler birikmesin */
+function tlOk(b,wi){const t=v4task(b,W[wi],wi);return blkType(b,wi)!=='Tekrar'&&!/^\s*\d+\s*paragraf/i.test(t)&&!/^boş|boş, yarın/i.test(t)}
+function tlAgo(n){return n===1?'dünden':n+' gün önceden'}
+function tlAll(){if(!(CUSTOM||S.me)||!W[curW])return [];const t0=S.t0||ymd(today),T=v4blocks().map((b,j)=>[b,dk(curW,curD,j)]),out=[];
+ for(let n=14;n>=1;n--){const dt=add(today,-n);if(ymd(dt)<t0)continue;const x=idxOf(dt);if(!x)continue;const[wi,d]=x;
+  DB(wi,d).forEach((b,j)=>{const k=dk(wi,d,j);if(S.done[k]||(S.sk&&S.sk[k])||!tlOk(b,wi))return;
+   if(T.some(([z])=>z[1]===b[1]&&blkKonu(z,curW)===blkKonu(b,wi)))return;out.push({k,b,wi,late:true,ago:tlAgo(n)})})}
+ return out}
+function tlDone(){const t=ymd(today),o=[];for(const k in S.dn||{})if(S.dn[k]===t&&S.done[k]){const[w,d,j]=k.split('|').map(Number),b=DX(w,d,j);if(b&&W[w])o.push({k,b,wi:w,late:true,ago:tlAgo(Math.max(1,Math.round((today-add(pd(W[w].s),d))/864e5)))})}return o}
+/* günde en çok 2 iş ve yaklaşık 60 dk: birikenler gözünü korkutmasın */
+function tlPick(){const all=tlAll(),dn=tlDone();if(tlMore)return {all,dn,show:all};let m=dn.reduce((a,x)=>a+x.b[3],0),n=dn.length;const show=[];for(const x of all){if(n>=2||(n>0&&m+x.b[3]>70))break;show.push(x);n++;m+=x.b[3]}return {all,dn,show}}
+function tlCard(){const p=tlPick();if(!p.all.length&&!p.dn.length)return '';const left=p.all.length-p.show.length;
+ return `<div class="k4 sp2 ls4 tl5 o6"><div class="wh5"><span class="lb">Kaçırdıkların</span><span class="mu">${p.all.length?p.all.length+' blok bekliyor':'hepsi tamam'}</span></div>${[...p.dn,...p.show].map(x=>v4row(x.b,x.k,!!S.done[x.k],W[x.wi],x.wi,'data-tl5',true,x)).join('')}${left>0?`<button class="more5" data-m5="tl">${p.show.length?`${left} tane daha var, hepsini göster`:`Bugünlük yeter. Kalan ${left} tanesini göster`}</button>`:''}</div>`}
+/* konu bitti → o konudan yanlışlar açılır */
+function krWrong(){const m={};[...(S.me?KR0:[]).filter(x=>!S.hide.includes(x.id)),...(S.kr||[])].forEach(r=>r.q.forEach(([d,k,st])=>{if(st==='d')return;const id=r.id+'|'+d+'|'+k,e=m[id]=m[id]||{id,d,k:k.replace(/…$/,''),a:r.a,y:0,b:0};e[st]++}));return m}
+function rdUnlock(k){const[w,d,j]=k.split('|').map(Number),b=DX(w,d,j),R={y:[],q:[],konu:''};if(!b||!W[w]||blkType(b,w)==='Tekrar')return R;const kn5=blkKonu(b,w);R.konu=kn5;
+ (S.yd||[]).forEach(y=>{if(y.ok||y.rd||!y.k||!tkSame(y.d,y.k,b[1],kn5)||(y.r||[]).includes(ymd(today)))return;y.rd=ymd(today);y.rk=k;R.y.push(y)});
+ const K=krWrong();S.rt=S.rt||{};for(const id in K){const e=K[id];if(S.rt[id]||!tkSame(e.d,e.k,b[1],kn5))continue;S.rt[id]=['r',ymd(today),k];R.q.push(e)}return R}
+function rdLock(k){(S.yd||[]).forEach(y=>{if(y.rk===k){delete y.rd;delete y.rk}});for(const id in S.rt||{})if(S.rt[id][0]==='r'&&S.rt[id][2]===k)delete S.rt[id]}
+function rdQ(){const K=krWrong();return Object.keys(S.rt||{}).filter(id=>S.rt[id][0]==='r'&&K[id]).map(id=>K[id])}
+function qTxt(e){return [e.y?e.y+' yanlış':'',e.b?e.b+' boş':''].filter(Boolean).join(', ')}
+function rdCard(){const Y=(S.yd||[]).filter(y=>!y.ok&&y.rd),Q=rdQ();if(!Y.length&&!Q.length)return '';
+ return `<div class="k4 sp2 rd5 o4"><div class="wh5"><b>Hadi, artık çözebilirsin</b><span class="mu">konusunu çalıştın</span></div>
+ ${Y.slice(0,3).map(y=>`<button class="rq5" data-sv5="${esc(y.id)}" style="--c:var(${ydCol(y.d)})"><i></i><span><b>${esc(y.k)}</b><small>${esc(y.d)} · ${y.m==='k'?`${esc(y.b)} s.${esc(y.p)}, ${esc(y.n)}. soru`:'fotoğraflı soru'}</small></span><em>Çöz</em></button>`).join('')}
+ ${Y.length>3?`<button class="more5" data-sv5="rd">${Y.length} sorunun hepsini sırayla çöz</button>`:''}
+ ${Q.slice(0,4).map(e=>`<div class="rq5" style="--c:var(${DC[DK[e.d]]||'--tek'})"><i></i><span><b>${esc(e.k)}</b><small>${esc(e.a)} denemesinde ${qTxt(e)}</small></span><button data-rq5="${esc(e.id)}">Çözdüm</button></div>`).join('')}${Q.length>4?`<span class="mu">Denemelerden ${Q.length-4} konu daha var, bunları bitirince gelir.</span>`:''}</div>`}
+function sheet5(h,lab){let o=$('sh5');if(o)o.remove();o=document.createElement('div');o.id='sh5';o.innerHTML=`<div class="sh5" role="dialog" aria-modal="true" aria-label="${esc(lab||'')}">${h}</div>`;o.addEventListener('click',e=>{if(e.target===o)sheetX()});document.body.appendChild(o);const b=o.querySelector('button');if(b)b.focus({preventScroll:true})}
+function sheetX(){const o=$('sh5');if(!o)return;o.id='';o.classList.add('out5');setTimeout(()=>o.remove(),RM?0:200)}
+function rdSheet(R){if(document.querySelector('.lvu')){setTimeout(()=>rdSheet(R),300);return}const n=R.y.length;if(!n&&!R.q.length)return;sheet5(`<div class="un5" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="9" y="21" width="30" height="21" rx="6"/><path class="sk" d="M16 21v-6a8 8 0 0 1 15-3.8"/><circle cx="24" cy="31" r="3"/></svg></div><h2>Hadi, artık çözebilirsin</h2><p>${esc(R.konu)} bitti. ${n?`Defterinde bu konudan ${n} yanlış sorun vardı.`:''} ${R.q.length?`Denemelerde bu konudan ${R.q.map(e=>`${esc(e.a)}: ${qTxt(e)}`).slice(0,3).join('; ')} vardı, karneyi açıp tekrar bak.`:''}</p>${n?`<button class="b4" data-sv5="rd">Şimdi çöz</button><button class="b4 alt" data-x5="1">Sonra</button>`:`<button class="b4" data-x5="1">Tamam</button>`}`,'Artık çözebilirsin')}
+/* sırayla çözme */
+function ydAnswer(y,ok){y.r=[...(y.r||[]),ymd(today)].slice(-20);delete y.rd;delete y.rk;delete y.w;
+ if(ok){y.s=(y.s||0)+1;if(y.s>=YDI().length)y.ok=true;else y.due=ymd(add(today,YDI()[y.s]))}else{y.s=0;y.due=ymd(add(today,1))}save();try{xpToast(5)}catch(e){}}
+function svOpen(w){const D5=ydDue();SV5={q:(w==='due'?D5:w==='rd'?D5.filter(y=>y.rd):D5.filter(y=>y.id===w)).map(y=>y.id),i:0,n:0};if(SV5.q.length)svDraw()}
+async function svDraw(){const y=(S.yd||[]).find(z=>z.id===SV5.q[SV5.i]);if(!y){sheet5(`<div class="un5 ok" aria-hidden="true"><svg viewBox="0 0 48 48"><path class="sk" d="M12 25l8 8 16-18"/></svg></div><h2>Hepsi tamam</h2><p>${SV5.n} soru çözdün, ${SV5.n*5} XP kazandın.</p><button class="b4" data-x5="1">Kapat</button>`,'Bitti');render();return}
+ const id=y.id;sheet5(`<div class="wh5"><span class="mu">${SV5.i+1} / ${SV5.q.length}</span><button class="x4" data-x5="1" aria-label="Kapat">×</button></div><h2>${esc(y.k||y.d)}</h2><p>${esc(y.d)} · ${ydDueTxt(y)}</p>${y.m==='f'?'<div class="ph5"><img id="svI" alt="Soru fotoğrafı"></div>':`<div class="bk5"><b>${esc(y.b)}</b><span>Sayfa ${esc(y.p)} · ${esc(y.n)}. soru</span></div>`}${y.x?`<p class="nt5">Geçen sefer: ${esc(y.x)}</p>`:''}<div class="bb5"><button class="b4" data-an5="1">Doğru çözdüm</button><button class="b4 alt" data-an5="0">Yine yanlış</button></div><button class="more5" data-ygm="${esc(id)}">Takıldım, Hoca'ya sor</button>`,'Soruyu çöz');
+ if(y.m==='f'){const d=await phGet(id),im=$('svI');if(im&&SV5.q[SV5.i]===id){if(d)im.src=d;else im.parentNode.innerHTML='<span class="mu">Fotoğraf bu cihazda yok, internete bağlanınca gelir.</span>'}}}
+/* konu önerileri */
+function ydNextBlk(d,k){const p=tlAll().find(x=>tkSame(d,k,x.b[1],blkKonu(x.b,x.wi)));if(p)return ymd(today);
+ for(let n=0;n<=150;n++){const dt=add(today,n),x=idxOf(dt);if(!x)continue;const B=DB(x[0],x[1]);for(let j=0;j<B.length;j++)if(!S.done[dk(x[0],x[1],j)]&&blkType(B[j],x[0])!=='Tekrar'&&tkSame(d,k,B[j][1],blkKonu(B[j],x[0])))return ymd(dt)}return ''}
+function ydChips(d){d=d||'Matematik';if(!(CUSTOM||S.me))return '';const g=d==='Geometri'?'m':tkSub(d),L=[];for(let n=-14;n<=7&&L.length<30;n++){const x=idxOf(add(today,n));if(!x)continue;DB(x[0],x[1]).forEach(b=>{if(/Tekrar|Deneme/.test(blkType(b,x[0])))return;let k=blkKonu(b,x[0]);if(tkSubB(b[1],k)!==g)return;k=k.replace(/^\d+\. sınıf · /,'').replace(/^(\d+|TYT|AYT) [^:]{3,12}: /,'').slice(0,50);if(k&&!/^\d+ /.test(k)&&!L.includes(k))L.push(k)})}
+ return L.slice(-6).reverse().map(k=>`<button type="button" data-kc5="${esc(k)}">${esc(k)}</button>`).join('')}
+function ydChipR(){const c=$('ydC'),d=$('ydD');if(c&&d)c.innerHTML=ydChips(d.value)}
+document.addEventListener('change',e=>{if(e.target.id==='ydD')ydChipR()});
+/* eklenebilir kutular */
+function WG5(){return [['cnt','Geri sayım','Tarih gir, kaç gün kaldığını göstersin'],['week','Haftanın ritmi','Gün gün kaç dakika çalıştın'],['subj','Ders dağılımı','Bu hafta hangi derse ne kadar'],['tom','Yarın','Yarının blokları'],['net','Son deneme','Netin ve önceki denemeye göre fark'],['weak','En çok kaçırdıkların','Denemelerde net kaybettiren konular'],['heat','Son 5 hafta','Çalıştığın günler'],['note','Not defteri','Aklında kalmasın, buraya yaz'],['tip','Günün tavsiyesi','Her gün kısa bir çalışma ipucu']]}
+function wgList(){const w=S.ui&&S.ui.wg;return Array.isArray(w)?w:['cnt','week','subj','tom']}
+function wgSet(L){S.ui={...(S.ui||{}),wg:L};save();vToday()}
+function minOn(ds){let m=0;for(const k in S.done){const t=doneDay(k);if(t&&ymd(t)===ds){const[w,d,j]=k.split('|').map(Number),b=DX(w,d,j);if(b)m+=b[3]}}return m}
+/* geri sayım: kullanıcının girdiği her tarih "Sınavlar" kutusu gibi kaç gün kaldığını gösterir */
+var cdOpen=false;
+function cdL(){return (S.ev||[]).filter(e=>pd(e.t)>=today).sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0)}
+function cdDate(e){const d=pd(e.t);return `${d.getDate()} ${V4M()[d.getMonth()]}${d.getFullYear()!==today.getFullYear()?' '+d.getFullYear():''}`}
+function cdBody(){const L=cdL(),op=cdOpen||!L.length;
+ return `${L.length?`<div class="cd5">${L.map(e=>{const n=v4evDays(e);return `<div><span class="lb">${esc(e.a)}</span><b>${n?n:'Bugün'}</b><small>${n?'gün kaldı · ':''}${cdDate(e)}</small><button class="x4 sm" data-cx5="${esc(e.id)}" aria-label="${esc(e.a)} tarihini sil">×</button></div>`}).join('')}</div>`:''}
+ ${op?`<div class="cf5"><input id="cdA" maxlength="30" placeholder="Adı, ör. YKS" aria-label="Adı"><input id="cdD" type="date" min="${ymd(today)}" aria-label="Tarih"><p class="lerr" id="cdM" role="alert" hidden></p><button class="b4" data-cs5="1">Ekle</button>${L.length?'<button class="b4 alt" data-cs5="0">Vazgeç</button>':''}</div>`:'<button class="more5" data-cs5="open">Yeni tarih ekle</button>'}`}
+function cdSave(){const a=$('cdA').value.trim(),t=$('cdD').value,m=$('cdM'),er=x=>{m.textContent=x;m.hidden=false};if(!a){er('Bir ad yaz.');$('cdA').focus();return}if(!isD(t)){er('Tarihi seç.');return}if(pd(t)<today){er('Bu tarih geçmiş, ileri bir tarih seç.');return}
+ let E=S.ev||[];if(E.length>=30)E=E.filter(x=>pd(x.t)>=today);if(E.length>=30){er('En fazla 30 tarih olabilir, birini sil.');return}
+ S.ev=[...E,{id:Math.random().toString(36).slice(2,10),t,a:a.slice(0,30)}];cdOpen=false;save();vToday()}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='cdA'){e.preventDefault();cdSave()}});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-cs5],[data-cx5]');if(!t)return;
+ if(t.dataset.cx5){const o=(S.ev||[]).find(x=>x.id===t.dataset.cx5);if(!o)return;S.ev=S.ev.filter(x=>x!==o);save();vToday();utoast('Tarih silindi','Geri al',()=>{S.ev=[...(S.ev||[]),o];save();render()});return}
+ if(t.dataset.cs5==='1'){cdSave();return}cdOpen=t.dataset.cs5==='open';vToday();if(cdOpen){const i=$('cdA');if(i)i.focus()}});
+function wgBody(id){if(id==='cnt')return cdBody();const has=(CUSTOM||S.me)&&W[curW],need='<p class="mu">Programını yükleyince dolacak.</p>';
+ if(id==='week'){if(!has)return need;const ws=pd(W[curW].s),r=DN.map((n,d)=>({n,d,p:DB(curW,d).reduce((a,b)=>a+b[3],0),m:minOn(ymd(add(ws,d)))})),mx=Math.max(60,...r.map(x=>Math.max(x.p,x.m))),t=r.reduce((a,x)=>a+x.m,0),sr=streak();
+  return `<div class="wk5">${r.map(x=>`<div class="${x.d===curD?'td':''}" title="${x.m} / ${x.p} dk"><span class="br5"><i style="height:${Math.round(x.p/mx*100)}%"></i><u style="height:${Math.round(x.m/mx*100)}%"></u></span><small>${x.n}</small></div>`).join('')}</div><p class="mu">${t?`Bu hafta ${Math.floor(t/60)?Math.floor(t/60)+' sa ':''}${t%60?t%60+' dk':''} çalıştın.`:'Gri plan, renkli çalıştığın süre.'}${sr>1?` Serin ${sr} gün.`:''}</p>`}
+ if(id==='subj'){if(!has)return need;const P={};D.forEach((x,d)=>DB(curW,d).forEach((b,j)=>{const g=grp(b[1]),s0=tkSubB(b[1],blkKonu(b,curW)),G=g[1]==='Tekrar'&&s0.length===1?({m:['','Matematik','--mat'],f:['','Fizik','--fiz'],k:['','Kimya','--kim'],b:['','Biyoloji','--bio'],t:['','Türkçe','--tr']}[s0]||g):g,e=P[G[1]]=P[G[1]]||{n:G[1],c:G[2],p:0,m:0};e.p+=b[3];if(S.done[dk(curW,d,j)])e.m+=b[3]}));
+  return `<div class="sj5">${Object.values(P).sort((a,b)=>b.p-a.p).slice(0,6).map(e=>`<div><span>${esc(e.n)}</span><s><i style="width:${Math.round(e.m/e.p*100)}%;background:var(${e.c})"></i></s><em>${e.m} / ${e.p} dk</em></div>`).join('')}</div>`}
+ if(id==='tom'){if(!has)return need;const x=idxOf(add(today,1)),B=x?DB(x[0],x[1]):[];return B.length?`<div class="tm5">${B.map(b=>`<div style="--c:${v4col(b[1])}"><i></i><span><b>${esc(blkKonu(b,x[0]))}</b><small>${esc(b[1])}</small></span><em>${b[3]} dk</em></div>`).join('')}</div>`:'<p class="mu">Yarın boş gün. Dinlenmek de planın parçası.</p>'}
+ if(id==='net'){const N=[...(S.me?SEED:[]).filter(x=>!S.hide.includes(x.id)),...S.nets].filter(x=>(x.k||'tyt')==='tyt').sort((a,b)=>a.t<b.t?-1:1),l=N[N.length-1],p=N[N.length-2];if(!l)return '<p class="mu">Netler sekmesinden ilk denemeni ekle.</p>';const df=p?tot(l)-tot(p):null;return `<button class="nt55" data-go="netler"><b>${f2(tot(l))}</b><span><small>${esc(l.a)}</small>${df!=null?`<em class="${df<0?'gd':'gu'}">${df>=0?'+':''}${f2(df)} net</em>`:''}</span></button>${N.length>1?spark(N.slice(-8).map(tot),Math.max(40,...N.slice(-8).map(tot))*1.1,'--ac4'):''}`}
+ if(id==='weak'){const m={};Object.values(krWrong()).forEach(e=>{const K=e.d+'|'+e.k;(m[K]=m[K]||{d:e.d,k:e.k,n:0}).n+=e.y+e.b});const L=Object.values(m).sort((a,b)=>b.n-a.n).slice(0,4);return L.length?`<div class="tm5">${L.map(e=>`<button data-wk5="${esc(e.d+': '+e.k)}" style="--c:var(${DC[DK[e.d]]||'--tek'})"><i></i><span><b>${esc(e.k)}</b><small>${esc(e.d)}</small></span><em>${e.n} soru</em></button>`).join('')}</div>`:'<p class="mu">Netler sekmesinden konu karnesi yükleyince dolacak.</p>'}
+ if(id==='heat'){const a=new Set(actDays()),m0=monOf(today);return `<div class="ht5">${DN.map(n=>`<small>${n}</small>`).join('')}${Array.from({length:35},(_,i)=>{const d=add(m0,i-28),x=ymd(d),q=a.has(dnum(d)),f=d>today;return `<i class="${q?'on':''} ${f?'fu':''} ${x===ymd(today)?'td':''}" title="${d.getDate()} ${M[d.getMonth()]}"></i>`}).join('')}</div><p class="mu">En uzun serin ${bestStreak()} gün.</p>`}
+ if(id==='note')return `<textarea id="nt5" maxlength="2000" rows="4" placeholder="Hocaya sorulacaklar, formüller, yarın yapılacaklar…" aria-label="Not defteri">${esc(S.note||'')}</textarea>`;
+ if(id==='tip')return `<p class="tp5">${esc(T[DI%T.length])}</p>`;return ''}
+function wgHTML(){const L=wgList(),G=WG5();return L.map((id,i)=>{const g=G.find(x=>x[0]===id);if(!g)return '';return `<div class="k4 sp2 wg5 o9" data-w5="${id}" style="--k:${c4('ev')}"><div class="wh5"><span class="lb">${g[1]}</span>${wgEd?`<span class="we5"><button data-wm5="${id}|-1" aria-label="${g[1]} yukarı" ${i?'':'disabled'}>↑</button><button data-wm5="${id}|1" aria-label="${g[1]} aşağı" ${i<L.length-1?'':'disabled'}>↓</button><button data-wm5="${id}|x" aria-label="${g[1]} kaldır">×</button></span>`:''}</div>${wgBody(id)}</div>`}).join('')+`<div class="wa5 sp2 o9"><button data-m5="add">Kutu ekle</button>${L.length?`<button data-m5="ed">${wgEd?'Bitti':'Düzenle'}</button>`:''}</div>`}
+/* geniş ekranda kutular hep kısa kalan sütuna gider, hiçbir taraf boş kalmaz */
+function wgFlow(){const c=document.querySelectorAll('#v-program .gc5');if(c.length<2||$('v-program').hidden||!matchMedia('(min-width:760px)').matches)return;const L=[...document.querySelectorAll('#v-program .wg5,#v-program .wa5')],O=wgList(),ix=e=>e.dataset.w5?O.indexOf(e.dataset.w5):99;L.sort((a,b)=>ix(a)-ix(b));L.forEach(e=>e.remove());const h=x=>{const l=x.lastElementChild;return l?l.getBoundingClientRect().bottom:0};L.forEach(e=>(h(c[0])<=h(c[1])+40?c[0]:c[1]).appendChild(e))}
+['DOMContentLoaded','load'].forEach(n=>addEventListener(n,()=>{if(view==='program')wgFlow()}));
+addEventListener('resize',()=>{clearTimeout(wgFlow.t);wgFlow.t=setTimeout(()=>{if(view==='program')wgFlow()},120)});
+function wgSheet(){const L=wgList();sheet5(`<div class="wh5"><h2>Kutular</h2><button class="x4" data-x5="1" aria-label="Kapat">×</button></div><div class="wp5">${WG5().map(([id,n,d])=>`<button data-wt5="${id}" aria-pressed="${L.includes(id)}"><span><b>${n}</b><small>${d}</small></span><i></i></button>`).join('')}</div>`,'Kutu ekle')}
+function utoast(t,bt,cb){document.querySelectorAll('.ut5').forEach(x=>x.remove());const e=document.createElement('div');e.className='ut5';e.setAttribute('role','status');e.innerHTML=`<span>${t}</span><button>${bt}</button>`;e.querySelector('button').onclick=()=>{e.remove();cb()};document.body.appendChild(e);setTimeout(()=>e.remove(),6000)}
+document.addEventListener('input',e=>{if(e.target.id==='nt5'){S.note=e.target.value.slice(0,2000);save()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sh5')){e.stopImmediatePropagation();sheetX()}},true);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-sk5],[data-m5],[data-sv5],[data-an5],[data-x5],[data-rq5],[data-wm5],[data-wt5],[data-kc5],[data-wk5]');if(!t)return;const q=t.dataset;
+ if(q.sk5){const k=q.sk5;(S.sk=S.sk||{})[k]=true;save();vToday();utoast('Telafiden çıkarıldı','Geri al',()=>{delete S.sk[k];save();render()});return}
+ if(q.m5==='tl'){tlMore=true;vToday();return}
+ if(q.m5==='ed'){wgEd=!wgEd;vToday();return}
+ if(q.m5==='add'){wgSheet();return}
+ if(q.sv5){svOpen(q.sv5);return}
+ if(q.an5){const y=(S.yd||[]).find(z=>z.id===SV5.q[SV5.i]);if(y){ydAnswer(y,q.an5==='1');SV5.n++}SV5.i++;svDraw();return}
+ if(q.x5){sheetX();if(SV5.n)render();SV5.n=0;return}
+ if(q.rq5){const id=q.rq5,o=S.rt[id];S.rt[id]=['ok',ymd(today),''];save();vToday();utoast('Çözüldü olarak işaretlendi','Geri al',()=>{S.rt[id]=o;save();render()});return}
+ if(q.wm5){const[id,m]=q.wm5.split('|'),L=[...wgList()],i=L.indexOf(id);if(i<0)return;if(m==='x')L.splice(i,1);else{const j=i+(+m);if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]]}wgSet(L);return}
+ if(q.wt5){const L=[...wgList()],i=L.indexOf(q.wt5);if(i<0)L.push(q.wt5);else L.splice(i,1);wgSet(L);t.setAttribute('aria-pressed',i<0);return}
+ if(q.kc5){const i=$('ydK');if(i)i.value=q.kc5;return}
+ if(q.wk5){aiOpen({text:`${q.wk5} konusunda denemelerde yanlışım var. Kısaca anlatıp bir kontrol sorusu sorar mısın?`})}});
+/* sayılar ve çubuklar eski değerden yenisine aksın */
+var fl5={x:0,p:0,o:null};
+function flow5(x,p,ro,C){const n=document.querySelector('.xp4 .nm5'),b=document.querySelector('.xp4 .bar i'),r=document.querySelector('.rg4 .t1');const a={...fl5};fl5={x,p,o:ro};if(RM)return;
+ if(b&&a.p!==p){b.style.width=a.p+'%';void b.offsetWidth;b.style.width=p+'%'}
+ if(r&&a.o!==ro){r.style.strokeDashoffset=a.o==null?C:a.o;void r.getBoundingClientRect();r.style.strokeDashoffset=ro}
+ if(n&&a.x!==x){const t0=performance.now(),f=()=>{if(!n.isConnected)return;const k=Math.min(1,(performance.now()-t0)/650),e=1-Math.pow(1-k,3);n.textContent=nf(a.x+(x-a.x)*e);if(k<1)requestAnimationFrame(f)};f();setTimeout(()=>{if(n.isConnected)n.textContent=nf(x)},800)}}
+
 /* ===== LUMIO v4: B ana sayfa, C odak modu, A listeler ===== */
 try{GRP.push(['Bio','Biyoloji','--bio','B'],['Sosyal','Sosyal','--tek','S'])}catch(e){}
-var v4sub='hafta',v4evOpen=false,fxOpen=false,fxB=-1;
+var v4sub='hafta',v4evOpen=false,fxOpen=false,fxK='';
 function V4M(){return ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık']}
 function v4date(){const d=today;return `${DL[(d.getDay()+6)%7]}, ${d.getDate()} ${V4M()[d.getMonth()]}`}
-function v4first(){const n=(typeof dispName==='function'?dispName():'')||'';return n.trim().split(/\s+/)[0]||''}
+function v4first(){let n='';try{n=dispName()||''}catch(e){n=(S.pr&&S.pr.ad)||''}return n.trim().split(/\s+/)[0]||''}
 function v4head(){let h=$('h4');if(!h){h=document.createElement('div');h.id='h4';const m=document.querySelector('main');if(!m)return;m.insertBefore(h,m.firstChild)}
  const T={yol:'Plan',mufredat:'Plan',defter:'Yanlış defteri',netler:'Netler',sezon:'Sıralama',hesap:'Hesap'},n=v4first();
  const big=view==='program'?(n?`Merhaba ${esc(n)}`:'Bugün'):(T[view]||'LUMIO');
@@ -1425,24 +1541,22 @@ function v4col(d){return 'var('+grp(d)[2]+')'}
 function v4blocks(){return (CUSTOM||S.me)&&W[curW]?DB(curW,curD):[]}
 function v4nextEv(){const t0=new Date(today.getFullYear(),today.getMonth(),today.getDate());let L=[];try{L=evAll()}catch(e){}const up=L.filter(e=>pd(e.t)>=t0);const ex=up.find(e=>e.k==='ex');return ex||up[0]||null}
 function v4evDays(e){const t0=new Date(today.getFullYear(),today.getMonth(),today.getDate());return Math.round((pd(e.t)-t0)/864e5)}
-function vToday(){const has=(CUSTOM||S.me)&&W[curW];
- const x=xpWeek(curW),G=xpGoal(curW)||1,p=Math.min(100,Math.round(x/G*100)),dl=7-((today.getDay()+6)%7);let g=null;try{g=game()}catch(e){}
- const bl=has?DB(curW,curD):[],w=W[curW],done=bl.filter((_,b)=>S.done[dk(curW,curD,b)]).length,mins=bl.reduce((a,b)=>a+b[3],0),dm=bl.reduce((a,b,i)=>a+(S.done[dk(curW,curD,i)]?b[3]:0),0);
- const nx=bl.findIndex((_,b)=>!S.done[dk(curW,curD,b)]),R=30,C=2*Math.PI*R,ro=bl.length?C*(1-done/bl.length):C;
- const due=(typeof ydDue==='function'?ydDue().length:0),ev=v4nextEv();
- const xpT=`<a class="k4 xp4 sp2" href="#sezon" data-go="sezon" style="--k:${c4('xp')}"><div class="r"><span>Bu hafta</span><span>${dl} gün kaldı</span></div><div class="big">${nf(x)}<span> / ${nf(G)} XP</span></div><div class="bar"><i style="width:${p}%"></i></div><div class="r f"><span>${g?`Seviye ${g.L}`:''}</span><span>Sıralama ›</span></div></a>`;
- let nxT,ringT;
- if(!has){nxT=`<a class="k4 sp2 emp4" href="#yol" data-go="yol" data-sub="yol"><span class="lb">Program</span><b>Programını yükle</b><span class="mu">Plan › Yol haritası'ndan programını ekle, bloklar burada çıksın.</span></a>`;ringT=''}
- else if(!bl.length){nxT=`<div class="k4 sp2"><span class="lb">Bugün</span><b>Boş gün</b><span class="mu">Dinlen ya da yanlış defterindeki soruları tekrar et.</span></div>`;ringT=''}
- else{const b=nx>=0?bl[nx]:null,run=b&&tm.b===nx;
-  nxT=b?`<button class="k4 nx4" data-fx="${nx}" style="--k:${c4('nx')}"><span class="lb">Sıradaki · ${esc(b[0])}</span><span><b>${esc(b[1])}</b><span class="mu cl2">${esc(v4split(v4task(b,w,curW))[0])}</span></span><span class="ty4 nt">${v4type(v4task(b,w,curW),b[1])}</span><span class="tm">${run?mm(tm.left):b[3]+':00'}</span></button>`
-   :`<div class="k4"><span class="lb">Sıradaki</span><b>Bugün bitti</b><span class="mu">Helal olsun. Yarın görüşürüz.</span></div>`;
-  ringT=`<div class="k4 rg4" style="--k:${c4('rg')}"><span class="lb">Bugün</span><div class="ring4"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="${R}" class="t0"/><circle cx="36" cy="36" r="${R}" class="t1" stroke-dasharray="${C}" stroke-dashoffset="${ro}"/></svg><b>${done}/${bl.length}</b></div><span class="mu">${dm} / ${mins} dk</span></div>`}
- const ydT=`<a class="k4 yd4" href="#defter" data-go="defter" style="--k:${c4('yd')}"><span class="lb">Yanlış defteri</span><b class="n">${due}</b><span class="mu">${due?'soru bugün tekrar':'bugün tekrar yok'}</span></a>`;
- const evT=ev?`<button class="k4 ev4t" data-v4ev="1" style="--k:${c4('ev')}"><span class="lb">${esc(ev.a)}</span><b class="n">${v4evDays(ev)}</b><span class="mu">${v4evDays(ev)===0?'bugün':'gün kaldı'}</span></button>`:`<button class="k4 ev4t" data-v4ev="1" style="--k:${c4('ev')}"><span class="lb">Sınavlar</span><b>＋</b><span class="mu">Sınav tarihi ekle</span></button>`;
- const list=bl.length?`<div class="k4 sp2 ls4">${bl.map((b,i)=>v4row(b,i,!!S.done[dk(curW,curD,i)],w,curW,'data-tb',true)).join('')}</div>`:'';
+function fxItems(){const w=W[curW];return [...v4blocks().map((b,j)=>({k:dk(curW,curD,j),b,wi:curW,late:false})),...tlPick().show]}
+function vToday(){const has=(CUSTOM||S.me)&&W[curW],x=xpWeek(curW),G=xpGoal(curW)||1,p=Math.min(100,Math.round(x/G*100)),dl=7-((today.getDay()+6)%7);let g=null;try{g=game()}catch(e){}
+ const bl=v4blocks(),w=W[curW],done=bl.filter((_,b)=>S.done[dk(curW,curD,b)]).length,mins=bl.reduce((a,b)=>a+b[3],0),dm=bl.reduce((a,b,i)=>a+(S.done[dk(curW,curD,i)]?b[3]:0),0);
+ const R=30,C=2*Math.PI*R,ro=bl.length?C*(1-done/bl.length):C,due=ydDue().length,ev=v4nextEv(),nx=has?fxItems().find(i=>!S.done[i.k]):null;
+ const xpT=`<a class="k4 xp4 sp2 o1" href="#sezon" data-go="sezon" style="--k:${c4('xp')}"><div class="r"><span>Bu hafta</span><span>${dl===1?'son gün':dl+' gün kaldı'}</span></div><div class="big"><span class="nm5">${nf(x)}</span><span> / ${nf(G)} XP</span></div><div class="bar"><i style="width:${p}%"></i></div><div class="r f"><span>${x>=G&&has?'Haftalık hedef tamam':g?`Seviye ${g.L}`:''}</span><span>Sıralama ›</span></div></a>`;
+ let nxT,ringT='';
+ if(!has)nxT=`<a class="k4 sp2 emp4 o2" href="#yol" data-go="yol" data-sub="yol"><span class="lb">Program</span><b>Programını yükle</b><span class="mu">Hazır programını yükle ya da yapay zekâya hazırlat. Bloklar burada çıkar.</span></a>`;
+ else{nxT=nx?`<button class="k4 nx4 o2 ${bl.length?'':'sp2'}" data-fo="${nx.k}" style="--k:${c4('nx')}"><span class="lb">${nx.late?'Telafi · '+nx.ago:'Sıradaki · '+esc(nx.b[0])}</span><span><b>${esc(nx.b[1])}</b><span class="mu cl2">${esc(blkKonu(nx.b,nx.wi))}</span></span><span class="tm"><span class="${tm.k===nx.k?'clk5':''}">${tm.k===nx.k?mm(tm.left):nx.b[3]+':00'}</span><i class="pl5" aria-hidden="true"><svg viewBox="0 0 24 24">${tm.k===nx.k&&tm.run?'<path d="M8 6v12M16 6v12"/>':'<path class="f" d="M8 5.5v13l11-6.5z"/>'}</svg></i></span></button>`
+   :`<div class="k4 o2 ${bl.length?'':'sp2'}"><span class="lb">Bugün</span><b>${bl.length?'Bugün bitti':'Boş gün'}</b><span class="mu">${bl.length?'Hepsini yaptın. Yarın görüşürüz.':'Dinlen, yarın devam.'}</span></div>`;
+  if(bl.length)ringT=`<div class="k4 rg4 o3" style="--k:${c4('rg')}"><span class="lb">Bugün</span><div class="ring4"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="${R}" class="t0"/><circle cx="36" cy="36" r="${R}" class="t1" stroke-dasharray="${C}" style="stroke-dashoffset:${ro}"/></svg><b>${done}/${bl.length}</b></div><span class="mu">${dm} / ${mins} dk</span></div>`}
+ const ydT=`<a class="k4 yd4 o7" href="#defter" data-go="defter" style="--k:${c4('yd')}"><span class="lb">Yanlış defteri</span><b class="n">${due}</b><span class="mu">${due?'soru bugün tekrar':'bugün tekrar yok'}</span></a>`;
+ const evT=ev?`<button class="k4 ev4t o7" data-v4ev="1" style="--k:${c4('ev')}"><span class="lb">${esc(ev.a)}</span><b class="n">${v4evDays(ev)}</b><span class="mu">${v4evDays(ev)===0?'bugün':'gün kaldı'}</span></button>`:`<button class="k4 ev4t o7" data-v4ev="1" style="--k:${c4('ev')}"><span class="lb">Sınavlar</span><b>＋</b><span class="mu">Sınav tarihi ekle</span></button>`;
+ const list=bl.length?`<div class="k4 sp2 ls4 o5">${bl.map((b,i)=>v4row(b,i,!!S.done[dk(curW,curD,i)],w,curW,'data-tb',true,{k:dk(curW,curD,i)})).join('')}</div>`:'';
  const strip=(typeof ndStrip==='function'?ndStrip():'')||'';
- $('v-program').innerHTML=`${strip?`<div class="nd4">${strip}</div>`:''}<div class="g4">${xpT}${nxT}${ringT}${ydT}${evT}${list}</div>${v4evOpen?v4evCard():''}`}
+ $('v-program').innerHTML=`${strip?`<div class="nd4">${strip}</div>`:''}<div class="g4"><div class="gc5">${xpT}${has?'':nxT}<div class="g25">${ydT}${evT}</div>${v4evOpen?v4evCard():''}${rdCard()}${has?wgHTML():''}</div><div class="gc5">${has?`<div class="g25">${nxT}${ringT}</div>`:''}${list}${has?tlCard():wgHTML()}</div></div>`;
+ wgFlow();document.querySelectorAll('#v-program .k4').forEach((e,i)=>e.style.setProperty('--i',i));flow5(x,p,ro,C)}
 function v4evCard(){let L=[];try{L=evAll()}catch(e){}const t0=new Date(today.getFullYear(),today.getMonth(),today.getDate());L=L.filter(e=>pd(e.t)>=t0).slice(0,8);
  return `<div class="c4 ev4" id="ev4"><div class="c4h"><h2>Önemli tarihler</h2><button class="x4" data-v4ev="0" aria-label="Kapat">×</button></div>${L.map(e=>`<div class="rw4"><span class="dot4 ${e.k==='ex'?'ex':''}"></span><span class="t">${esc(e.a)}</span><span class="m">${v4evDays(e)} gün</span>${e.id?`<button class="x4 sm" data-evx="${esc(e.id)}" aria-label="${esc(e.a)} sil">×</button>`:''}</div>`).join('')}
  <div class="f4"><input id="ev4a" maxlength="30" placeholder="Sınav adı, ör. Matematik yazılısı" aria-label="Sınav adı"><input id="ev4t" type="date" aria-label="Tarih"><button class="b4" id="ev4ok">Ekle</button></div></div>`}
@@ -1450,8 +1564,8 @@ function v4evCard(){let L=[];try{L=evAll()}catch(e){}const t0=new Date(today.get
 /* görev ayrıştırma: konu + yöntem + tür */
 function v4split(t){t=String(t||'');let i=t.lastIndexOf(': ');if(i>=0&&i<4)i=-1;let k=i>0?t.slice(0,i):t,m=i>0?t.slice(i+2):'';const j=k.indexOf(' · ');if(j>0&&j<16&&!/^DENEME/.test(k))k=k.slice(j+3);k=k.replace(/^(9|10): /,'$1. sınıf · ');return [k,m]}
 function v4type(t,d){t=String(t||'')+' '+(d||'');if(/denemede \d+ yanlış/.test(t))return 'Deneme telafisi';if(/DENEME/.test(t))return 'Deneme';if(/Defter|tekrar|Tekrar/.test(t)&&!/video|konu kısmı/.test(t))return 'Tekrar';if(/video|konu kısmı|Video/.test(t))return 'Video + soru';if(/paragraf|Paragraf/.test(t))return 'Paragraf';return 'Soru'}
-function v4row(b,i,on,w,wi,attr,fx){const t=v4task(b,w,wi),[k,m]=v4split(t),ty=v4type(t,b[1]),vd=v4vid(b,t);
- return `<div class="li4 ${on?'on':''}" style="--c:${v4col(b[1])}"><button class="ck4" ${attr}="${i}" aria-pressed="${on}" aria-label="${esc(b[1])} ${on?'bitti, geri al':'bitti olarak işaretle'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>${fx?`<button class="lt4" data-fx="${i}">`:'<div class="lt4">'}<small class="sb4"><em>${esc(b[1])}</em><span class="ty4">${ty}</span></small><b>${esc(k)}</b>${m?`<span>${esc(m)}</span>`:''}${fx?'</button>':'</div>'}${vd?(vd.u?`<a class="vd4" href="${vd.u}" target="_blank" rel="noopener">`:'<span class="vd4">')+`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>${esc(vd.l)}</span>`+(vd.u?'</a>':'</span>'):''}<span class="dm4">${b[3]} dk<br><em>+${b[3]}</em></span></div>`}
+function v4row(b,i,on,w,wi,attr,fx,tl){const t=v4task(b,w,wi),[k,m]=v4split(t),ty=v4type(t,b[1]),vd=v4vid(b,t),K=tl?tl.k:'';
+ return `<div class="li4 ${on?'on':''} ${tl&&tl.late?'late':''}" data-k="${K}" style="--c:${v4col(b[1])}"><button class="ck4" ${attr}="${i}" aria-pressed="${on}" aria-label="${esc(b[1])} ${on?'bitti, geri al':'bitti olarak işaretle'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>${fx?`<button class="lt4" data-fo="${K}">`:'<div class="lt4">'}<small class="sb4"><em>${esc(b[1])}</em><span class="ty4">${ty}</span>${tl&&tl.late?`<span class="ago5">${tl.ago}</span>`:''}</small><b>${esc(k)}</b>${m?`<span>${esc(m)}</span>`:''}${fx?'</button>':'</div>'}${vd?(vd.u?`<a class="vd4" href="${vd.u}" target="_blank" rel="noopener">`:'<span class="vd4">')+`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>${esc(vd.l)}</span>`+(vd.u?'</a>':'</span>'):''}<span class="dm4">${b[3]} dk<br><em>+${b[3]}</em>${tl&&tl.late&&!on?`<br><button class="sk5" data-sk5="${K}" aria-label="${esc(k)} telafisini geç">Geç</button>`:''}</span></div>`}
 /* Gemini */
 function gemIcon(){return '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gm4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cc4ff"/><stop offset=".55" stop-color="#8a7dff"/><stop offset="1" stop-color="#d86bff"/></linearGradient></defs><path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z" fill="url(#gm4)"/></svg>'}
 
@@ -1461,7 +1575,7 @@ function gemIcon(){return '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><li
 var AI4={open:false,msgs:[],busy:false,img:null,chat:null,model:null,err:'',v:0};
 function ai4Weak(){const agg={};try{[...(S.me&&typeof KR0!=='undefined'?KR0:[]).filter(x=>!S.hide.includes(x.id)),...(S.kr||[])].forEach(r=>(r.q||[]).forEach(([d,k,st])=>{if(st==='d')return;const K=d+': '+String(k).replace(/…$/,'');agg[K]=(agg[K]||0)+1}))}catch(e){}return Object.entries(agg).sort((a,b)=>b[1]-a[1]).slice(0,12).map(([k,n])=>`${k} (${n})`).join('; ')}
 function ai4Sys(){const w=W[curW],ko=w&&w.k?Object.values(w.k).filter(v=>v&&!/boş|DENEME/i.test(v)).slice(0,16).join('; '):'',ad=(S.un||'')+'';
- return `Sen LUMIO Hoca'sın: Türkiye'de fen lisesi 11. sınıf, Maarif Modeli müfredatıyla okuyan ve YKS 2028'e sayısal hazırlanan bir öğrencinin özel öğretmenisin. Gemini tabanlı çalışıyorsun.
+ return `Sen LUMIO Hoca'sın: Türkiye'de ${(S.pr&&S.pr.sinif)==='Mezun'?'mezun':((S.pr&&S.pr.sinif)||'11')+'. sınıf'}, Maarif Modeli müfredatıyla okuyan ve YKS'ye ${((S.pr&&S.pr.alan)||'Sayısal').toLocaleLowerCase('tr')} hazırlanan bir öğrencinin özel öğretmenisin.
 Kurallar:
 - Her zaman Türkçe, samimi ama net konuş. Kısa tut: telefonda okunuyor. Gereksiz giriş cümlesi yok.
 - Maarif Modeli 9, 10 ve 11. sınıf müfredatına ve YKS (TYT, AYT) kapsamına uy. Ünite ve kazanım adlarını MEB'in kullandığı şekilde söyle. Müfredat dışı ileri yöntemleri gerekmedikçe kullanma; kullanırsan belirt.
@@ -1471,25 +1585,37 @@ Kurallar:
 - Fotoğraf okunmuyorsa tahmin etme; net fotoğraf iste.
 - Ders dışı konularda kısa cevap verip derse yönlendir.
 Öğrenci hakkında: ${ad?`kullanıcı adı ${ad}; `:''}haftalık çalışma programı var. Bu haftanın konuları: ${ko||'bilinmiyor'}. Denemelerde en çok yanlış/boş yaptığı konular (sayı): ${ai4Weak()||'veri yok'}. Bu konularda açıklamayı biraz daha temelden yap.`}
-var AI4MODELS=['gemini-4-hydrogen','gemini-2.5-flash','gemini-flash-latest'];
+var AI4MODELS=['gemini-4-hydrogen','gemini-3.8-flash','gemini-3.5-flash-lite'];
 async function ai4Lib(){if(AI4.lib)return AI4.lib;let last;for(const v of ['12.17.0','12.6.0']){try{const B='https://www.gstatic.com/firebasejs/'+v+'/';const [A,G]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-ai.js')]);
- const app=A.initializeApp(window.LUMIO_FB,'lumio-ai');if(window.LUMIO_RC){try{const C=await import(B+'firebase-app-check.js');C.initializeAppCheck(app,{provider:new C.ReCaptchaV3Provider(window.LUMIO_RC),isTokenAutoRefreshEnabled:true})}catch(e){console.error(e)}}
- AI4.lib={G,ai:G.getAI(app,{backend:new G.GoogleAIBackend()})};return AI4.lib}catch(e){last=e}}throw last||new Error('sdk')}
-function ai4Hist(){return AI4.msgs.filter(m=>!m.err&&m.t).slice(-20).map(m=>({role:m.r==='u'?'user':'model',parts:[{text:m.t}]}))}
+ const app=A.initializeApp(window.LUMIO_FB,'lumio-ai');if(window.LUMIO_RC){try{const C=await import(B+'firebase-app-check.js');C.initializeAppCheck(app,{provider:new C[window.LUMIO_RCV3?'ReCaptchaV3Provider':'ReCaptchaEnterpriseProvider'](window.LUMIO_RC),isTokenAutoRefreshEnabled:true})}catch(e){console.error(e)}}
+ AI4.lib={G,ai:G.getAI(app,{backend:new G.GoogleAIBackend(),useLimitedUseAppCheckTokens:!!window.LUMIO_RC})};return AI4.lib}catch(e){last=e}}throw last||new Error('sdk')}
+function ai4Hist(){return AI4.msgs.filter(m=>!m.err&&!m.h&&m.t).slice(-20).map(m=>({role:m.r==='u'?'user':'model',parts:[{text:m.t}]}))}
 function ai4Chat(i){const{G,ai}=AI4.lib;const model=G.getGenerativeModel(ai,{model:AI4MODELS[i],systemInstruction:ai4Sys()});return model.startChat({history:ai4Hist().slice(0,-1)})}
-function ai4ErrTxt(e){const m=String((e&&(e.message||e.code))||e);if(/app-check|appCheck|AppCheck|attestation/i.test(m))return 'App Check engelledi. Kurulumdaki reCAPTCHA adımını yapman lazım.';if(/api-not-enabled|not enabled|SERVICE_DISABLED|PERMISSION_DENIED|403/i.test(m))return 'Gemini bu projede henüz açık değil. Firebase konsolunda AI Logic kurulumunu yap.';if(/quota|429|RESOURCE_EXHAUSTED/i.test(m))return 'Bugünlük ücretsiz kota doldu ya da çok hızlı soruldu. Biraz sonra tekrar dene.';if(/fetch|network|Failed to/i.test(m)&&!navigator.onLine)return 'İnternet yok.';return 'Gemini cevap veremedi: '+m.slice(0,140)}
+function ai4ErrTxt(e){const m=String((e&&(e.message||e.code))||e);if(!navigator.onLine)return 'İnternet yok. Bağlanınca tekrar dene.';
+ if(/app[- ]?check|attestation/i.test(m))return 'Uygulama içi yapay zekâ kapalı: Google, App Check anahtarı olmayan uygulamaları reddediyor.';
+ if(/are blocked|API_KEY_SERVICE_BLOCKED/i.test(m))return 'Uygulama içi yapay zekâ kapalı: Firebase anahtarının izin listesinde AI Logic yok.';
+ if(/api-not-enabled|not enabled|SERVICE_DISABLED|has not been used|genai config/i.test(m))return 'Uygulama içi yapay zekâ kapalı: Firebase projesinde AI Logic kurulmamış.';
+ if(/PERMISSION_DENIED|403|401|UNAUTHENTICATED/i.test(m))return 'Uygulama içi yapay zekâ kapalı: Google bu projeye izin vermedi.';
+ if(/quota|429|RESOURCE_EXHAUSTED/i.test(m))return 'Ücretsiz kota doldu ya da çok hızlı soruldu. Biraz sonra tekrar dene.';
+ if(/fetch|network|Failed to|import|sdk/i.test(m))return 'Yapay zekâ sunucusuna ulaşılamadı. İnternetini kontrol et.';return 'Yapay zekâ cevap veremedi.'}
+/* uygulama içi kapalıyken: soruyu hazır metinle Gemini'ye taşı */
+function ai4Last(){for(let i=AI4.msgs.length-1;i>=0;i--)if(AI4.msgs[i].r==='u')return AI4.msgs[i];return null}
+function ai4Out(){const m=ai4Last();return ai4Sys()+'\n\nSORUM: '+(m?m.t:'')}
+function ai4File(d){const[h,b]=d.split(','),x=atob(b),a=new Uint8Array(x.length);for(let i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return new File([a],'soru.jpg',{type:(h.match(/:(.*?);/)||[])[1]||'image/jpeg'})}
+function ai4Ext(){const m=ai4Last(),t=ai4Out();if(m&&m.img)try{const f=ai4File(m.img);if(navigator.canShare&&navigator.canShare({files:[f]})){copyText(t);navigator.share({files:[f],text:t}).catch(()=>{});return}}catch(e){}
+ const p=copyText(t);window.open('https://gemini.google.com/app','_blank','noopener');p.then(ok=>ktoast(ok?`<b>Sorun kopyalandı</b><span>Gemini'de kutuya yapıştır${m&&m.img?', fotoğrafı da ekle':''}.</span>`:'<b>Kopyalanamadı</b><span>Metni elle yaz.</span>',!ok))}
 async function ai4Send(text,img){if(AI4.busy)return;text=(text||'').trim();if(!text&&!img)return;if(!text)text='Bu soruyu yanlış yaptım ya da boş bıraktım. Konusunu söyle, çöz, sonra anladım mı diye sor.';
  AI4.msgs.push({r:'u',t:text,img});const bot={r:'m',t:''};AI4.msgs.push(bot);AI4.busy=true;AI4.img=null;ai4Draw(true);
  const parts=[{text}];if(img){const[h,b]=img.split(',');parts.push({inlineData:{mimeType:(h.match(/:(.*?);/)||[])[1]||'image/jpeg',data:b}})}
  try{await ai4Lib();let i=AI4.model==null?0:AI4.model,res;
-  for(;i<AI4MODELS.length;i++){try{AI4.chat=ai4Chat(i);res=await AI4.chat.sendMessageStream(parts);AI4.model=i;break}catch(e){if(/not found|404|NOT_FOUND|unsupported|is not supported/i.test(String(e&&e.message))&&i<AI4MODELS.length-1)continue;throw e}}
+  for(;i<AI4MODELS.length;i++){try{AI4.chat=ai4Chat(i);res=await AI4.chat.sendMessageStream(parts);AI4.model=i;break}catch(e){if(/not found|404|NOT_FOUND|unsupported|is not supported|503|overloaded|UNAVAILABLE|429|RESOURCE_EXHAUSTED/i.test(String(e&&e.message))&&i<AI4MODELS.length-1)continue;throw e}}
   for await(const c of res.stream){try{bot.t+=c.text()}catch(e){}ai4Body()}
   if(!bot.t){const r=await res.response;bot.t=r.text()||'Boş cevap geldi, tekrar dene.'}
- }catch(e){console.error(e);bot.t=ai4ErrTxt(e);bot.err=true}
+ }catch(e){console.warn('LUMIO Hoca:',e);bot.t=ai4ErrTxt(e);bot.err=true;bot.raw=String((e&&e.message)||e).replace(/https?:\/\/\S+/g,'').replace(/AIza\S+/g,'').slice(0,160)}
  AI4.busy=false;ai4Draw(true)}
 function ai4Fmt(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^\s*[-*] /gm,'• ').replace(/\n/g,'<br>')}
 function ai4Body(){const b=$('ai4m');if(!b)return;const near=b.scrollHeight-b.scrollTop-b.clientHeight<120;
- b.innerHTML=AI4.msgs.length?AI4.msgs.map(m=>`<div class="ai4b ${m.r}${m.err?' err':''}">${m.img?`<img src="${m.img}" alt="Gönderilen soru">`:''}${m.t?`<p>${ai4Fmt(m.t)}</p>`:'<p class="ai4dots"><i></i><i></i><i></i></p>'}${m.err?'<button class="ai4help" data-ai="help">Nasıl açarım?</button>':''}</div>`).join('')
+ b.innerHTML=AI4.msgs.length?AI4.msgs.map(m=>`<div class="ai4b ${m.r}${m.err?' err':''}">${m.img?`<img src="${m.img}" alt="Gönderilen soru">`:''}${m.t?`<p>${ai4Fmt(m.t)}</p>`:'<p class="ai4dots"><i></i><i></i><i></i></p>'}${m.err?`<div class="eb5"><button class="ai4help" data-ai="ext">Gemini'de aç</button><button class="ai4help b" data-ai="retry">Tekrar dene</button><button class="ai4help b" data-ai="help">Neden?</button></div><small class="er5">Sorun hazır metin olarak kopyalanır, Gemini'ye yapıştırman yeter.</small>`:''}</div>`).join('')
  :`<div class="ai4e">${gemIcon()}<b>LUMIO Hoca</b><p>Müfredatına göre anlatır, soruyu çözer, anladın mı diye sorar.</p><div class="ai4s"><button data-ai="s1">Bugünkü konumu kısaca anlat</button><button data-ai="s2">Bana bugünkü konumdan 3 soru sor</button><button data-ai="s3">Denemede en çok kaçırdığım konuyu anlat</button><button data-ai="ph">Fotoğraflı soru çözdür</button></div></div>`;
  if(near||AI4.busy)b.scrollTop=b.scrollHeight}
 function ai4Draw(keep){let o=$('ai4');if(!AI4.open){if(o)o.remove();document.body.classList.remove('ai4on');return}
@@ -1499,26 +1625,31 @@ function ai4Draw(keep){let o=$('ai4');if(!AI4.open){if(o)o.remove();document.bod
  const pv=$('ai4p');if(pv)pv.innerHTML=AI4.img?`<div class="ai4pv"><img src="${AI4.img}" alt=""><button data-ai="rmimg" aria-label="Fotoğrafı kaldır">×</button></div>`:'';
  const g=o.querySelector('.ai4g');if(g)g.disabled=AI4.busy;ai4Body()}
 function aiOpen(o){AI4.open=true;if(o&&o.img)AI4.img=o.img;ai4Draw();if(o&&o.send)ai4Send(o.text||'',AI4.img);else if(o&&o.text){const i=$('ai4i');if(i){i.value=o.text;i.focus()}}}
-function ai4Konu(){const bl=v4blocks(),ok=(x,j)=>!/^(Tekrar|Paragraf)$/.test(x[1])&&!/DENEME|boş, yarın/.test(v4task(x,W[curW],curW));let i=bl.findIndex((x,j)=>ok(x,j)&&!S.done[dk(curW,curD,j)]);if(i<0)i=bl.findIndex(ok);const b=bl[i];return b?b[1]+': '+v4split(v4task(b,W[curW],curW))[0]:''}
-function ai4Help(){AI4.msgs.push({r:'m',t:`Uygulama içi Gemini için bir kere şunu yapman lazım:
-1. **console.firebase.google.com** → lumio projesi → sol menüde **AI Logic** (Yapay zeka hizmetleri) → **Başlayın**.
-2. Sağlayıcı olarak **Gemini Developer API**'yi seç (ücretsiz, kart istemez) ve adımları bitir.
-3. Kurulum App Check'i açarsa: **App Check** → Apps → web uygulaması → **reCAPTCHA v3** seç. Anahtarı google.com/recaptcha/admin'den al (alan adı: lumio-11.github.io). Site anahtarını bana at, config.js'e ekleyeyim. Ya da App Check → APIs → AI Logic'i şimdilik "Unenforced" yap.
-Bitince "Yeni" deyip tekrar sor.`});ai4Draw(true)}
+function ai4Konu(){if(fxOpen&&fxK){const[w5,d5,j5]=fxK.split('|').map(Number),b5=DX(w5,d5,j5);if(b5&&W[w5])return b5[1]+': '+blkKonu(b5,w5)}const bl=v4blocks(),ok=(x,j)=>!/^(Tekrar|Paragraf)$/.test(x[1])&&!/DENEME|boş, yarın/.test(v4task(x,W[curW],curW));let i=bl.findIndex((x,j)=>ok(x,j)&&!S.done[dk(curW,curD,j)]);if(i<0)i=bl.findIndex(ok);const b=bl[i];return b?b[1]+': '+v4split(v4task(b,W[curW],curW))[0]:''}
+function ai4Help(){const e=[...AI4.msgs].reverse().find(m=>m.raw);AI4.msgs.push({r:'m',h:1,t:`Google 2 Kasım 2026'dan beri uygulama içi Gemini için **App Check** istiyor. LUMIO'da bu anahtar henüz yok, o yüzden istek reddediliyor.
+
+Açmak için Firebase projesinin sahibi:
+1. **AI Services → AI Logic** kurulumunu bitirir (Gemini Developer API).
+2. **Security → App Check** içinde web uygulamasını reCAPTCHA Enterprise ile kaydeder (alan adı lumio-11.github.io).
+3. Verilen site anahtarını config.js dosyasına **window.LUMIO_RC="anahtar"** olarak ekler.
+
+Google'ın şartlarına göre bu servisi 18 yaşından küçükler kullanamıyor, 18 yaş altının kullanacağı uygulamalara da konulamıyor. O zamana kadar **Gemini'de aç** aynı işi görür.${e?'\n\nHata: '+e.raw:''}`});ai4Draw(true)}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-gem]');if(g){e.preventDefault();if(g.dataset.gem==='ask'){const k=ai4Konu();aiOpen({text:k?`${k} konusunda takıldım. Kısaca anlatır mısın?`:''})}else aiOpen();return}
  const t=e.target.closest('[data-ai]');if(!t)return;const a=t.dataset.ai,k=ai4Konu();
  if(a==='x'){AI4.open=false;ai4Draw();return}
  if(a==='new'){AI4.msgs=[];AI4.chat=null;AI4.img=null;ai4Draw();return}
  if(a==='rmimg'){AI4.img=null;ai4Draw(true);return}
  if(a==='help'){ai4Help();return}
+ if(a==='ext'){ai4Ext();return}
+ if(a==='retry'){const m=ai4Last();if(!m||AI4.busy)return;AI4.msgs=AI4.msgs.slice(0,AI4.msgs.lastIndexOf(m));ai4Send(m.t,m.img);return}
  if(a==='ph'||a==='att'){PK4.menu=true;pk4Draw();return}
  if(a==='cam'){PK4.menu=false;pk4Draw();$('ai4f').click();return}
  if(a==='pick'){PK4.menu=false;PK4.open=true;PK4.src=t.dataset.src||'chat';pk4Draw();return}
  if(a==='pkx'){PK4.menu=false;PK4.open=false;pk4Draw();return}
- if(a==='go'){const i=$('ai4i');const v=i.value;i.value='';ai4Send(v,AI4.img);return}
+ if(a==='go'){if(AI4.busy)return;const i=$('ai4i');const v=i.value;i.value='';i.style.height='';ai4Send(v,AI4.img);return}
  const q={s1:`Bugün çalıştığım konu: ${k||'program konum'}. Müfredata göre kısaca anlat, sonra anladım mı diye bir soru sor.`,s2:`Bugünkü konum: ${k||'program konum'}. Bana YKS tarzı 3 soru sor, tek tek cevaplayayım.`,s3:'Denemelerde en çok kaçırdığım konuyu seç, kısaca anlat ve bir kontrol sorusu sor.'}[a];if(q)ai4Send(q)});
 document.addEventListener('change',async e=>{if(e.target.id!=='ai4f'||!e.target.files[0])return;try{AI4.img=await shrink(e.target.files[0])}catch(er){return}e.target.value='';ai4Draw(true);const i=$('ai4i');if(i)i.focus()});
-document.addEventListener('keydown',e=>{if(e.target.id==='ai4i'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();const v=e.target.value;e.target.value='';ai4Send(v,AI4.img)}});
+document.addEventListener('keydown',e=>{if(e.target.id==='ai4i'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(AI4.busy)return;const v=e.target.value;e.target.value='';e.target.style.height='';ai4Send(v,AI4.img)}});
 document.addEventListener('input',e=>{if(e.target.id==='ai4i'){e.target.style.height='auto';e.target.style.height=Math.min(120,e.target.scrollHeight)+'px'}});
 /* Defter: fotoğraf çek → LUMIO Hoca */
 var gmPh=null;
@@ -1530,7 +1661,7 @@ function gmDefter(){if(view!=='defter')return;const col=document.querySelector('
  col.insertBefore(c,col.children[1]||null)}
 document.addEventListener('change',async e=>{if(e.target.id!=='gmIn'||!e.target.files[0])return;let d;try{d=await shrink(e.target.files[0])}catch(er){ktoast('<b>Fotoğraf açılamadı.</b>',1);return}e.target.value='';aiOpen({img:d,text:gmPrompt(),send:true})});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-ygm]');if(!t)return;
- const y=(S.yd||[]).find(x=>x.id===t.dataset.ygm);if(!y)return;
+ const y=(S.yd||[]).find(x=>x.id===t.dataset.ygm);if(!y)return;sheetX();
  if(y.m==='f')phGet(y.id).then(du=>aiOpen({img:du||null,text:du?gmPrompt(y.d,y.k):`${y.d}${y.k?' · '+y.k:''} sorusunu yanlış yaptım ama fotoğrafı açılmadı. Konuyu kısaca anlat, sonra bir kontrol sorusu sor.`,send:true}));
  else aiOpen({text:`${y.b} kitabı, sayfa ${y.p}, ${y.n}. soru (${y.d}${y.k?', '+y.k:''}). Sorunun fotoğrafını ekleyeceğim; ekleyene kadar konuyu kısaca hatırlat.`})});
 
@@ -1558,39 +1689,39 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-pk]'
 /* Plan › Bu hafta */
 function v4week(){const has=(CUSTOM||S.me)&&W[selW];if(!has){$('v-yol').innerHTML=`<div class="c4"><h2>Program yok</h2><p class="mu">Yol haritası sekmesinden programını yükle.</p><button class="b4" data-sub="yol">Yol haritasına git</button></div>`;return}
  const w=W[selW],bl=DB(selW,selD),ws=pd(w.s);
- const rows=bl.map((b,i)=>v4row(b,i,!!S.done[dk(selW,selD,i)],w,selW,'data-pb',false)).join('');
+ const rows=bl.map((b,i)=>v4row(b,i,!!S.done[dk(selW,selD,i)],w,selW,'data-pb',false,{k:dk(selW,selD,i)})).join('');
  const K=Object.entries(w.k||{}).filter(([a,v])=>!(typeof V3H==='function'&&V3H(a))&&!/^DENEME [234]/.test(v)).map(([a,v])=>[typeof V3R==='function'&&V3R(a)||a,/^DENEME 1/.test(v)?'TYT denemesi (4 bölüm, 165 dk)':v]);
  $('v-yol').innerHTML=`<div class="w4n"><button data-pw="-1" aria-label="Önceki hafta" ${selW<=0?'disabled':''}>‹</button><div><b>${esc(wl(w))}</b><small>${rng(w.s)}${selW===curW?' · bu hafta':''}</small></div><button data-pw="1" aria-label="Sonraki hafta" ${selW>=W.length-1?'disabled':''}>›</button></div>
  <div class="d4">${DN.map((n,d)=>{const dt=add(ws,d),c=DB(selW,d).length,dn=dayDone(selW,d);return `<button data-pd="${d}" aria-pressed="${d===selD}" class="${selW===curW&&d===curD?'now':''}"><span>${n}</span><b>${dt.getDate()}</b><i>${c?Array.from({length:Math.min(c,6)},(_,j)=>`<u class="${j<dn?'on':''}"></u>`).join(''):''}</i></button>`}).join('')}</div>
  <div class="c4 l4">${rows||'<p class="mu" style="padding:14px 0">Bu gün programında blok yok.</p>'}</div>
- ${w.not?`<p class="nt4">${esc(w.not)}</p>`:''}
+ ${typeof w.o==='string'&&w.o?`<p class="nt4">${esc(w.o)}</p>`:''}
  ${K.length?`<div class="c4 l4"><h2>Bu haftanın konuları</h2>${K.map(([a,v])=>`<div class="rw4"><span class="dot4" style="background:${v4col(a)}"></span><span class="t"><small>${esc(a)}</small>${esc(v)}</span></div>`).join('')}</div>`:''}`}
-function vPlan(){if(v4sub==='yol')vYol();else v4week()}
+function vPlan(){if(!CUSTOM&&!S.me)v4sub='yol';if(v4sub==='yol')vYol();else v4week()}
 /* Odak modu (C) */
-function fxHTML(){const bl=v4blocks(),b=bl[fxB];if(!b)return '';const w=W[curW],TC=2*Math.PI*58;
- if(tm.b!==fxB){stop();tm.b=fxB;tm.full=tm.left=b[3]*60}
- const done=bl.filter((_,i)=>S.done[dk(curW,curD,i)]).length,on=!!S.done[dk(curW,curD,fxB)];
- const nexts=bl.map((x,i)=>[x,i]).filter(([x,i])=>i>fxB&&!S.done[dk(curW,curD,i)]).slice(0,3);
- return `<div class="fx4" role="dialog" aria-modal="true" aria-label="Odak modu" style="--ac4:${c4('nx')}"><div class="fxt"><span class="pill4"><i></i>${done} / ${bl.length} blok · ${nf(xpWeek(curW))} XP bu hafta</span><button class="x4" id="fxX" aria-label="Kapat">×</button></div>
- <div class="fxc"><span class="lb">Şimdi · ${esc(b[0])} · ${esc(b[1])}</span><h2>${esc(v4split(v4task(b,w,curW))[0])}</h2><p>${esc(v4split(v4task(b,w,curW))[1]||v4task(b,w,curW))}</p>
- <div class="fxr"><svg viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="58" class="t0"/><circle cx="66" cy="66" r="58" class="t1" id="tp" stroke-dasharray="${TC}" style="stroke-dashoffset:${TC*(1-tm.left/tm.full)}"/></svg><div><b id="clk">${mm(tm.left)}</b><small>+${b[3]} XP</small></div></div>
- <button class="gm4ask" data-gem="ask">${gemIcon()}<span>Takıldın mı? LUMIO Hoca'ya sor</span></button><div class="fxb"><button class="b4" id="tgo">${on?'Bitti ✓':tm.run?'Duraklat':tm.left<tm.full?'Devam et':'Başla'}</button><button class="b4 alt" id="fxDone">${on?'Geri al':'Bitti'}</button></div></div>
- ${nexts.length?`<div class="fxn"><span class="lb">Sonra</span>${nexts.map(([x,i])=>`<button class="fxi" data-fx="${i}"><span class="m">${x[3]} dk</span><b>${esc(x[1])}</b><span class="m">${esc(x[0])}</span></button>`).join('')}</div>`:''}</div>`}
+function fxHTML(){const L=fxItems(),me=L.find(i=>i.k===fxK)||(()=>{const[w,d,j]=fxK.split('|').map(Number),b=DX(w,d,j);return b&&W[w]?{k:fxK,b,wi:w,late:!(w===curW&&d===curD)}:null})();if(!me)return '';const{b,wi}=me,w=W[wi],TC=2*Math.PI*58,on=!!S.done[fxK];
+ if(tm.k!==fxK&&!on){stop();tm.k=fxK;tm.full=tm.left=b[3]*60}
+ const left=on?b[3]*60:tm.left,full=on?left:tm.full,bl=v4blocks(),done=bl.filter((_,i)=>S.done[dk(curW,curD,i)]).length,nexts=L.filter(i=>i.k!==fxK&&!S.done[i.k]).slice(0,3),end0=!on&&left===0,[k5,m5]=v4split(v4task(b,w,wi));
+ return `<div class="fx4 ${tm.run&&!on?'run5':''}" role="dialog" aria-modal="true" aria-label="Odak modu" style="--ac4:${c4('nx')}"><div class="fxt"><span class="pill4"><i></i>${done} / ${bl.length} blok · ${nf(xpWeek(curW))} XP bu hafta</span><button class="x4" id="fxX" aria-label="Kapat">×</button></div>
+ <div class="fxc"><span class="lb">${me.late?'Telafi':'Şimdi · '+esc(b[0])} · ${esc(b[1])}</span><h2>${esc(k5)}</h2>${m5?`<p>${esc(m5)}</p>`:''}
+ <div class="fxr"><svg viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="58" class="t0"/><circle cx="66" cy="66" r="58" class="t1" id="tp" stroke-dasharray="${TC}" style="stroke-dashoffset:${TC*(1-left/full)}"/></svg><div><b id="clk">${mm(left)}</b><small>${end0?'süre doldu':'+'+b[3]+' XP'}</small></div></div>
+ <div class="fxb ${end0?'end5':''}"><button class="b4" id="tgo" ${on?'disabled':''}>${on?'Tamamlandı':tm.run?'Duraklat':end0?'Tekrar başlat':tm.left<tm.full?'Devam et':'Başla'}</button><button class="b4 alt" id="fxDone">${on?'Geri al':'Bitti'}</button></div><button class="gm4ask" data-gem="ask">${gemIcon()}<span>Takıldın mı? LUMIO Hoca'ya sor</span></button></div>
+ ${nexts.length?`<div class="fxn"><span class="lb">Sonra</span>${nexts.map(i=>`<button class="fxi" data-fo="${i.k}"><span class="m">${i.b[3]} dk</span><b>${esc(i.b[1])}</b><span class="m">${i.late?'Telafi':esc(i.b[0])}</span></button>`).join('')}</div>`:''}</div>`}
 function fxRender(){let o=$('fx4');if(!fxOpen){if(o)o.remove();document.body.classList.remove('fxo');return}if(!o){o=document.createElement('div');o.id='fx4';document.body.appendChild(o)}o.innerHTML=fxHTML();document.body.classList.add('fxo')}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-sub]');if(t){v4sub=t.dataset.sub==='muf'?v4sub:t.dataset.sub;if(t.dataset.sub==='muf'){e.preventDefault();e.stopPropagation();go('mufredat');return}if(!t.dataset.go){e.preventDefault();e.stopPropagation();go('yol')}}},true);
-document.addEventListener('click',e=>{const t=e.target.closest('[data-tb],[data-pb],[data-pw],[data-pd],[data-fx],[data-v4ev],#ev4ok,#fxX,#tgo,#fxDone,[data-evx]');if(!t)return;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tb],[data-pb],[data-pw],[data-pd],[data-fo],[data-tl5],[data-v4ev],#ev4ok,#fxX,#tgo,#fxDone,[data-evx]');if(!t)return;
  if(t.dataset.evx&&!t.closest('#ev4'))return;
  if(t.dataset.tb!=null){const k=dk(curW,curD,+t.dataset.tb);mark(k,!S.done[k],t);return}
  if(t.dataset.pb!=null){const k=dk(selW,selD,+t.dataset.pb);mark(k,!S.done[k],t);return}
  if(t.dataset.pw){selW=Math.max(0,Math.min(W.length-1,selW+(+t.dataset.pw)));v4week();return}
  if(t.dataset.pd!=null){selD=+t.dataset.pd;v4week();return}
- if(t.dataset.fx!=null){fxB=+t.dataset.fx;fxOpen=true;fxRender();return}
- if(t.dataset.v4ev!=null){v4evOpen=t.dataset.v4ev==='1'?!v4evOpen||true:false;vToday();if(v4evOpen){const c=$('ev4');if(c)c.scrollIntoView({behavior:'smooth',block:'center'})}return}
+ if(t.dataset.fo!=null){const w0=fxOpen;fxK=t.dataset.fo;fxOpen=true;fxRender();if(!w0){const o=$('fx4');if(o)o.classList.add('in5')}return}
+ if(t.dataset.tl5!=null){const k=t.dataset.tl5;mark(k,!S.done[k],t,true);return}
+ if(t.dataset.v4ev!=null){v4evOpen=t.dataset.v4ev==='1';vToday();if(v4evOpen){const c=$('ev4');if(c)c.scrollIntoView({behavior:'smooth',block:'center'})}return}
  if(t.dataset.evx){S.ev=(S.ev||[]).filter(x=>x.id!==t.dataset.evx);save();vToday();return}
  if(t.id==='ev4ok'){const a=($('ev4a').value||'').trim(),d=$('ev4t').value;if(!a||!/^\d{4}-\d{2}-\d{2}$/.test(d)){$('ev4a').focus();return}S.ev=[...(S.ev||[]),{id:Math.random().toString(36).slice(2,10),t:d,a:a.slice(0,30)}];save();vToday();return}
  if(t.id==='fxX'){fxOpen=false;fxRender();render();return}
- if(t.id==='tgo'){const k=dk(curW,curD,fxB);if(S.done[k])return;if(tm.run)stop();else{if(tm.left<=0)tm.left=tm.full;tstart()}fxRender();return}
- if(t.id==='fxDone'){const k=dk(curW,curD,fxB),on=!S.done[k];stop();if(on){tm.b=-1;mark(k,true,t);const bl=v4blocks(),n=bl.findIndex((_,i)=>!S.done[dk(curW,curD,i)]);if(n>=0){fxB=n;fxRender()}else{fxOpen=false;fxRender()}}else{mark(k,false,t);fxRender()}return}});
+ if(t.id==='tgo'){const k=fxK;if(S.done[k])return;if(tm.run)stop();else{if(tm.left<=0)tm.left=tm.full;tstart()}fxRender();return}
+ if(t.id==='fxDone'){const k=fxK,on=!S.done[k],it=fxItems().find(x=>x.k===k);stop();if(on){tm.k='';const n=fxItems().find(x=>x.k!==k&&!S.done[x.k]);if(n)fxK=n.k;else fxOpen=false;mark(k,true,t,!!(it&&it.late))}else mark(k,false,t);return}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fxOpen){fxOpen=false;fxRender();render()}});
 function vProgram(){vToday()}
 
@@ -1606,18 +1737,25 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-c4]');if(!
  if(k==='reset'){delete S.ui.cols}else{S.ui.cols=Object.assign({},S.ui.cols||{});S.ui.cols[k]=n}save();render()});
 
 /* deneme telafisi: denemede yanlış yapılan, daha önce çalışılmış konular */
-function tkNorm(t){return String(t||'').toLocaleLowerCase('tr').replace(/[^a-zçğıöşü0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
-function tkRoots(t){return tkNorm(t).split(' ').filter(x=>x.length>=4&&!['konu','soru','kısmı','sonra','listesi','video','hesap','tekrar','sınıf','genel','temel','giriş'].includes(x)).map(x=>x.slice(0,5))}
+function tkNorm(t){return String(t||'').toLocaleLowerCase('tr').replace(/[âîû]/g,c=>({'â':'a','î':'i','û':'u'}[c])).replace(/[^a-zçğıöşü0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+function TKSTOP(){return TKSTOP.s||(TKSTOP.s=new Set(['konu','konusu','konular','konuları','soru','sorusu','sorular','soruları','kısmı','sonra','listesi','video','videosu','hesap','hesapları','tekrar','tekrarı','sınıf','genel','temel','giriş','ile','için','bir','iki','var','olan','test','tyt','ayt','mat','matematik','geometri','fizik','kimya','biyoloji','bio','türkçe','okulda','işlenen','özellikleri','özelliği','kavram','kavramlar','kavramları','ortak','arası']))}
+function tkRoots(t){return [...new Set(tkNorm(t).split(' ').filter(x=>x.length>=3&&!/^\d/.test(x)&&!TKSTOP().has(x)).map(x=>x.slice(0,5)))]}
 function tkDate(wi,d){return W[wi]?ymd(add(pd(W[wi].s),d)):''}
 function tkWD(ds){const dt=pd(ds);let wi=-1;W.forEach((w,i)=>{if(pd(w.s)<=dt)wi=i});if(wi<0)return null;const d=(dt.getDay()+6)%7;if(Math.round((dt-pd(W[wi].s))/864e5)>6)return null;return [wi,d]}
 function tkList(){const ok=new Set((S.kr||[]).map(r=>r.id));return (S.tk||[]).filter(t=>ok.has(t.src))}
 function tkBlocks(wi,d){const ds=tkDate(wi,d);if(!ds)return [];return tkList().filter(t=>t.at===ds).map(t=>['Deneme telafisi',t.d,()=>`${t.k}: denemede ${t.n} yanlış${t.n>1?'':''}. 5 dk konu özeti, sonra 15 soru. Takılırsan Gemini'ye sor.`,t.m||20])}
 function DB(wi,d){return (D[d]||[]).concat(tkBlocks(wi,d))}
 function DX(wi,d,b){return (D[d]&&D[d][b])||tkBlocks(wi,d)[b-(D[d]||[]).length]}
-function tkSub(x){x=tkNorm(x);return /mat|geom/.test(x)?'m':/fiz/.test(x)?'f':/kim/.test(x)?'k':/biy|bio/.test(x)?'b':/türk|paragraf|dil/.test(x)?'t':x}
-function tkStudied(ders,konu,beforeDs){const roots=tkRoots(konu);if(!roots.length)return false;const g=tkSub(ders),lim=pd(beforeDs);
- for(const k in S.done){const[w,d,b]=k.split('|').map(Number);const x=DX(w,d,b);if(!x||!W[w])continue;if(add(pd(W[w].s),d)>lim)continue;if(tkSub(x[1])!==g)continue;
-  const t=tkNorm(v4task(x,W[w],w));if(roots.some(r=>t.includes(r)))return true}return false}
+function tkSub(x){x=tkNorm(x);return /mat|geom/.test(x)?'m':/fiz/.test(x)?'f':/kim/.test(x)?'k':/biy|bio/.test(x)?'b':/türk|paragraf|edeb|^dil/.test(x)?'t':/tarih|coğraf|felsefe|^din|sosyal/.test(x)?'s':x}
+function tkSubB(d,konu){const a=tkSub(d);if('mfkbts'.includes(a)&&a.length===1)return a;const c=tkSub(String(konu||'').split(/[:·]/)[0]);return c.length===1?c:a}
+/* iki konu aynı mı: ders aynı olacak, köklerin en az ikisi (tek köklüyse o) tutacak */
+function tkSame(d1,k1,d2,k2){if(tkSubB(d1,k1)!==tkSubB(d2,k2))return false;const A=tkRoots(k1),B=tkRoots(k2);if(!A.length||!B.length)return false;const sh=A.filter(x=>B.includes(x)).length;
+ if(sh<Math.min(2,A.length,B.length))return false;const G=/^(fonks|denkl|probl|yasal|siste|grafi|kuvve|enerj)/;if(sh===1&&A.length!==B.length){const x=A.find(z=>B.includes(z));if(G.test(x))return false}return true}
+function tkStudied(ders,konu,beforeDs){if(!tkRoots(konu).length)return false;const lim=pd(beforeDs);
+ for(const k in S.done){const[w,d,b]=k.split('|').map(Number);const x=DX(w,d,b);if(!x||!W[w])continue;if(doneDay(k)>lim)continue;if(blkType(x,w)==='Tekrar')continue;
+  if(tkSame(ders,konu,x[1],blkKonu(x,w)))return true}return false}
+function blkKonu(x,w){return v4split(v4task(x,W[w],w))[0]}
+function blkType(x,w){return v4type(v4task(x,W[w],w),x[1])}
 function tkPlan(r,upDs){S.tk=S.tk||[];const agg={};(r.q||[]).forEach(([d,k,st])=>{if(st!=='y')return;const K=d+'|'+k;(agg[K]=agg[K]||{d,k,n:0}).n++});
  const cand=Object.values(agg).filter(c=>tkStudied(c.d,c.k,upDs)).sort((a,b)=>b.n-a.n).slice(0,4);const out=[];
  const used=new Set(tkList().map(t=>t.at)),base=pd(upDs);
@@ -1626,15 +1764,17 @@ function tkPlan(r,upDs){S.tk=S.tk||[];const agg={};(r.q||[]).forEach(([d,k,st])=
   if(!best)continue;used.add(best);const t={id:'t'+Date.now()+out.length,src:r.id,k:c.k.replace(/…$/,''),d:(r.k==='ayt'?'AYT ':'TYT ')+c.d,n:c.n,at:best,m:c.n>=4?25:20};S.tk.push(t);out.push(t)}
  return out}
 
-function go(v){view=v;render();animate($('v-'+v));scrollTo({top:0});try{if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}catch(e){}}
+function go(v){const O=['program','yol','mufredat','defter','netler','sezon','hesap'],a=O.indexOf(view),b=O.indexOf(v),e=$('v-'+v);if(view!==v)wgEd=false;view=v;render();e.style.setProperty('--dx5',a===b?'0px':b>a?'26px':'-26px');animate(e);scrollTo({top:0});try{if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}catch(e){}}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)});
 const h0=location.hash.slice(1);if(['program','sezon','yol','mufredat','netler','hesap','defter'].includes(h0))view=h0;
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['program','sezon','yol','mufredat','netler','hesap','defter'].includes(h)&&h!==view)go(h)});
 
 function burst(el){if(RM||!el)return;const r=el.getBoundingClientRect(),cs=['--mat','--fiz','--kim','--bio','--acc','--tr'];
  for(let i=0;i<14;i++){const s=document.createElement('i'),a=i/14*Math.PI*2,d=40+Math.random()*30;s.className='bp';s.style.left=r.left+r.width/2-4+'px';s.style.top=r.top+r.height/2-4+'px';s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');s.style.background=`var(${cs[i%6]})`;document.body.appendChild(s);setTimeout(()=>s.remove(),750)}}
-function mark(k,on,el){if(on)burst(el);if(on)S.done[k]=true;else delete S.done[k];save();render();if(on){const b=document.querySelector(`[data-b="${k.split('|')[2]}"]`);if(b)b.classList.add('pp')}}
-
+function mark(k,on,el,late){document.querySelectorAll('.anim').forEach(e=>e.classList.remove('anim'));if(on)burst(el);let R=null;
+ if(on){S.done[k]=true;if(late)(S.dn=S.dn||{})[k]=ymd(today);if(tm.k===k){stop();tm.k='';tsave()}R=rdUnlock(k)}else{delete S.done[k];if(S.dn)delete S.dn[k];rdLock(k)}
+ save();render();if(on)document.querySelectorAll('.li4[data-k="'+k+'"]').forEach(b=>b.classList.add('pp'));
+ if(R&&(R.y.length||R.q.length))setTimeout(()=>rdSheet(R,k),RM?0:750)}
 document.querySelector('main').addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
  if(t.id==='wp'){selW=Math.max(0,selW-1);vProgram();animate($('v-program'));return}
@@ -1650,7 +1790,7 @@ document.querySelector('main').addEventListener('click',e=>{
   if(t.id==='pgLoad'){pgText=$('pgIn').value;try{p=parseProg(pgText)}catch(e){if(m)m.textContent=e.message;return}}
   const hasMarks=Object.keys(S.done).length+Object.keys(S.wk).length>0;
   if(hasMarks&&Date.now()-pgArm>8000){pgArm=Date.now();const tx=(p?`"${p.ad}" okundu: ${p.h.length} hafta, ${p.g.reduce((a,d)=>a+d.length,0)} blok. `:'')+'İşaretlerin sıfırlanacak. Onaylamak için tekrar dokun.';if(m)m.textContent=tx;else msg(tx);t.textContent='Onayla';return}
-  pgArm=0;S.prog=p;S.done={};S.wk={};pgOpen=false;pgText='';stop();try{localStorage.removeItem('lumioTimer')}catch(e){}save();render();animate($('v-yol'));
+  pgArm=0;S.prog=p;S.done={};S.wk={};S.dn={};S.sk={};S.t0=ymd(today);tm.k='';pgOpen=false;pgText='';stop();try{localStorage.removeItem('lumioTimer')}catch(e){}save();render();animate($('v-yol'));
   setTimeout(()=>{const pm=document.querySelector('.pgh span');if(pm)pm.insertAdjacentHTML('afterend',`<em class="pgok">${p?'Program yüklendi. Bugün sekmesinde seni bekliyor.':'LUMIO programına dönüldü.'}</em>`)},50);return}
  if(t.dataset.pf){S.pr=S.pr||{};const k=t.dataset.pf,v=t.dataset.pv;if(S.pr[k]===v)delete S.pr[k];else S.pr[k]=v;save();vHesap();refreshAcct();return}
  if(t.dataset.tm){S.ui={...(S.ui||{}),m:t.dataset.tm};save();applyTheme();vHesap();return}
@@ -1729,7 +1869,7 @@ function applyTheme(){const u=S.ui||{m:'sys',c:'orange'},k=u.m+'|'+u.c;if(k===th
  r.style.colorScheme=u.m==='light'?'light':u.m==='dark'?'dark':'light dark';r.dataset.m=u.m==='light'?'light':u.m==='dark'?'dark':(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.style.setProperty('--brand',t[2]);r.style.setProperty('--brand2',t[3]);r.style.setProperty('--acc',t[4]);r.style.setProperty('--onb',t[5]);r.dataset.c=t[0];
  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t[2];try{route()}catch(e){}}
 function syncLine(){if(!FBC)return 'Kayıtlar bu cihazda';if(!acct)return 'Misafir · kayıtlar bu cihazda';const on=navigator.onLine,st=acct.state==='err'?['e','Bağlanamadı']:!on?['w','Çevrimdışı']:acct.state==='ok'?['','Senkronize']:['w','Bağlanıyor…'];return `<i class="${st[0]}"></i>${esc(acct.name)} · ${st[1]}`}
-function bestStreak(){let best=0,cur=0;for(let d=new Date(START);d<=today;d=add(d,1)){const x=idxOf(d);if(x&&dayDone(x[0],x[1])>0){cur++;if(cur>best)best=cur}else cur=0}return best}
+function bestStreak(){const a=new Set(actDays());let best=0,cur=0;for(let d=new Date(START);d<=today;d=add(d,1)){if(a.has(dnum(d))){cur++;if(cur>best)best=cur}else if(!restDay(d))cur=0}return best}
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;if(view==='hesap')vHesap()});addEventListener('appinstalled',()=>{instEv=null;if(view==='hesap')vHesap()});
 const isStd=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -1772,7 +1912,7 @@ var TIERS=[['Bronz','🥉',0],['Gümüş','🥈',1000],['Altın','🥇',3000],['
 var MAYS=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 function sKey(){return `s${today.getFullYear()}_${String(today.getMonth()+1).padStart(2,'0')}`}
 function season(){const y=today.getFullYear(),m=today.getMonth(),dim=new Date(y,m+1,0).getDate(),daily=Array(dim).fill(0);
- const dayMap={};for(const k in S.done){const[w,d,b]=k.split('|').map(Number);const x=DX(w,d,b);if(!x||!W[w])continue;const dt=add(pd(W[w].s),d);if(dt.getFullYear()!==y||dt.getMonth()!==m)continue;daily[dt.getDate()-1]+=x[3];dayMap[w+'|'+d]=dt.getDate()-1}
+ const dayMap={};for(const k in S.done){const[w,d,b]=k.split('|').map(Number);const x=DX(w,d,b);if(!x||!W[w])continue;const dt=doneDay(k);if(dt.getFullYear()!==y||dt.getMonth()!==m)continue;daily[dt.getDate()-1]+=x[3];dayMap[w+'|'+d]=dt.getDate()-1}
  for(const wd in dayMap){const[w,d]=wd.split('|').map(Number),n=D[d].length,c=dayDone(w,d),i=dayMap[wd];if(c>=1)daily[i]+=10;if(c>=Math.ceil(n/2))daily[i]+=20;if(c>=n)daily[i]+=50}
  const inM=t=>{const d=pd(t);return d.getFullYear()===y&&d.getMonth()===m};
  [...(S.me?SEED:[]).filter(x=>!S.hide.includes(x.id)),...S.nets].forEach(x=>{if(x.t&&inM(x.t))daily[pd(x.t).getDate()-1]+=100});
@@ -1837,7 +1977,7 @@ function sdays(d){const n=grp(d)[1],ds=new Set();for(const k in S.done){const[w,
 
 /* ===== v14: rewards, friends, reminders, analysis, challenges ===== */
 function dnum(dt){return Math.round((new Date(dt.getFullYear(),dt.getMonth(),dt.getDate())-new Date(2020,0,1))/864e5)}
-function actDays(){const s2=new Set();for(const k in S.done){const[w,d]=k.split('|').map(Number);if(W[w])s2.add(dnum(add(pd(W[w].s),d)))}return [...s2].sort((a,b)=>a-b)}
+function actDays(){const s2=new Set();for(const k in S.done){const t=doneDay(k);if(t)s2.add(dnum(t))}return [...s2].sort((a,b)=>a-b)}
 function weekChal(i){if(!W[i])return [];const ws=pd(W[i].s),we=add(ws,6);let days=0;for(let d=0;d<7;d++)if(dayDone(i,d)>0)days++;
  const pct=TOT?Math.round(weekDone(i)/TOT*100):0;const nets=[...(S.me?SEED:[]).filter(x=>!S.hide.includes(x.id)),...S.nets].filter(x=>{const t=pd(x.t);return t>=ws&&t<=we}).length;
  const sub={};for(const k in S.done){const[w,d,b]=k.split('|').map(Number);if(w!==i)continue;const x=DX(w,d,b);if(x){const n=grp(x[1])[1];sub[n]=(sub[n]||0)+x[3]}}const mx=Math.max(0,...Object.values(sub));
@@ -1845,7 +1985,7 @@ function weekChal(i){if(!W[i])return [];const ws=pd(W[i].s),we=add(ws,6);let day
 function gameCard(){return gameCardOld()}
 function gameCardChalOld(){const c=weekChal(curW),done=c.filter(x=>x[1]>=x[2]).length;
  return gameCardOld()+`<div class="card rise chl"><h2>Haftalık meydan okuma <small class="bc">${done}/${c.length}</small></h2><div class="chg">${c.map(([l,cur,g,x,e])=>{const p=Math.min(100,Math.round(cur/g*100)),ok=cur>=g;return `<div class="chi ${ok?'ok':''}"><i>${ok?'✓':e}</i><div><b>${l}</b><div class="chb"><u style="width:${p}%"></u></div><small>${Math.min(cur,g)}/${g}${g===80?'%':''}</small></div><em>+${x}</em></div>`}).join('')}</div></div>`}
-function monthXP(y,m){let t=0;const dm={};for(const k in S.done){const[w,d,b]=k.split('|').map(Number);const x=DX(w,d,b);if(!x||!W[w])continue;const dt=add(pd(W[w].s),d);if(dt.getFullYear()!==y||dt.getMonth()!==m)continue;t+=x[3];dm[w+'|'+d]=1}
+function monthXP(y,m){let t=0;const dm={};for(const k in S.done){const[w,d,b]=k.split('|').map(Number);const x=DX(w,d,b);if(!x||!W[w])continue;const dt=doneDay(k);if(dt.getFullYear()!==y||dt.getMonth()!==m)continue;t+=x[3];dm[w+'|'+d]=1}
  for(const wd in dm){const[w,d]=wd.split('|').map(Number),n=D[d].length,c=dayDone(w,d);if(c>=1)t+=10;if(c>=Math.ceil(n/2))t+=20;if(c>=n)t+=50}
  [...(S.me?SEED:[]).filter(x=>!S.hide.includes(x.id)),...S.nets].forEach(x=>{const d=pd(x.t);if(d.getFullYear()===y&&d.getMonth()===m)t+=100});return t}
 function tierEver(){const ms=new Set();for(const k in S.done){const[w,d]=k.split('|').map(Number);if(W[w]){const dt=add(pd(W[w].s),d);ms.add(dt.getFullYear()*12+dt.getMonth())}}ms.add(today.getFullYear()*12+today.getMonth());
@@ -1909,7 +2049,7 @@ function vSezon(){vSezonOld();const cols=document.querySelectorAll('#v-sezon .co
  <p class="leg" style="margin:0 0 8px">Senin kullanıcı adın: <b>${esc(acct.name)}</b>. Arkadaşına bunu söyle.</p>${RQ.in.length?`<div class="rqs"><small>ARKADAŞLIK İSTEKLERİ</small>${RQ.in.map(r=>`<div class="rqi"><span class="la">${avSvg(r.n)}</span><span><b>${esc(r.n)}</b><small>seninle arkadaş olmak istiyor</small></span><button class="rqa" data-ra="${r.id}">✓ Kabul et</button><button class="rqx" data-rx="${r.id}" aria-label="Reddet">✕</button></div>`).join('')}</div>`:''}${(S.frs||[]).length?`<p class="leg" style="margin:0 0 8px">⏳ ${(S.frs||[]).length} istek gönderildi, yanıt bekleniyor.</p>`:''}
  ${fl.length?`<ul class="frl">${fl.map(r=>{const sh=shared(r.ds),td=(r.ds||[]).includes(dnum(today));return `<li><span class="la fr-${esc(r.fr||'none')}">${avSvg(r.n)}</span><span class="ln"><b>${esc(r.n||'?')}</b><small>🔥 ${r.st||0} seri · Sv ${r.L||1}${sh?` · <em>🤝 ${sh} gün ortak seri</em>`:''}</small><small>${td?'✅ Bugün çalıştı':'💤 Bugün henüz çalışmadı'}</small></span><span class="fb">${td?'':`<button class="nd" data-nd="${r.id}">Dürt 👊</button>`}<button class="fx" data-fx="${r.id}" aria-label="Arkadaşı çıkar">×</button></span></li>`}).join('')}</ul>`:`<p class="leg">Henüz arkadaşın yok. Ortak seri yapmak için birini ekle.</p>`}`}</div>`)}}
 function vHesap(){vHesapOld();const pf=document.querySelector('.pfa');if(pf)pf.classList.add('fr-'+((S.ui&&S.ui.fr)||'none'));const a=$('acct');if(!a)return;
- a.insertAdjacentHTML('afterend',`<div class="card rise ver"><b>LUMIO sürüm 42</b><span>Bir şey eski görünüyorsa güncellemeyi zorla. Kayıtların silinmez.</span><button class="btn alt" id="updB">Uygulamayı güncelle</button></div>`);a.insertAdjacentHTML('beforebegin',`<div class="card rise"><h2>Hatırlatıcı</h2><p class="leg" style="margin:-4px 0 10px">Her gün aynı saatte telefonunun takvimi seni uyarsın. Bir kez kurman yeter.</p><div class="rmd"><input type="time" id="rmT" value="${esc((S.ui&&S.ui.rt)||'20:00')}"><button class="btn" id="rmB">Takvime ekle</button></div><button class="btn alt" id="ntB" style="margin-top:8px">🔔 Bildirimlere izin ver</button><p class="leg" id="ntM" style="margin:6px 0 0"></p><p class="leg" id="rmM">Dosya açılınca "Takvime ekle"yi seç. iPhone'da Safari'den açman gerekebilir.</p></div>`)}
+ a.insertAdjacentHTML('afterend',`<div class="card rise ver"><b>LUMIO sürüm 44</b><span>Bir şey eski görünüyorsa güncellemeyi zorla. Kayıtların silinmez.</span><button class="btn alt" id="updB">Uygulamayı güncelle</button></div>`);a.insertAdjacentHTML('beforebegin',`<div class="card rise"><h2>Hatırlatıcı</h2><p class="leg" style="margin:-4px 0 10px">Her gün aynı saatte telefonunun takvimi seni uyarsın. Bir kez kurman yeter.</p><div class="rmd"><input type="time" id="rmT" value="${esc((S.ui&&S.ui.rt)||'20:00')}"><button class="btn" id="rmB">Takvime ekle</button></div><button class="btn alt" id="ntB" style="margin-top:8px">🔔 Bildirimlere izin ver</button><p class="leg" id="ntM" style="margin:6px 0 0"></p><p class="leg" id="rmM">Dosya açılınca "Takvime ekle"yi seç. iPhone'da Safari'den açman gerekebilir.</p></div>`)}
 function icsFile(hm){const [h,m]=hm.split(':'),p=n=>String(n).padStart(2,'0'),d=`${today.getFullYear()}${p(today.getMonth()+1)}${p(today.getDate())}`,st=`${d}T${p(h)}${p(m)}00`;
  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//LUMIO//TR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:lumio-'+Date.now()+'@lumio','DTSTAMP:'+d+'T000000Z','DTSTART:'+st,'DURATION:PT30M','RRULE:FREQ=DAILY','SUMMARY:🔥 LUMIO: çalışma vakti','DESCRIPTION:Serini koru. Bugünün bloklarını bitir\\, XP kazan.','BEGIN:VALARM','TRIGGER:-PT0M','ACTION:DISPLAY','DESCRIPTION:LUMIO: çalışma vakti','END:VALARM','BEGIN:VALARM','TRIGGER:-PT10M','ACTION:DISPLAY','DESCRIPTION:10 dakika sonra çalışma vakti','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
 async function addReminder(){const t=($('rmT')||{}).value||'20:00';S.ui={...(S.ui||{}),rt:t};save();const txt=icsFile(t),f=new File([txt],'LUMIO-hatirlatici.ics',{type:'text/calendar'});
@@ -1926,7 +2066,7 @@ function gameCheck(){let g;try{g=game()}catch(e){return}if(!lastG||g.xp!==lastG.
 function xpToast(n){const e=document.createElement('div');e.className='xpt';e.textContent=`+${n} XP`;document.body.appendChild(e);setTimeout(()=>e.remove(),1600)}
 function confetti(){const C=['#F2541B','#2563EB','#F5B800','#13A06B','#E2468C','#7C3AED'];const box=document.createElement('div');box.className='cf';for(let i=0;i<60;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=C[i%C.length];p.style.animationDelay=Math.random()*.4+'s';p.style.animationDuration=1.4+Math.random()*1.2+'s';p.style.transform=`rotate(${Math.random()*360}deg)`;box.appendChild(p)}document.body.appendChild(box);setTimeout(()=>box.remove(),3200)}
 function levelUp(g){confetti();const o=document.createElement('div');o.className='lvu';o.innerHTML=`<div><small>SEVİYE ATLADIN</small><b>${g.L}</b><span>${esc(g.title)}</span><button class="btn">Devam</button></div>`;o.addEventListener('click',()=>o.remove());document.body.appendChild(o)}
-function recent(){const a=Object.keys(S.done).map(k=>{const[w,d,b]=k.split('|').map(Number);const x=DX(w,d,b);if(!x||!W[w])return null;return {w,d,b,x,dt:add(pd(W[w].s),d)}}).filter(Boolean).sort((p,q)=>q.dt-p.dt||q.b-p.b).slice(0,6);
+function recent(){const a=Object.keys(S.done).map(k=>{const[w,d,b]=k.split('|').map(Number);const x=DX(w,d,b);if(!x||!W[w])return null;return {w,d,b,x,dt:doneDay(k)}}).filter(Boolean).sort((p,q)=>q.dt-p.dt||q.b-p.b).slice(0,6);
  return a.map(r=>{const days=Math.round((today-r.dt)/864e5);return `<li><span class="rd"><b>${r.dt.getDate()}</b><small>${M[r.dt.getMonth()]}</small></span><span class="rt"><b>${esc(r.x[1])}</b><small>${days===0?'Bugün':days===1?'Dün':days+' gün önce'} · ${r.x[3]} dk</small></span><em>+${r.x[3]} XP</em></li>`}).join('')}
 function vHesapOld(){const P=S.pr||{},u=S.ui||{},n=dispName();
  let mins=0,blocks=0;for(const k in S.done){const[w,d,b]=k.split('|').map(Number);const x=DX(w,d,b);if(x){mins+=x[3];blocks++}}
@@ -1966,11 +2106,12 @@ function vHesapOld(){const P=S.pr||{},u=S.ui||{},n=dispName();
  </div></div>`}
 addEventListener('online',refreshAcct);addEventListener('offline',refreshAcct);
 const hasData=o=>o.me||o.setup||o.prog||Object.keys(o.done).length||Object.keys(o.wk).length||o.nets.length||o.kr.length||Object.keys(o.cs).length;
+function ydU(x,y){const m=new Map(),sc=i=>(i.r||[]).length*10+(i.ok?5:0)+(i.rd?1:0);[...y,...x].forEach(i=>{const o=m.get(i.id);if(!o||sc(i)>=sc(o))m.set(i.id,i)});return [...m.values()].sort((a,b)=>a.t<b.t?1:a.t>b.t?-1:0)}
 function merge(a,b){const u=(x,y)=>{const m=new Map();[...y,...x].forEach(i=>m.set(i.id,i));return [...m.values()]};
- return clean({...b,...a,prog:a.prog||b.prog,fr:[...new Set([...(a.fr||[]),...(b.fr||[])])],setup:a.setup||b.setup,me:!!(a.me||b.me),pr:{...(b.pr||{}),...(a.pr||{})},done:{...b.done,...a.done},wk:{...b.wk,...a.wk},st:{...b.st,...a.st},cs:{...b.cs,...a.cs},nets:u(a.nets,b.nets),kr:u(a.kr,b.kr),hide:[...new Set([...a.hide,...b.hide])]})}
-function softRender(){const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('form')&&ae.closest('main')){pendR=true;return}render()}
-document.addEventListener('focusout',()=>setTimeout(()=>{if(pendR&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('main form'))){pendR=false;render()}},50));
-function cpush(now){if(!cloud||!cloud.ref)return;clearTimeout(cloud.tmr);const go=()=>{const t=JSON.stringify(S);cloud.last=t;return cloud.F.setDoc(cloud.ref,{s:t,at:Date.now()}).catch(()=>{acct&&(acct.state='err');refreshAcct()})};if(now)return go();cloud.tmr=setTimeout(go,600)}
+ return clean({...b,...a,prog:a.prog||b.prog,fr:[...new Set([...(a.fr||[]),...(b.fr||[])])],setup:a.setup||b.setup,me:!!(a.me||b.me),pr:{...(b.pr||{}),...(a.pr||{})},done:{...b.done,...a.done},wk:{...b.wk,...a.wk},st:{...b.st,...a.st},cs:{...b.cs,...a.cs},nets:u(a.nets,b.nets),kr:u(a.kr,b.kr),yd:ydU(a.yd||[],b.yd||[]),tk:u(a.tk||[],b.tk||[]),ev:u(a.ev||[],b.ev||[]),dn:{...b.dn,...a.dn},sk:{...b.sk,...a.sk},rt:{...b.rt,...a.rt},t0:[a.t0,b.t0].filter(Boolean).sort()[0],note:a.note||b.note,hide:[...new Set([...a.hide,...b.hide])]})}
+function softRender(){const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('form,#nt5,.ydf,.cf5')&&ae.closest('main')){pendR=true;return}render()}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pendR&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('main form,#nt5,.ydf,.cf5'))){pendR=false;render()}},50));
+function cpush(now){if(!cloud||!cloud.ref)return;if(!now&&acct&&acct.state==='sync'){cloud.dirty=true;return}clearTimeout(cloud.tmr);const go=()=>{const t=JSON.stringify(S);cloud.last=t;return cloud.F.setDoc(cloud.ref,{s:t,at:Date.now()}).catch(()=>{acct&&(acct.state='err');refreshAcct()})};if(now)return go();cloud.tmr=setTimeout(go,600)}
 function MEBDL(){return [['2027-01-22','Karne günü','okul'],['2027-01-25','Yarıyıl tatili','okul'],['2027-02-08','2. dönem başlıyor','okul'],['2027-03-08','Ara tatil + bayram','okul'],['2027-06-25','Okullar kapanıyor','okul']]}
 var evOpen=false;
 function evAll(){const L=MEBDL().map(([t,a,k])=>({t,a,k,id:''}));(S.ev||[]).forEach(x=>L.push({t:x.t,a:x.a,k:'ex',id:x.id}));return L.sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0)}
@@ -2055,9 +2196,11 @@ async function attach(u){hideLogin();const F=cloud.F,name=(u.email||'').split('@
  try{const sn=await F.getDoc(ref),d=sn.exists()?sn.data():null,remote=d&&d.s?clean(JSON.parse(d.s)):null,prev=localStorage.getItem('lumioUid');
   if(!remote)await cpush(true);
   else if(prev!==u.uid&&hasData(S)){S=merge(remote,S);await cpush(true)}
+  else if(cloud.dirty){S=merge(S,remote);await cpush(true)}
   else{S=remote;cloud.last=d.s}
+  cloud.dirty=false;
   try{localStorage.setItem('lumioUid',u.uid);localStorage.removeItem('lumioLocal')}catch(e){}
-  await unFix(u);gSilent=true;lsave();render();acct.state='ok';refreshAcct();if(acct.need)showUn(u);else maybeOnboard();checkNudges();checkReqs();lbPush();
+  await unFix(u);gSilent=true;lsave();render();acct.state='ok';refreshAcct();t0Set();if(acct.need)showUn(u);else maybeOnboard();checkNudges();checkReqs();lbPush();
   cloud.unsub=F.onSnapshot(ref,sn=>{if(sn.metadata.hasPendingWrites||!sn.exists())return;const t=sn.data().s;if(!t||t===cloud.last)return;cloud.last=t;try{S=clean(JSON.parse(t))}catch(e){return}gSilent=true;lsave();softRender()},()=>{acct.state='err';refreshAcct()})}
  catch(e){acct.state='err';refreshAcct()}}
 const UNM=v=>v.trim().toLocaleLowerCase('tr').replace(/[çğıöşü]/g,c=>({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u'}[c]));
@@ -2184,9 +2327,11 @@ $('onb').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id==='obBack'){onbStep=1;drawOnb();return}
  if(t.id==='obOwn'||t.id==='obLum'){S.setup=t.id==='obOwn'?'own':'lumio';save();closeOnb();refreshAcct();if(S.setup==='own'){pgOpen=true;go('yol')}else go('program');return}});
 local();ready=true;curPJ=S.prog?JSON.stringify(S.prog):'';applyProg();
-try{const x=JSON.parse(localStorage.getItem(TK)||'null');if(x&&x.full>0){const p=x.k.split('|');if(+p[0]===curW&&+p[1]===curD&&!S.done[x.k]){tm.b=+p[2];tm.full=x.full;tm.left=x.left;tm.end=x.end;if(x.run){tm.left=Math.max(0,Math.ceil((x.end-Date.now())/1000));if(tm.left>0){tm.run=true;tm.iv=setInterval(tick,1000)}}}}}catch(e){}
-render();setStat('');
+try{const x=JSON.parse(localStorage.getItem(TK)||'null');if(x&&x.full>0){const p=String(x.k||'').split('|');if(p.length===3&&!S.done[x.k]&&DX(+p[0],+p[1],+p[2])&&(+p[0]===curW&&+p[1]===curD||tlAll().some(t=>t.k===x.k))){tm.k=x.k;tm.full=x.full;tm.left=x.left;tm.end=x.end;if(x.run){tm.left=Math.max(0,Math.ceil((x.end-Date.now())/1000));if(tm.left>0){tm.run=true;tm.iv=setInterval(tick,1000)}}}}}catch(e){}
+render();setStat('');t0Set();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tm.run)tick()});
+function dayRoll(){const n=new Date();if(document.hidden||n.toDateString()===today.toDateString())return;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)||AI4.open||fxOpen||ydOpen)return;try{if(cloud&&cloud.tmr)cpush(true)}catch(e){}location.reload()}
+document.addEventListener('visibilitychange',dayRoll);setInterval(dayRoll,60000);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 cloudInit();if(!FBC)maybeOnboard();setInterval(()=>{if(!document.hidden&&cloud&&cloud.uid){checkNudges();checkReqs()}},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cloud&&cloud.uid){checkNudges();checkReqs()}});applyTheme();refreshAcct();
 $('accTab').addEventListener('click',()=>go('hesap'));
@@ -2495,6 +2640,139 @@ span.vd4{border-radius:12px}
 .pk4g img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#222}
 .pk4g small{display:block;padding:5px 7px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gm4b .gm4p{flex:1}
+
+/* ===== LUMIO v5 ===== */
+/* saat ve pil çubuğunun altına yazı girmesin */
+html::before{content:'';position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg4);z-index:90;pointer-events:none}
+html::after{content:'';position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:14px;background:linear-gradient(var(--bg4),transparent);z-index:90;pointer-events:none}
+.k4 .lb{display:flex!important;align-items:center;gap:7px;min-width:0}
+.yd4 .lb::before,.ev4t .lb::before,.nx4 .lb::before,.rg4 .lb::before{margin-right:0;flex:none}
+/* yerleşim: telefonda sıralı ızgara, genişte iki bağımsız sütun */
+.gc5,.g25{display:contents}
+.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}.o7{order:7}#ev4{order:8;grid-column:1/-1;margin-top:0}.o9{order:9}
+.sp2{grid-column:span 2}
+@media(min-width:760px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}.gc5{display:flex;flex-direction:column;gap:12px;min-width:0}.g25{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.g25>.sp2{grid-column:1/-1}.gc5>.rd5{order:0}.o1,.o2,.o3,.o4,.o5,.o6,.o7,.o9,#ev4{order:0}.g4 .ls4{grid-row:auto}}
+/* etiketler: ders adından küçük, kendi renginde */
+.lt4 .sb4 .ty4,.ty4{font-size:11px!important;font-weight:650!important;line-height:1.5;padding:1px 8px;color:var(--c,var(--tx4))!important}
+.sb4{flex-wrap:wrap}.sb4 em{font-size:13px}
+.lt4 .ago5{font-size:11.5px!important;color:var(--mu4)}
+.nx4 .tm{display:flex;align-items:center;justify-content:space-between}
+.pl5{width:36px;height:36px;border-radius:50%;background:var(--k);display:grid;place-items:center;flex:none}
+.pl5 svg{width:18px;height:18px;fill:none;stroke:var(--on4);stroke-width:3;stroke-linecap:round}.pl5 .f{fill:var(--on4);stroke:none}
+.xp4 .big .nm5{font-size:inherit!important;opacity:1!important;letter-spacing:inherit!important}
+.xp4 .bar i{transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.wh5{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wh5 h2{margin:0!important;font-size:20px!important}
+.tl5 .wh5{padding:12px 0 6px}
+.more5{border:0;background:transparent;color:var(--mu4);font-size:14px;font-weight:600;padding:12px 0;min-height:44px;cursor:pointer;width:100%;text-align:center}
+.tl5 .more5{border-top:1px solid var(--ln4)}
+.sk5{border:0;background:var(--t42);color:var(--mu4);border-radius:999px;padding:0 12px;height:30px;margin-top:6px;font-size:12px;font-weight:600;cursor:pointer;position:relative}
+.sk5::after,.ck4::after{content:'';position:absolute;inset:-9px}
+.ck4{position:relative}
+/* artık çözebilirsin */
+.rd5{min-height:0!important;gap:2px!important;cursor:default;box-shadow:inset 0 0 0 1.5px var(--ac4)}
+.rd5 .wh5{margin-bottom:6px}
+.rq5{display:flex;align-items:center;gap:12px;width:100%;border:0;border-top:1px solid var(--ln4);background:transparent;color:var(--tx4);font:inherit;text-align:left;padding:11px 0;min-height:52px}
+button.rq5{cursor:pointer}
+.rq5>i,.tm5 i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.rq5>span{flex:1;min-width:0}.rq5 b{display:block;font-size:15.5px;font-weight:650}.rq5 small{display:block;font-size:13px;color:var(--mu4)}
+.rq5>em,.rq5>button{font-style:normal;font-size:14px;font-weight:700;border:0;border-radius:999px;padding:0 16px;height:36px;display:grid;place-items:center;flex:none;cursor:pointer;background:var(--ac4);color:var(--on4)}
+.rq5>button{background:var(--t42);color:var(--tx4)}
+/* kutular */
+.wg5{min-height:0!important;gap:12px!important;cursor:default;justify-content:flex-start!important}
+.we5{display:flex;gap:6px}.we5 button{width:36px;height:36px;border-radius:50%;border:0;background:var(--t42);color:var(--tx4);font-size:16px;cursor:pointer}.we5 button:disabled{opacity:.3}
+.wa5{display:flex;gap:8px}.wa5 button{flex:1;height:46px;border-radius:999px;border:1.5px dashed var(--ln4);background:transparent;color:var(--mu4);font-size:14.5px;font-weight:600;cursor:pointer}
+.wk5{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.wk5 div{display:flex;flex-direction:column;align-items:center;gap:7px}.wk5 small{font-size:12px;color:var(--mu4);font-weight:600}.wk5 .td small{color:var(--tx4)}
+.br5{position:relative;display:block;width:100%;max-width:34px;height:84px}
+.br5 i,.br5 u{position:absolute;left:0;right:0;bottom:0;border-radius:9px;min-height:4px}.br5 i{background:var(--t42)}.br5 u{background:var(--ac4)}.br5 u[style*="height:0%"]{display:none}
+.sj5{display:grid;gap:11px}.sj5 div{display:grid;grid-template-columns:78px 1fr 84px;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.sj5 s{height:8px;border-radius:99px;background:var(--t42);overflow:hidden;display:block}.sj5 s i{display:block;height:100%;border-radius:99px}
+.sj5 em{font-style:normal;font-size:12.5px;color:var(--mu4);text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.tm5>*{display:flex;align-items:center;gap:12px;padding:9px 0;width:100%;border:0;border-top:1px solid var(--ln4);background:transparent;color:var(--tx4);font:inherit;text-align:left}.tm5>*:first-child{border-top:0;padding-top:0}.tm5>*:last-child{padding-bottom:0}.tm5 button{cursor:pointer;min-height:44px}
+.tm5 span{flex:1;min-width:0}.tm5 b{display:block;font-size:15px!important;font-weight:600!important}.tm5 small{font-size:12.5px;color:var(--mu4)}.tm5 em{font-style:normal;font-size:13px;color:var(--mu4);white-space:nowrap}
+.nt55{display:flex;align-items:center;gap:14px;border:0;background:transparent;color:var(--tx4);padding:0;text-align:left;cursor:pointer;font:inherit}.nt55 b{font-size:34px!important;font-weight:800!important}.nt55 small{display:block;color:var(--mu4);font-size:13px}.nt55 em{font-style:normal;font-size:14px;font-weight:700}.nt55 .gu{color:#34d17a}.nt55 .gd{color:#ff6b7d}
+.ht5{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.ht5 small{text-align:center;font-size:11.5px;color:var(--mu4);font-weight:600}.ht5 i{height:22px;border-radius:7px;background:var(--t42)}.ht5 i.on{background:var(--ac4)}.ht5 i.fu{opacity:.4}.ht5 i.td{box-shadow:0 0 0 2px var(--t4),0 0 0 3.5px var(--mu4)}
+#nt5{width:100%;resize:vertical;font-size:16px;line-height:1.5}
+.tp5{margin:0;font-size:16px;line-height:1.5}
+.wp5{display:grid}.wp5 button{display:flex;align-items:center;gap:12px;padding:12px 0;border:0;border-top:1px solid var(--ln4);background:transparent;color:var(--tx4);font:inherit;text-align:left;cursor:pointer}.wp5 button:first-child{border-top:0}.wp5 span{flex:1}.wp5 b{display:block;font-size:16px;font-weight:650}.wp5 small{font-size:13px;color:var(--mu4)}
+.wp5 i{width:48px;height:29px;border-radius:99px;background:var(--ln4);position:relative;flex:none;transition:background .2s}.wp5 i::after{content:'';position:absolute;width:23px;height:23px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}.wp5 [aria-pressed=true] i{background:var(--ac4)}.wp5 [aria-pressed=true] i::after{transform:translateX(19px);background:var(--on4)}
+.wg5 p.mu{margin:0}
+@media(max-width:480px){.h4r h1{font-size:26px!important}}
+@media(max-width:400px){.rd5 .wh5 .mu{display:none}}
+@media(max-width:345px){.nx4 .tm{font-size:23px!important}.pl5{width:30px;height:30px}}
+/* sayaç */
+.cd5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cd5>div{position:relative;background:var(--t42);border-radius:18px;padding:12px 14px}.cd5 .lb{padding-right:26px;overflow-wrap:anywhere}
+.cd5 b{display:block;font-size:30px!important;font-weight:800!important;line-height:1.25;color:var(--k)}.cd5 small{font-size:12.5px;color:var(--mu4)}.cd5 .x4{position:absolute;top:8px;right:8px;background:transparent;color:var(--mu4)}.cd5 .x4::after{content:'';position:absolute;inset:-8px}
+.cf5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cf5>.lerr{grid-column:1/-1;margin:0;color:#ff8aa3;font-size:14px}.cf5 input{width:100%;min-width:0;font-size:16px}.cf5 input::placeholder{color:var(--mu4)}.cf5 .b4:only-of-type{grid-column:1/-1}
+.wg5 .more5{padding:4px 0}
+/* alt pencere */
+#sh5,.out5{position:fixed;inset:0;z-index:950;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;animation:fd5 .2s both}
+.sh5{width:100%;max-width:520px;max-height:88dvh;overflow:auto;background:var(--t4);border-radius:30px 30px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;animation:sh5 .38s cubic-bezier(.2,.9,.25,1) both}
+@media(min-width:760px){#sh5,.out5{align-items:center}.sh5{border-radius:30px;padding-bottom:22px}}
+.sh5 h2{font-size:24px!important;font-weight:750!important;margin:0!important}.sh5 p{margin:0;color:#c4c7cd;font-size:15.5px;line-height:1.5}
+.sh5 .b4{flex:1;min-height:50px}.b4.alt{background:var(--t42)!important}
+.bb5,.yb5{display:flex;gap:8px}.yb5 .btn{flex:1}
+.un5 svg{width:64px;height:64px;fill:none;stroke:var(--ac4);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.un5 circle{fill:var(--ac4);stroke:none}.un5 .sk{transform-origin:16px 21px;animation:un5 .7s .25s cubic-bezier(.3,1.5,.5,1) both}.un5.ok .sk{stroke-dasharray:50;animation:ck5 .5s .1s ease-out both}
+.ph5{border-radius:18px;overflow:hidden;background:#000;display:grid;place-items:center;min-height:120px}.ph5 img{max-width:100%;max-height:48dvh;display:block}.ph5 img:not([src]){display:none}
+.bk5{background:var(--t42);border-radius:18px;padding:18px}.bk5 b{display:block;font-size:18px}.bk5 span{color:var(--mu4)}
+.kc5{display:flex;flex-wrap:wrap;gap:6px}.kc5:empty{display:none}.kc5 button{border:0;background:var(--t42);color:var(--tx4);border-radius:999px;padding:0 13px;height:36px;font-size:13.5px;font-weight:600;cursor:pointer}
+.cn5{font-style:normal;opacity:.55;margin-left:3px}
+.ut5{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:960;display:flex;align-items:center;gap:14px;background:#2c2d33;color:var(--tx4);border-radius:999px;padding:6px 6px 6px 18px;font-size:14.5px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:up5 .3s both;white-space:nowrap}.ut5 button{border:0;border-radius:999px;height:38px;padding:0 16px;background:var(--ac4);color:var(--on4);font-weight:700;cursor:pointer}
+/* yapay zekâ */
+.eb5{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ai4help{margin:0!important;min-height:40px;font-size:14px}.ai4help.b{background:var(--t42);color:var(--tx4)}.er5{display:block;margin-top:9px;color:var(--mu4);font-size:12.5px}
+.ai4b.err{border:0!important}
+.ai4m>*{width:auto}@media(min-width:760px){.ai4m,.ai4c{padding-left:max(14px,calc(50% - 360px))!important;padding-right:max(14px,calc(50% - 360px))!important}}
+.ai4b{animation:up5 .28s both}.ai4b:not(:last-child){animation:none}
+/* eski ekranlarda düzeltmeler */
+.btn,.b4{letter-spacing:0!important}
+.btn,html[data-m] body .btn{font-size:16px!important}
+html[data-m] body .yda button{border:0!important;border-radius:999px!important;min-height:38px;padding:0 14px;background:var(--t42)!important}
+html[data-m] body .yda button.ok{background:var(--ac4)!important;color:var(--on4)!important}
+.ydb>b{border-left:0!important;padding-left:0!important;font-size:16px}
+.seg2 button[aria-pressed=true],.lgn .seg button[aria-pressed=true],[data-lm][aria-pressed=true],.seg button[aria-pressed=true]{color:var(--on4)!important}
+#v-hesap>.card{margin-bottom:12px!important}
+#v-hesap .pfn,.nl em,.pfs b,.wr b,.pst b{font-weight:750!important}
+.nl em{font-size:15px!important}
+.chips button{min-height:40px;padding:0 15px!important;font-size:14.5px!important}.chips.sm button{min-height:36px}
+.gm4b .b4.alt{background:var(--t42)!important}
+@media(max-width:400px){.gm4b{flex-wrap:wrap}.gm4b .b4.alt{flex:1 1 100%!important}}
+.gm4b .b4.alt{flex:0 0 auto!important;padding:0 18px!important}
+.tl li .dot{background:var(--t42)!important;border-color:transparent!important;box-shadow:none!important}.tl li.cur .dot{background:var(--ac4)!important}.tl li.cur .dot::after{color:var(--on4)!important}
+/* tanışma testi: uygulamanın geri kalanıyla aynı dil */
+#onb.lgn,#onb{background:var(--bg4)!important}
+#onb::before,#onb::after,#onbBox::before,#onbBox::after,#onb .frm::before,#onb .frm::after,#onb .hud::before,#onb .hud::after{display:none!important}
+#onb .obx{background:transparent!important;border:0!important;box-shadow:none!important;--brand:var(--ac4)!important}
+#onb .hud{background:var(--t4)!important;border:0!important;border-radius:999px!important}
+#onb .hi span{border-color:transparent!important;background:transparent!important}#onb .hi span.cu{background:var(--ac4)!important;border-radius:999px!important}#onb .hi span.cu b{color:var(--on4)!important}
+#onb .sop,#onb .opc,#onb .frm,#onb .dq{background:var(--t4)!important;border:0!important;border-radius:20px!important;box-shadow:none!important;background-image:none!important;clip-path:none!important}
+#onb .sop i{background:var(--t42)!important;border:0!important;border-radius:12px!important}
+#onb .sop.on{box-shadow:inset 0 0 0 2px var(--ac4)!important}#onb .sop:active{transform:scale(.98)}
+#onb .sbtn{background:var(--ac4)!important;color:var(--on4)!important;border:0!important;border-radius:999px!important;box-shadow:none!important;clip-path:none!important;min-height:52px;font-weight:700!important}
+#onb .sbtn:disabled{opacity:.35}
+#onb .sq em,#onb .sh2 em,#onb .sh3 em,#onb .stag,#onb .ssub em{color:var(--ac4)!important;text-shadow:none!important}
+#login{background:var(--bg4)!important}
+/* hareket */
+@keyframes k5{from{opacity:0;transform:translate(var(--dx5,0),10px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes fd5{from{opacity:0}}@keyframes sh5{from{transform:translateY(60px);opacity:0}}@keyframes up5{from{opacity:0;translate:0 12px}}
+@keyframes un5{from{transform:rotate(0) translateY(3px)}to{transform:rotate(-14deg) translateY(-2px)}}
+@keyframes ck5{from{stroke-dashoffset:50}to{stroke-dashoffset:0}}
+@keyframes po5{0%{transform:scale(.7)}55%{transform:scale(1.22)}100%{transform:none}}
+@keyframes br5{50%{opacity:.75}}
+#v-program.anim .k4,#v-program.anim .wa5{animation:k5 .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(min(var(--i,8),9)*35ms)}
+.anim>.pg .card,.anim>.card,.anim>.c4,.anim>.d4,.anim>.w4n,.anim>.tl,.anim>.chips,.anim>.donuts{animation:k5 .42s cubic-bezier(.2,.8,.2,1) both}
+.anim .pg .col:nth-child(2) .card{animation-delay:.06s}
+.li4.pp .ck4{animation:po5 .42s cubic-bezier(.3,1.3,.5,1)}.li4.pp .ck4 path{stroke-dasharray:24;animation:ck6 .3s .08s both}@keyframes ck6{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+.li4 .lt4>*,.li4 .vd4{transition:opacity .25s}
+.k4,.b4,.btn,.fxi,.ck4,.pl5,.x4,.h4gm,.h4av,.chips button,.seg4 button,.d4 button,.rq5>em,.sop{transition:transform .18s cubic-bezier(.2,.8,.2,1),background-color .2s,color .2s}
+a.k4:active,button.k4:active,.fxi:active{transform:scale(.975)}.b4:active,.btn:active,.x4:active,.ck4:active,.chips button:active,.d4 button:active{transform:scale(.94)}
+#fx4.in5{animation:fd5 .22s both}#fx4.in5 .fxc{animation:sh5 .42s cubic-bezier(.2,.9,.25,1) both}#fx4.in5 .fxi{animation:sh5 .42s .08s cubic-bezier(.2,.9,.25,1) both}
+.run5 .pill4 i{animation:br5 1.6s infinite}
+.fx4 .gm4ask{margin:12px 0 0}.fxb.end5{direction:rtl}.fxb.end5 #fxDone{background:var(--ac4)!important;color:var(--on4)!important}.fxb.end5 #tgo{background:var(--t42)!important;color:var(--tx4)}
+.out5{opacity:0;transition:opacity .2s;pointer-events:none}.out5 .sh5{transform:translateY(40px);transition:transform .2s;animation:none}
+@media(hover:hover){a.k4:hover,button.k4:hover{filter:brightness(1.07)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(min-width:900px) and (orientation:landscape){.fx4{max-width:980px;display:grid;grid-template-columns:1.35fr 1fr;gap:0 20px;align-items:start}.fxt{grid-column:1/-1}}
 
 </style>
 </body>
